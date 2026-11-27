@@ -1,0 +1,125 @@
+import { useEffect, useState } from 'react'
+import { useProgress } from '../stores/progressStore'
+import { lessons, type Question } from '../data/lessons'
+import { scientists } from '../data/scientists'
+import Equation from './Equation'
+import Mascot from './Mascot'
+import Scientist from './Scientist'
+
+function Quiz({ slug, questions }: { slug: string; questions: Question[] }) {
+  const [picked, setPicked] = useState<Record<number, number>>({})
+  const quizDone = useProgress((s) => s.quizDone)
+  const best = useProgress((s) => s.quizBest[slug])
+  const done = Object.keys(picked).length
+  const correct = questions.filter((q, i) => picked[i] === q.answer).length
+  useEffect(() => {
+    if (done === questions.length) quizDone(slug, correct, questions.length)
+  }, [done, correct, questions.length, quizDone, slug])
+  return (
+    <section className="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Kuis {best !== undefined && <small className="best">Skor terbaik: {best}/{questions.length}</small>}</h2>
+      {questions.map((q, i) => (
+        <fieldset key={q.q} className="question">
+          <legend>
+            {i + 1}. {q.q}
+          </legend>
+          <div className="options">
+            {q.options.map((o, j) => {
+              const chosen = picked[i] === j
+              const state = picked[i] === undefined ? '' : j === q.answer ? 'right' : chosen ? 'wrong' : ''
+              return (
+                <button key={o} className={`option ${state}`} disabled={picked[i] !== undefined} onClick={() => setPicked({ ...picked, [i]: j })}>
+                  {o}
+                </button>
+              )
+            })}
+          </div>
+          {picked[i] !== undefined && (
+            <p className={`why ${picked[i] === q.answer ? 'right' : 'wrong'}`}>
+              {picked[i] === q.answer ? '✅ Benar! ' : '❌ Belum tepat. '}
+              {q.why}
+            </p>
+          )}
+        </fieldset>
+      ))}
+      {done === questions.length && (
+        <div className="score">
+          <b>
+            Skor: {correct}/{questions.length}
+          </b>
+          <button onClick={() => setPicked({})}>Ulangi kuis</button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+export default function LessonView({ slug }: { slug: string }) {
+  const i = lessons.findIndex((l) => l.slug === slug)
+  const lesson = lessons[i]
+  if (!lesson) return <p className="page">Bab tidak ditemukan. <a href="#/materi">Kembali ke daftar materi</a>.</p>
+  const prev = lessons[i - 1]
+  const next = lessons[i + 1]
+
+  return (
+    <article className="page lesson" key={slug}>
+      <a href="#/materi" className="back">← Semua bab</a>
+      <header className="lesson-head">
+        <span className="lesson-emoji" aria-hidden>{lesson.emoji}</span>
+        <div>
+          <span className="chapter-no">Bab {lesson.no} · Kelas {lesson.kelas}</span>
+          <h1>{lesson.title}</h1>
+        </div>
+      </header>
+      <Mascot say={lesson.hook} />
+
+      <div className="lesson-body">
+        <div className="sections">
+          {lesson.sections.map((s) => (
+            <section key={s.title} className="concept">
+              <h2>{s.title}</h2>
+              {s.text.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+              {s.ce?.map((c) => (
+                <div key={c} className="ce">
+                  <Equation ce={c} />
+                </div>
+              ))}
+            </section>
+          ))}
+          {lesson.tryIn && (
+            <a className="btn btn-orange try" href={lesson.tryIn === 'lab' ? '#/lab' : '#/atom'}>
+              {lesson.tryIn === 'lab' ? '🧪 Coba di Lab 3D' : '⚛️ Coba di Atom Builder'}
+            </a>
+          )}
+          <Quiz key={slug} slug={slug} questions={lesson.quiz} />
+        </div>
+
+        {lesson.scientists && (
+          <aside className="tokoh">
+            <h2>Tokoh di bab ini</h2>
+            {lesson.scientists.map((id) => {
+              const s = scientists[id]
+              return (
+                <figure key={id} className="sci-card">
+                  <Scientist look={s.look} size={90} title={s.name} />
+                  <figcaption>
+                    <b>{s.name}</b>
+                    <small>{s.years}</small>
+                    <span>{s.fact}</span>
+                  </figcaption>
+                </figure>
+              )
+            })}
+          </aside>
+        )}
+      </div>
+
+      <nav className="lesson-nav" aria-label="Bab lain">
+        {prev ? <a className="btn" href={`#/materi/${prev.slug}`}>← Bab {prev.no}: {prev.title}</a> : <span />}
+        {next && <a className="btn" href={`#/materi/${next.slug}`}>Bab {next.no}: {next.title} →</a>}
+      </nav>
+    </article>
+  )
+}

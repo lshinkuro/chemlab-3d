@@ -1,0 +1,163 @@
+import { useEffect, useState } from 'react'
+import { practicums, type Practicum } from '../data/guides'
+import { useProgress } from '../stores/progressStore'
+import GuidePanel, { useGuide } from './GuidePanel'
+import { LabBench } from './LabPage'
+import Mascot from './Mascot'
+
+function PracticumList() {
+  const done = useProgress((s) => s.practicums)
+  return (
+    <div className="page">
+      <a href="#/lab" className="back">← Semua stasiun lab</a>
+      <div className="page-head">
+        <div>
+          <h1>Praktikum Terpandu</h1>
+          <p>Seperti praktikum di sekolah: baca tujuan, siapkan alat & bahan, ikuti langkahnya, jawab pertanyaan analisis, lalu cetak laporanmu.</p>
+        </div>
+        <Mascot size={90} say="Setiap praktikum yang selesai memberi 150 XP!" />
+      </div>
+      <ul className="chapters">
+        {practicums.map((p) => (
+          <li key={p.id}>
+            <a href={`#/praktikum/${p.id}`} className="chapter">
+              <span className="chapter-emoji" aria-hidden>{p.icon}</span>
+              <span className="chapter-no">Kelas {p.kelas}</span>
+              <b>{p.title} {done.includes(p.id) && '✅'}</b>
+              <small>{p.tujuan}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function Briefing({ p, start }: { p: Practicum; start: () => void }) {
+  return (
+    <div className="page briefing">
+      <a href="#/praktikum" className="back">← Daftar praktikum</a>
+      <header className="lesson-head">
+        <span className="lesson-emoji" aria-hidden>{p.icon}</span>
+        <div>
+          <span className="chapter-no">Praktikum · Kelas {p.kelas}</span>
+          <h1>{p.title}</h1>
+        </div>
+      </header>
+      <div className="brief-grid">
+        <section className="concept">
+          <h2>🎯 Tujuan</h2>
+          <p>{p.tujuan}</p>
+          <h2>📘 Dasar teori</h2>
+          <p>{p.teori}</p>
+        </section>
+        <section className="concept">
+          <h2>🧰 Alat</h2>
+          <ul>{p.alat.map((a) => <li key={a}>{a}</li>)}</ul>
+          <h2>🧪 Bahan</h2>
+          <ul>{p.bahan.map((a) => <li key={a}>{a}</li>)}</ul>
+        </section>
+        <section className="concept">
+          <h2>📋 Prosedur</h2>
+          <ol>{p.steps.map((s, i) => <li key={i}>{s.text}</li>)}</ol>
+        </section>
+      </div>
+      <button className="btn btn-orange start" onClick={start}>Mulai praktikum</button>
+    </div>
+  )
+}
+
+function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['report']>[0] }) {
+  const [picked, setPicked] = useState<Record<number, number>>({})
+  const addTo = useProgress((s) => s.addTo)
+  const answered = Object.keys(picked).length === p.questions.length
+  const score = p.questions.filter((q, i) => picked[i] === q.answer).length
+  useEffect(() => {
+    if (answered) addTo('practicums', p.id, 150)
+  }, [answered, addTo, p.id])
+  const rows = p.report(events)
+
+  return (
+    <div className="page report">
+      <header className="report-head">
+        <h1>Laporan Praktikum: {p.title}</h1>
+        <p>Tanggal: {new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })}</p>
+      </header>
+      <section className="concept">
+        <h2>Tujuan</h2>
+        <p>{p.tujuan}</p>
+        <h2>Data pengamatan</h2>
+        <table className="obs">
+          <tbody>
+            {rows.map(([k, v]) => (
+              <tr key={k}><th>{k}</th><td>{v}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <section className="quiz">
+        <h2>Pertanyaan analisis</h2>
+        {p.questions.map((q, i) => (
+          <fieldset key={q.q} className="question">
+            <legend>{i + 1}. {q.q}</legend>
+            <div className="options">
+              {q.options.map((o, j) => {
+                const state = picked[i] === undefined ? '' : j === q.answer ? 'right' : picked[i] === j ? 'wrong' : ''
+                return (
+                  <button key={o} className={`option ${state}`} disabled={picked[i] !== undefined} onClick={() => setPicked({ ...picked, [i]: j })}>{o}</button>
+                )
+              })}
+            </div>
+            {picked[i] !== undefined && <p className="why">{q.why}</p>}
+          </fieldset>
+        ))}
+      </section>
+      {answered && (
+        <section className="concept">
+          <h2>Kesimpulan</h2>
+          <p>{p.kesimpulan}</p>
+          <p><b>Skor analisis: {score}/{p.questions.length}</b> · +150 XP</p>
+          <div className="report-actions">
+            <button className="btn-orange" onClick={() => window.print()}>🖨️ Cetak / simpan PDF</button>
+            <a className="btn" href="#/praktikum">Praktikum lain</a>
+          </div>
+        </section>
+      )}
+    </div>
+  )
+}
+
+function Run({ p }: { p: Practicum }) {
+  const guide = useGuide(p.steps)
+  const [analysing, setAnalysing] = useState(false)
+  if (analysing) return <Analysis p={p} events={guide.events} />
+  return (
+    <>
+      <a href="#/praktikum" className="back back-bar">← Daftar praktikum</a>
+      <LabBench
+        allowed={p.allowed}
+        highlight={guide.target}
+        guide={
+          <>
+            <GuidePanel
+              title={`${p.icon} ${p.title}`}
+              steps={p.steps}
+              current={guide.current}
+              finished={guide.finished}
+              completeManual={guide.completeManual}
+              doneText="Semua langkah selesai!"
+            />
+            {guide.finished && <button className="btn-orange" onClick={() => setAnalysing(true)}>📝 Lanjut ke analisis & laporan</button>}
+          </>
+        }
+      />
+    </>
+  )
+}
+
+export default function PracticumPage({ id }: { id?: string }) {
+  const [started, setStarted] = useState(false)
+  const p = practicums.find((x) => x.id === id)
+  if (!p) return <PracticumList />
+  return started ? <Run p={p} /> : <Briefing p={p} start={() => setStarted(true)} />
+}

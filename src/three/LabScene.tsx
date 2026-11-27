@@ -1,0 +1,272 @@
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
+import { useEffect, useMemo, useRef } from 'react'
+import * as THREE from 'three'
+import { chemicals, liquidColor, solids } from '../engine/reactionEngine'
+import { useLab } from '../stores/labStore'
+import LabProps from './LabProps'
+
+const BEAKER_R = 0.9
+const BEAKER_H = 2
+const MAX_ML = 100
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function Beaker() {
+  return (
+    <mesh position={[0, BEAKER_H / 2, 0]}>
+      <cylinderGeometry args={[BEAKER_R, BEAKER_R * 0.95, BEAKER_H, 48, 1, true]} />
+      <meshPhysicalMaterial transmission={1} roughness={0.05} ior={1.5} thickness={0.05} side={THREE.DoubleSide} transparent opacity={0.35} />
+    </mesh>
+  )
+}
+
+function Liquid() {
+  const container = useLab((s) => s.container)
+  const mesh = useRef<THREE.Mesh>(null!)
+  const mat = useRef<THREE.MeshPhysicalMaterial>(null!)
+  const target = useMemo(() => new THREE.Color(), [])
+  const level = (Math.min(container.volumeMl, MAX_ML) / MAX_ML) * (BEAKER_H - 0.1)
+  target.set(liquidColor(container))
+
+  useFrame((_, dt) => {
+    mat.current.color.lerp(target, Math.min(1, dt * 2))
+    const y = mesh.current.scale.y + (Math.max(level, 0.001) - mesh.current.scale.y) * Math.min(1, dt * 4)
+    mesh.current.scale.y = y
+    mesh.current.position.y = 0.02 + y / 2
+    mesh.current.visible = y > 0.005
+  })
+
+  return (
+    <mesh ref={mesh} scale={[1, 0.001, 1]}>
+      <cylinderGeometry args={[BEAKER_R - 0.04, BEAKER_R * 0.95 - 0.04, 1, 48]} />
+      <meshPhysicalMaterial ref={mat} transparent opacity={0.75} roughness={0.1} />
+    </mesh>
+  )
+}
+
+function Precipitate() {
+  const container = useLab((s) => s.container)
+  const { color, mol } = solids(container)
+  if (mol <= 0) return null
+  const h = Math.min(0.4, 0.05 + mol * 8)
+  return (
+    <mesh position={[0, 0.02 + h / 2, 0]}>
+      <cylinderGeometry args={[BEAKER_R * 0.93 - 0.04, BEAKER_R * 0.95 - 0.04, h, 48]} />
+      <meshStandardMaterial color={color} roughness={1} />
+    </mesh>
+  )
+}
+
+const BUBBLES = 40
+function Bubbles() {
+  const { effects, effectTick, container } = useLab()
+  const mesh = useRef<THREE.InstancedMesh>(null!)
+  const until = useRef(0)
+  const seeds = useMemo(() => Array.from({ length: BUBBLES }, () => [Math.random(), Math.random(), Math.random()]), [])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+
+  useEffect(() => {
+    if (effects.some((e) => e.type === 'bubbles')) until.current = performance.now() + 3500
+  }, [effectTick, effects])
+
+  useFrame(({ clock }) => {
+    const active = performance.now() < until.current
+    const level = (Math.min(container.volumeMl, MAX_ML) / MAX_ML) * (BEAKER_H - 0.1)
+    mesh.current.visible = active && level > 0.05
+    if (!mesh.current.visible) return
+    seeds.forEach(([a, r, s], i) => {
+      const t = (clock.elapsedTime * (0.5 + s) + a) % 1
+      const rad = Math.sqrt(r) * (BEAKER_R - 0.15)
+      dummy.position.set(Math.cos(a * 6.28) * rad + Math.sin(t * 20 + i) * 0.03, 0.05 + t * level, Math.sin(a * 6.28) * rad)
+      dummy.scale.setScalar(0.03 + s * 0.04)
+      dummy.updateMatrix()
+      mesh.current.setMatrixAt(i, dummy.matrix)
+    })
+    mesh.current.instanceMatrix.needsUpdate = true
+  })
+
+  return (
+    <instancedMesh ref={mesh} args={[undefined, undefined, BUBBLES]}>
+      <sphereGeometry args={[1, 8, 8]} />
+      <meshStandardMaterial color="#ffffff" transparent opacity={0.7} />
+    </instancedMesh>
+  )
+}
+
+// Pour stream + explosion flash/shake, both replayed from effectTick.
+function PourAndExplosion() {
+  const { effects, effectTick, lastPoured } = useLab()
+  const stream = useRef<THREE.Mesh>(null!)
+  const flash = useRef<THREE.PointLight>(null!)
+  const pourUntil = useRef(0)
+  const boomUntil = useRef(0)
+  const camera = useThree((s) => s.camera)
+  const base = useRef<THREE.Vector3 | null>(null)
+
+  useEffect(() => {
+    if (!effectTick) return
+    const now = performance.now()
+    pourUntil.current = now + 600
+    if (effects.some((e) => e.type === 'explosion')) boomUntil.current = now + 700
+  }, [effectTick, effects])
+
+  useFrame(() => {
+    const now = performance.now()
+    stream.current.visible = now < pourUntil.current
+    const boom = Math.max(0, (boomUntil.current - now) / 700)
+    flash.current.intensity = boom * 60
+    if (boom > 0 && !reduceMotion) {
+      base.current ??= camera.position.clone()
+      camera.position.set(
+        base.current.x + (Math.random() - 0.5) * boom * 0.3,
+        base.current.y + (Math.random() - 0.5) * boom * 0.3,
+        base.current.z,
+      )
+    } else if (base.current) {
+      camera.position.copy(base.current)
+      base.current = null
+    }
+  })
+
+  const color = lastPoured ? chemicals[lastPoured].color ?? '#d6ecff' : '#d6ecff'
+  return (
+    <>
+      <mesh ref={stream} position={[0, BEAKER_H + 0.4, 0]} visible={false}>
+        <cylinderGeometry args={[0.04, 0.04, 1.6, 8]} />
+        <meshStandardMaterial color={color} transparent opacity={0.8} />
+      </mesh>
+      <pointLight ref={flash} position={[0, BEAKER_H, 0]} color="#ffb347" intensity={0} distance={8} />
+    </>
+  )
+}
+
+// Foam (elephant toothpaste, sugar snake): puffs pile up out of the beaker mouth, then settle.
+const PUFFS = 60
+function Foam() {
+  const { effects, effectTick } = useLab()
+  const mesh = useRef<THREE.InstancedMesh>(null!)
+  const mat = useRef<THREE.MeshStandardMaterial>(null!)
+  const start = useRef(-1e9)
+  const seeds = useMemo(() => Array.from({ length: PUFFS }, (_, i) => [Math.random(), Math.random(), i / PUFFS]), [])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  useEffect(() => {
+    const foam = effects.find((e) => e.type === 'foam')
+    if (foam && foam.type === 'foam') {
+      start.current = performance.now()
+      mat.current.color.set(foam.color)
+    }
+  }, [effectTick, effects])
+  useFrame(() => {
+    const t = (performance.now() - start.current) / 1000
+    mesh.current.visible = t < 12
+    if (!mesh.current.visible) return
+    const grow = Math.min(1, t / 2.5) * (t > 9 ? Math.max(0, (12 - t) / 3) : 1)
+    seeds.forEach(([a, r, k], i) => {
+      const h = k * 2.4 * grow // column rising above the rim, spilling outward
+      const spread = 0.3 + k * 1.1 * grow
+      dummy.position.set(Math.cos(a * 6.28) * r * spread, BEAKER_H - 0.3 + h, Math.sin(a * 6.28) * r * spread)
+      dummy.scale.setScalar((0.18 + r * 0.16) * Math.min(1, grow * 1.5))
+      dummy.updateMatrix()
+      mesh.current.setMatrixAt(i, dummy.matrix)
+    })
+    mesh.current.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <instancedMesh ref={mesh} args={[undefined, undefined, PUFFS]} visible={false}>
+      <sphereGeometry args={[1, 12, 12]} />
+      <meshStandardMaterial ref={mat} roughness={0.9} />
+    </instancedMesh>
+  )
+}
+
+// Smoke / steam: soft spheres drifting up and fading.
+const WISPS = 24
+function Smoke() {
+  const { effects, effectTick } = useLab()
+  const mesh = useRef<THREE.InstancedMesh>(null!)
+  const mat = useRef<THREE.MeshStandardMaterial>(null!)
+  const start = useRef(-1e9)
+  const seeds = useMemo(() => Array.from({ length: WISPS }, () => [Math.random(), Math.random(), Math.random()]), [])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  useEffect(() => {
+    const smoke = effects.find((e) => e.type === 'smoke')
+    if (smoke && smoke.type === 'smoke') {
+      start.current = performance.now()
+      mat.current.color.set(smoke.color)
+    }
+  }, [effectTick, effects])
+  useFrame(() => {
+    const t = (performance.now() - start.current) / 1000
+    mesh.current.visible = t < 5
+    if (!mesh.current.visible) return
+    mat.current.opacity = 0.45 * (1 - t / 5)
+    seeds.forEach(([a, r, s], i) => {
+      const k = (t * (0.3 + s * 0.3) + a) % 1
+      dummy.position.set(Math.sin(a * 9 + t) * 0.5 * r, BEAKER_H + k * 2.5, Math.cos(a * 7 + t) * 0.5 * r)
+      dummy.scale.setScalar(0.2 + k * 0.5)
+      dummy.updateMatrix()
+      mesh.current.setMatrixAt(i, dummy.matrix)
+    })
+    mesh.current.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <instancedMesh ref={mesh} args={[undefined, undefined, WISPS]} visible={false}>
+      <sphereGeometry args={[1, 10, 10]} />
+      <meshStandardMaterial ref={mat} transparent depthWrite={false} />
+    </instancedMesh>
+  )
+}
+
+// Heating ring around the beaker base glows red as the temperature rises.
+function HotPlate() {
+  const temp = useLab((s) => s.container.tempC)
+  const heat = Math.min(1, Math.max(0, (temp - 30) / 120))
+  return (
+    <group>
+      <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[BEAKER_R + 0.02, BEAKER_R + 0.35, 48]} />
+        <meshStandardMaterial color="#343a40" />
+      </mesh>
+      <mesh position={[0, 0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[BEAKER_R + 0.1, BEAKER_R + 0.25, 48]} />
+        <meshStandardMaterial color="#5c1a1a" emissive="#ff3b1f" emissiveIntensity={heat * 2.5} />
+      </mesh>
+      {heat > 0 && <pointLight position={[0, 0.3, 0]} color="#ff6b3d" intensity={heat * 6} distance={3} />}
+    </group>
+  )
+}
+
+export default function LabScene() {
+  return (
+    <Canvas camera={{ position: [0, 3.2, 6.5], fov: 42 }} shadows dpr={[1, 2]}>
+      <color attach="background" args={['#c9d4ff']} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[4, 7, 4]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} />
+      {/* Local light-formers instead of a downloaded HDRI, so the lab works offline. */}
+      <Environment resolution={128}>
+        <Lightformer intensity={2} position={[0, 5, -5]} scale={[10, 5, 1]} />
+        <Lightformer intensity={1.5} color="#ffd6f0" position={[-5, 2, 2]} scale={[5, 5, 1]} rotation-y={Math.PI / 2} />
+        <Lightformer intensity={1.5} color="#c3fae8" position={[5, 2, 2]} scale={[5, 5, 1]} rotation-y={-Math.PI / 2} />
+      </Environment>
+      <mesh position={[0, -0.1, 0]} receiveShadow>
+        <boxGeometry args={[8, 0.2, 4]} />
+        <meshStandardMaterial color="#ffffff" />
+      </mesh>
+      <mesh position={[0, -0.21, 0]}>
+        <boxGeometry args={[8.1, 0.04, 4.1]} />
+        <meshStandardMaterial color="#19d3a2" />
+      </mesh>
+      <ContactShadows position={[0, 0.01, 0]} opacity={0.35} scale={8} blur={2} />
+      <LabProps />
+      <Beaker />
+      <Liquid />
+      <Precipitate />
+      <Bubbles />
+      <PourAndExplosion />
+      <Foam />
+      <Smoke />
+      <HotPlate />
+      <OrbitControls target={[0, 1, 0]} minDistance={3} maxDistance={10} maxPolarAngle={Math.PI / 2.15} enablePan={false} />
+    </Canvas>
+  )
+}

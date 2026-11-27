@@ -1,0 +1,53 @@
+import { lazy, Suspense, type ComponentType } from 'react'
+import { reactions } from '../engine/reactionEngine'
+import { useProgress } from '../stores/progressStore'
+import MixingBench from './MixingBench'
+import Mascot from './Mascot'
+
+const STATIONS = {
+  campur: { icon: '🧪', title: 'Meja Campur', text: `${reactions.length} reaksi: endapan, gas, busa raksasa, ular gula, kristal perak, dan lain-lain.`, tone: 'mint', page: MixingBench },
+  nyala: { icon: '🌈', title: 'Uji Nyala', text: 'Bakar garam logam dan lihat warna khasnya, seperti kembang api.', tone: 'bubble', page: lazy(() => import('./stations/FlameTest')) },
+  baja: { icon: '⚒️', title: 'Tanur Baja', text: 'Ubah bijih besi menjadi baja dan baja tahan karat.', tone: 'orange', page: lazy(() => import('./stations/SteelStation')) },
+  koin: { icon: '🪙', title: 'Alkimia Koin', text: 'Ubah koin tembaga jadi "perak" lalu "emas". Benarkah emas?', tone: 'lemon', page: lazy(() => import('./stations/CoinStation')) },
+  karbon: { icon: '💎', title: 'Ikatan Karbon', text: 'Rakit rantai karbon, gugus fungsi, intan, grafit, dan fulerena 3D.', tone: 'grape', page: lazy(() => import('./stations/CarbonStation')) },
+  elektrolisis: { icon: '⚡', title: 'Elektrolisis Air', text: 'Pecah air menjadi H₂ dan O₂, lalu uji gasnya.', tone: 'sky', page: lazy(() => import('./stations/ElectrolysisStation')) },
+} as const
+
+export default function LabHub({ station, sub }: { station?: string; sub?: string }) {
+  const discovered = useProgress((s) => s.discovered)
+  const s = station ? STATIONS[station as keyof typeof STATIONS] : undefined
+  if (s) {
+    const Page = s.page as ComponentType<{ sub?: string }> // only the mixing bench uses `sub`
+    return (
+      <Suspense fallback={<p className="page">Menyiapkan stasiun…</p>}>
+        {station !== 'campur' && <a href="#/lab" className="back back-bar">← Semua stasiun lab</a>}
+        <Page sub={sub} />
+      </Suspense>
+    )
+  }
+  return (
+    <div className="page">
+      <div className="page-head">
+        <div>
+          <h1>Lab Kimia 3D</h1>
+          <p>Pilih stasiun percobaan. Semua aman, tidak ada yang benar-benar meledak.</p>
+        </div>
+        <Mascot size={90} say={`Kamu sudah menemukan ${discovered.length} dari ${reactions.length} reaksi. Ayo kumpulkan semua!`} />
+      </div>
+      <div className="stations">
+        {Object.entries(STATIONS).map(([id, st]) => (
+          <a key={id} href={`#/lab/${id}`} className={`feature tone-${st.tone}`}>
+            <span className="feature-icon" aria-hidden>{st.icon}</span>
+            <h2>{st.title}</h2>
+            <p>{st.text}</p>
+          </a>
+        ))}
+        <a href="#/praktikum" className="feature tone-white">
+          <span className="feature-icon" aria-hidden>🥼</span>
+          <h2>Praktikum Terpandu</h2>
+          <p>Langkah demi langkah seperti praktikum di sekolah, lengkap dengan laporan yang bisa dicetak.</p>
+        </a>
+      </div>
+    </div>
+  )
+}

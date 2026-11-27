@@ -1,0 +1,22 @@
+[
+  { "number": 1, "symbol": "H", "name": "Hidrogen", "stableNeutrons": [0, 1] },
+  { "number": 2, "symbol": "He", "name": "Helium", "stableNeutrons": [1, 2] },
+  { "number": 3, "symbol": "Li", "name": "Litium", "stableNeutrons": [3, 4] },
+  { "number": 4, "symbol": "Be", "name": "Berilium", "stableNeutrons": [5] },
+  { "number": 5, "symbol": "B", "name": "Boron", "stableNeutrons": [5, 6] },
+  { "number": 6, "symbol": "C", "name": "Karbon", "stableNeutrons": [6, 7] },
+  { "number": 7, "symbol": "N", "name": "Nitrogen", "stableNeutrons": [7, 8] },
+  { "number": 8, "symbol": "O", "name": "Oksigen", "stableNeutrons": [8, 9, 10] },
+  { "number": 9, "symbol": "F", "name": "Fluorin", "stableNeutrons": [10] },
+  { "number": 10, "symbol": "Ne", "name": "Neon", "stableNeutrons": [10, 11, 12] },
+  { "number": 11, "symbol": "Na", "name": "Natrium", "latinName": "Natrium", "stableNeutrons": [12] },
+  { "number": 12, "symbol": "Mg", "name": "Magnesium", "stableNeutrons": [12, 13, 14] },
+  { "number": 13, "symbol": "Al", "name": "Aluminium", "stableNeutrons": [14] },
+  { "number": 14, "symbol": "Si", "name": "Silikon", "stableNeutrons": [14, 15, 16] },
+  { "number": 15, "symbol": "P", "name": "Fosfor", "stableNeutrons": [16] },
+  { "number": 16, "symbol": "S", "name": "Belerang", "latinName": "Sulfur", "stableNeutrons": [16, 17, 18, 20] },
+  { "number": 17, "symbol": "Cl", "name": "Klorin", "stableNeutrons": [18, 20] },
+  { "number": 18, "symbol": "Ar", "name": "Argon", "stableNeutrons": [18, 20, 22] },
+  { "number": 19, "symbol": "K", "name": "Kalium", "latinName": "Kalium", "stableNeutrons": [20, 22] },
+  { "number": 20, "symbol": "Ca", "name": "Kalsium", "stableNeutrons": [20, 22, 23, 24, 26] }
+]

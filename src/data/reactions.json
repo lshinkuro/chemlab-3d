@@ -1,0 +1,209 @@
+[
+  {
+    "id": "dissolve-naoh", "name": "Pelarutan NaOH (Eksoterm)",
+    "reactants": { "NaOHs": 1 }, "products": { "NaOH": 1 }, "conditions": { "needsWater": true },
+    "equation": "NaOH(s) -> Na+(aq) + OH-(aq)", "type": "pelarutan", "deltaH": -44.5, "effects": [],
+    "explanation": "Saat NaOH larut, ion-ionnya dikelilingi molekul air (hidrasi) dan melepas banyak kalor. Gelas kimia jadi panas!",
+    "rarity": "common"
+  },
+  {
+    "id": "dissolve-nh4cl", "name": "Pelarutan NH₄Cl (Endoterm)",
+    "reactants": { "NH4Cl": 1 }, "products": { "NH4Claq": 1 }, "conditions": { "needsWater": true },
+    "equation": "NH4Cl(s) -> NH4+(aq) + Cl-(aq)", "type": "pelarutan", "deltaH": 14.8, "effects": [],
+    "explanation": "Memutus kisi kristal NH₄Cl butuh lebih banyak energi daripada yang dilepas saat hidrasi, sehingga kalor diserap dari air. Prinsip ini dipakai di kompres dingin instan.",
+    "rarity": "common"
+  },
+  {
+    "id": "dissolve-cuso4-anhydrous", "name": "Uji Air dengan CuSO₄ Anhidrat",
+    "reactants": { "CuSO4s": 1 }, "products": { "CuSO4": 1 }, "conditions": { "needsWater": true },
+    "equation": "CuSO4(s) -> Cu^2+(aq) + SO4^2-(aq)", "type": "pelarutan", "deltaH": -66.5, "effects": [],
+    "explanation": "Serbuk putih CuSO₄ anhidrat kembali biru saat bertemu air, karena ion Cu²⁺ terhidrasi. Inilah cara menguji keberadaan air.",
+    "rarity": "rare"
+  },
+  {
+    "id": "dissolve-terusi", "name": "Pelarutan Terusi",
+    "reactants": { "CuSO45H2O": 1 }, "products": { "CuSO4": 1, "H2O": 5 }, "conditions": { "needsWater": true },
+    "equation": "CuSO4*5H2O(s) -> Cu^2+(aq) + SO4^2-(aq) + 5H2O(l)", "type": "pelarutan", "deltaH": 11.5, "effects": [],
+    "explanation": "Kristal terusi larut menjadi larutan biru jernih ion Cu²⁺.",
+    "rarity": "common"
+  },
+  {
+    "id": "dehydrate-terusi", "name": "Kristal Biru Jadi Putih",
+    "reactants": { "CuSO45H2O": 1 }, "products": { "CuSO4s": 1, "H2Og": 5 }, "conditions": { "minTemp": 110 },
+    "equation": "CuSO4*5H2O(s) ->[\\Delta] CuSO4(s) + 5H2O(g)", "type": "dekomposisi", "deltaH": 78.2,
+    "effects": [{ "type": "smoke", "color": "#ffffff" }],
+    "explanation": "Pemanasan mengusir air kristal (air hidrat). Warna biru berasal dari ion Cu²⁺ yang dikelilingi air. Tanpa air, kristal menjadi putih. Tambahkan air lagi dan warnanya kembali biru!",
+    "rarity": "rare"
+  },
+  {
+    "id": "neutralization-hcl-naoh", "name": "Netralisasi",
+    "reactants": { "HCl": 1, "NaOH": 1 }, "products": { "NaCl": 1, "H2O": 1 },
+    "equation": "HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)", "type": "netralisasi", "deltaH": -57.3, "effects": [],
+    "explanation": "Ion H⁺ dari asam bereaksi dengan ion OH⁻ dari basa membentuk air. Reaksinya eksoterm, jadi larutan menghangat.",
+    "rarity": "common"
+  },
+  {
+    "id": "neutralization-h2so4-naoh", "name": "Netralisasi Asam Sulfat",
+    "reactants": { "H2SO4": 1, "NaOH": 2 }, "products": { "Na2SO4": 1, "H2O": 2 },
+    "equation": "H2SO4(aq) + 2NaOH(aq) -> Na2SO4(aq) + 2H2O(l)", "type": "netralisasi", "deltaH": -114.6, "effects": [],
+    "explanation": "H₂SO₄ adalah asam diprotik: satu molekulnya melepas 2 ion H⁺, sehingga butuh 2 NaOH.",
+    "rarity": "common"
+  },
+  {
+    "id": "neutralization-ch3cooh-naoh", "name": "Netralisasi Asam Lemah",
+    "reactants": { "CH3COOH": 1, "NaOH": 1 }, "products": { "CH3COONa": 1, "H2O": 1 },
+    "equation": "CH3COOH(aq) + NaOH(aq) -> CH3COONa(aq) + H2O(l)", "type": "netralisasi", "deltaH": -56.1, "effects": [],
+    "explanation": "Asam cuka dinetralkan NaOH menjadi natrium asetat. Larutan garamnya sedikit basa karena ion asetat terhidrolisis.",
+    "rarity": "common"
+  },
+  {
+    "id": "precipitation-agno3-nacl", "name": "Endapan Perak Klorida",
+    "reactants": { "AgNO3": 1, "NaCl": 1 }, "products": { "AgCl": 1, "NaNO3": 1 },
+    "equation": "AgNO3(aq) + NaCl(aq) -> AgCl(s) v + NaNO3(aq)", "type": "pengendapan", "deltaH": -65.5,
+    "effects": [{ "type": "precipitate", "color": "#f4f4f4" }],
+    "explanation": "Ion Ag⁺ dan Cl⁻ membentuk AgCl yang sukar larut (Ksp sangat kecil), sehingga muncul endapan putih.",
+    "rarity": "common"
+  },
+  {
+    "id": "precipitation-cuso4-naoh", "name": "Endapan Tembaga(II) Hidroksida",
+    "reactants": { "CuSO4": 1, "NaOH": 2 }, "products": { "CuOH2": 1, "Na2SO4": 1 },
+    "equation": "CuSO4(aq) + 2NaOH(aq) -> Cu(OH)2(s) v + Na2SO4(aq)", "type": "pengendapan", "deltaH": -54.6,
+    "effects": [{ "type": "precipitate", "color": "#4aa8e8" }],
+    "explanation": "Ion Cu²⁺ bertemu OH⁻ membentuk Cu(OH)₂, endapan biru muda yang tidak larut dalam air.",
+    "rarity": "common"
+  },
+  {
+    "id": "precipitation-pbno32-ki", "name": "Hujan Emas",
+    "reactants": { "PbNO32": 1, "KI": 2 }, "products": { "PbI2": 1, "KNO3": 2 },
+    "equation": "Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s) v + 2KNO3(aq)", "type": "pengendapan", "deltaH": -63.4,
+    "effects": [{ "type": "precipitate", "color": "#f5c518" }],
+    "explanation": "Ion Pb²⁺ dan I⁻ membentuk PbI₂, endapan kuning cerah. Jika dipanaskan lalu didinginkan perlahan, kristalnya berkilau seperti hujan emas.",
+    "rarity": "rare"
+  },
+  {
+    "id": "precipitation-bacl2-na2so4", "name": "Endapan Barium Sulfat",
+    "reactants": { "BaCl2": 1, "Na2SO4": 1 }, "products": { "BaSO4": 1, "NaCl": 2 },
+    "equation": "BaCl2(aq) + Na2SO4(aq) -> BaSO4(s) v + 2NaCl(aq)", "type": "pengendapan", "deltaH": -26.3,
+    "effects": [{ "type": "precipitate", "color": "#fafafa" }],
+    "explanation": "BaSO₄ sangat sukar larut. Karena tidak larut di lambung, BaSO₄ dipakai sebagai \"bubur barium\" untuk foto rontgen saluran cerna.",
+    "rarity": "common"
+  },
+  {
+    "id": "precipitation-fecl3-naoh", "name": "Endapan Karat Cokelat",
+    "reactants": { "FeCl3": 1, "NaOH": 3 }, "products": { "FeOH3": 1, "NaCl": 3 },
+    "equation": "FeCl3(aq) + 3NaOH(aq) -> Fe(OH)3(s) v + 3NaCl(aq)", "type": "pengendapan", "deltaH": -84.5,
+    "effects": [{ "type": "precipitate", "color": "#a0522d" }],
+    "explanation": "Ion Fe³⁺ membentuk Fe(OH)₃ berwarna cokelat kemerahan, mirip warna karat besi.",
+    "rarity": "common"
+  },
+  {
+    "id": "complex-fecl3-kscn", "name": "Merah Darah",
+    "reactants": { "FeCl3": 1, "KSCN": 1 }, "products": { "FeSCN": 1, "KCl": 1 },
+    "equation": "Fe^3+(aq) + SCN-(aq) <=> [Fe(SCN)]^2+(aq)", "type": "kesetimbangan", "deltaH": null, "effects": [],
+    "explanation": "Ion kompleks [Fe(SCN)]²⁺ berwarna merah darah. Reaksi ini setimbang: menambah Fe³⁺ atau SCN⁻ membuat warna makin pekat (asas Le Chatelier).",
+    "simplified": true, "rarity": "rare"
+  },
+  {
+    "id": "gas-zn-hcl", "name": "Logam Seng + Asam",
+    "reactants": { "Zn": 1, "HCl": 2 }, "products": { "ZnCl2": 1, "H2": 1 },
+    "equation": "Zn(s) + 2HCl(aq) -> ZnCl2(aq) + H2(g) ^", "type": "redoks", "deltaH": -153.9,
+    "effects": [{ "type": "bubbles", "gas": "H2" }],
+    "explanation": "Seng lebih reaktif daripada hidrogen (lihat deret volta), sehingga mendesak H⁺ menjadi gas H₂.",
+    "rarity": "common"
+  },
+  {
+    "id": "gas-mg-hcl", "name": "Magnesium Mendesis",
+    "reactants": { "Mg": 1, "HCl": 2 }, "products": { "MgCl2": 1, "H2": 1 },
+    "equation": "Mg(s) + 2HCl(aq) -> MgCl2(aq) + H2(g) ^", "type": "redoks", "deltaH": -466.9,
+    "effects": [{ "type": "bubbles", "gas": "H2" }],
+    "explanation": "Magnesium bereaksi jauh lebih cepat daripada seng karena letaknya lebih kiri di deret volta. Larutan pun jadi panas.",
+    "rarity": "common"
+  },
+  {
+    "id": "gas-caco3-hcl", "name": "Pualam Berbuih",
+    "reactants": { "CaCO3": 1, "HCl": 2 }, "products": { "CaCl2": 1, "H2O": 1, "CO2": 1 },
+    "equation": "CaCO3(s) + 2HCl(aq) -> CaCl2(aq) + H2O(l) + CO2(g) ^", "type": "gas", "deltaH": -15.1,
+    "effects": [{ "type": "bubbles", "gas": "CO2" }],
+    "explanation": "Inilah sebabnya hujan asam merusak patung dan candi dari batu kapur. Laju reaksinya bergantung ukuran butiran pualam.",
+    "rarity": "common"
+  },
+  {
+    "id": "gas-hcl-na2co3", "name": "Gas Karbon Dioksida",
+    "reactants": { "Na2CO3": 1, "HCl": 2 }, "products": { "NaCl": 2, "H2O": 1, "CO2": 1 },
+    "equation": "Na2CO3(aq) + 2HCl(aq) -> 2NaCl(aq) + H2O(l) + CO2(g) ^", "type": "gas", "deltaH": -2.2,
+    "effects": [{ "type": "bubbles", "gas": "CO2" }],
+    "explanation": "Asam memecah ion karbonat menjadi air dan gas CO₂ yang keluar sebagai gelembung.",
+    "rarity": "common"
+  },
+  {
+    "id": "gas-nahco3-hcl", "name": "Soda Kue + Asam",
+    "reactants": { "NaHCO3": 1, "HCl": 1 }, "products": { "NaCl": 1, "H2O": 1, "CO2": 1 },
+    "equation": "NaHCO3(s) + HCl(aq) -> NaCl(aq) + H2O(l) + CO2(g) ^", "type": "gas", "deltaH": 31.4,
+    "effects": [{ "type": "bubbles", "gas": "CO2" }],
+    "explanation": "Soda kue melepas CO₂ saat bertemu asam. Gas inilah yang membuat kue mengembang. Reaksinya endoterm, jadi terasa dingin.",
+    "rarity": "common"
+  },
+  {
+    "id": "gas-nahco3-cuka", "name": "Gunung Berapi Mini",
+    "reactants": { "NaHCO3": 1, "CH3COOH": 1 }, "products": { "CH3COONa": 1, "H2O": 1, "CO2": 1 },
+    "equation": "NaHCO3(s) + CH3COOH(aq) -> CH3COONa(aq) + H2O(l) + CO2(g) ^", "type": "gas", "deltaH": 31.2,
+    "effects": [{ "type": "bubbles", "gas": "CO2" }, { "type": "foam", "color": "#fff4e0" }],
+    "explanation": "Percobaan klasik gunung berapi: soda kue + cuka menghasilkan banyak gas CO₂ yang menyembur sebagai busa.",
+    "rarity": "common"
+  },
+  {
+    "id": "alkali-na-h2o", "name": "Natrium + Air",
+    "reactants": { "Na": 2, "H2O": 2 }, "products": { "NaOH": 2, "H2": 1 },
+    "equation": "2Na(s) + 2H2O(l) -> 2NaOH(aq) + H2(g) ^", "type": "redoks", "deltaH": -368,
+    "effects": [{ "type": "bubbles", "gas": "H2" }, { "type": "explosion" }],
+    "explanation": "Natrium sangat reaktif: melepas elektron ke air, menghasilkan basa NaOH dan gas H₂ yang bisa terbakar. Jangan coba di rumah!",
+    "rarity": "epic"
+  },
+  {
+    "id": "redox-fe-cuso4", "name": "Paku Berlapis Tembaga",
+    "reactants": { "Fe": 1, "CuSO4": 1 }, "products": { "FeSO4": 1, "Cu": 1 },
+    "equation": "Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s)", "type": "redoks", "deltaH": -153.9,
+    "effects": [{ "type": "precipitate", "color": "#c46a3c" }],
+    "explanation": "Besi lebih reaktif daripada tembaga, jadi besi teroksidasi (Fe → Fe²⁺) sementara Cu²⁺ tereduksi menjadi logam tembaga merah. Larutan biru memudar jadi hijau pucat.",
+    "rarity": "rare"
+  },
+  {
+    "id": "redox-cu-agno3", "name": "Pohon Kristal Perak",
+    "reactants": { "Cu": 1, "AgNO3": 2 }, "products": { "CuNO32": 1, "Ag": 2 },
+    "equation": "Cu(s) + 2AgNO3(aq) -> Cu(NO3)2(aq) + 2Ag(s)", "type": "redoks", "deltaH": -146.4,
+    "effects": [{ "type": "precipitate", "color": "#e9ecef" }],
+    "explanation": "Kawat tembaga ditumbuhi kristal perak berkilau seperti pohon natal, sementara larutan berubah biru karena ion Cu²⁺.",
+    "rarity": "epic"
+  },
+  {
+    "id": "elephant-toothpaste", "name": "Pasta Gigi Gajah",
+    "reactants": { "H2O2": 2 }, "products": { "H2O": 2, "O2": 1 }, "conditions": { "catalyst": "KI" },
+    "equation": "2H2O2(aq) ->[KI] 2H2O(l) + O2(g) ^", "type": "dekomposisi", "deltaH": -196,
+    "effects": [{ "type": "foam", "color": "#ffffff" }, { "type": "bubbles", "gas": "O2" }],
+    "explanation": "KI adalah katalis yang mempercepat penguraian H₂O₂ menjadi gas O₂. Sabun memerangkap gas itu menjadi busa raksasa yang hangat.",
+    "rarity": "epic"
+  },
+  {
+    "id": "sugar-snake", "name": "Ular Hitam dari Gula",
+    "reactants": { "Gula": 1 }, "products": { "C": 12, "H2Og": 11 }, "conditions": { "catalyst": "H2SO4" },
+    "equation": "C12H22O11(s) ->[H2SO4 pekat] 12C(s) + 11H2O(g)", "type": "dehidrasi", "deltaH": -433.8,
+    "effects": [{ "type": "foam", "color": "#1b1b1b" }, { "type": "smoke", "color": "#e9ecef" }],
+    "explanation": "Asam sulfat pekat menarik atom H dan O dari gula sebagai air. Yang tersisa adalah karbon hitam, dan uap panas membuatnya mengembang seperti ular.",
+    "simplified": true, "rarity": "epic"
+  },
+  {
+    "id": "starch-iodine", "name": "Uji Amilum",
+    "reactants": { "Amilum": 1, "I2": 1 }, "products": { "Kanji-Iodin": 1 },
+    "equation": "Amilum + I2 -> kompleks biru-hitam", "type": "uji makanan", "deltaH": null, "effects": [],
+    "explanation": "Molekul iodin terperangkap di dalam heliks amilosa, menghasilkan warna biru-hitam pekat. Cara ini dipakai untuk menguji kandungan karbohidrat (pati) dalam makanan.",
+    "simplified": true, "noBalance": true, "rarity": "common"
+  },
+  {
+    "id": "ammonia-nh4cl-naoh", "name": "Gas Amonia",
+    "reactants": { "NH4Claq": 1, "NaOH": 1 }, "products": { "NaCl": 1, "H2O": 1, "NH3": 1 }, "conditions": { "minTemp": 40 },
+    "equation": "NH4Cl(aq) + NaOH(aq) ->[\\Delta] NaCl(aq) + H2O(l) + NH3(g) ^", "type": "gas", "deltaH": 30.8,
+    "effects": [{ "type": "smoke", "color": "#f8f9fa" }],
+    "explanation": "Garam amonium yang dipanaskan bersama basa kuat melepas gas NH₃ yang berbau menyengat. Cara ini dipakai untuk menguji ion NH₄⁺.",
+    "rarity": "rare"
+  }
+]
