@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useProgress } from '../../stores/progressStore'
+import { sfx } from '../../lib/sound'
 import StationCanvas from '../../three/StationCanvas'
 import Equation from '../Equation'
 import Mascot from '../Mascot'
@@ -53,8 +54,11 @@ export default function CoinStation() {
   const s = STAGES[stage]
   const next = () => {
     setBusy(true)
+    sfx.pour()
     window.setTimeout(() => {
       setBusy(false)
+      if (stage + 1 === STAGES.length - 1) sfx.sparkle()
+      else sfx.ding()
       setStage((x) => x + 1)
       if (stage + 1 === STAGES.length - 1) addTo('stations', 'koin', 50)
     }, 1800)

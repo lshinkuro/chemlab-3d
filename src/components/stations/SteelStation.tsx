@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useProgress } from '../../stores/progressStore'
+import { sfx, useHum } from '../../lib/sound'
 import StationCanvas from '../../three/StationCanvas'
 import Equation from '../Equation'
 import Mascot from '../Mascot'
@@ -96,9 +97,11 @@ export default function SteelStation() {
   const [alloy, setAlloy] = useState<Alloy>({ cr: false, ni: false, mn: false })
   const [product, setProduct] = useState<ReturnType<typeof classify> | null>(null)
   const addTo = useProgress((s) => s.addTo)
+  useHum('hiss', blastStep > 0 && !product)
 
   useEffect(() => {
     if (blastStep === 0 || blastStep >= BLAST.length) return
+    sfx.fizz()
     const t = window.setTimeout(() => setBlastStep((s) => s + 1), 1600)
     return () => window.clearTimeout(t)
   }, [blastStep])
@@ -113,6 +116,8 @@ export default function SteelStation() {
   const cast = () => {
     const p = classify(carbon, alloy)
     setProduct(p)
+    sfx.clang()
+    sfx.sizzle()
     if (!p.name.startsWith('Besi tuang')) addTo('stations', 'baja', 50)
   }
   const molten = blastStep >= BLAST.length
@@ -130,7 +135,7 @@ export default function SteelStation() {
       <aside className="panel shelf">
         <h2>1. Isi tanur</h2>
         {CHARGE.map((c) => (
-          <button key={c.id} className="reagent" disabled={loaded.includes(c.id) || blastStep > 0} onClick={() => setLoaded([...loaded, c.id])}>
+          <button key={c.id} className="reagent" disabled={loaded.includes(c.id) || blastStep > 0} onClick={() => (sfx.pour(), setLoaded([...loaded, c.id]))}>
             <span className="reagent-dot" style={{ background: c.color }} />
             <span><b>{c.name}</b><small><Equation ce={c.ce} /> {loaded.includes(c.id) && '✅'}</small></span>
           </button>
@@ -139,7 +144,7 @@ export default function SteelStation() {
 
         <h2>2. Konverter oksigen</h2>
         <p className="hint">Kadar karbon: <b>{carbon.toFixed(2)}%</b></p>
-        <button disabled={!molten || !!product || carbon <= 0.05} onClick={() => setCarbon((c) => Math.max(0.05, +(c * 0.55).toFixed(2)))}>
+        <button disabled={!molten || !!product || carbon <= 0.05} onClick={() => (sfx.whoosh(), setCarbon((c) => Math.max(0.05, +(c * 0.55).toFixed(2))))}>
           🫧 Tiup O₂ (bakar karbon)
         </button>
         <h3>Tambah logam paduan</h3>

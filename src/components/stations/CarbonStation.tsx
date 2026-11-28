@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { ALLOTROPES, buildChain, PRESETS, type Molecule } from '../../engine/molecules'
 import { useProgress } from '../../stores/progressStore'
+import { sfx } from '../../lib/sound'
 import StationCanvas from '../../three/StationCanvas'
 import Equation from '../Equation'
 import Mascot from '../Mascot'
@@ -71,7 +72,7 @@ export default function CarbonStation() {
   const alloMol = useMemo(() => a.build(), [a])
 
   const key = tab === 'rantai' ? chain.name : tab === 'gugus' ? p.id : a.id
-  useEffect(() => addTo('molecules', key, 10), [key, addTo])
+  useEffect(() => (addTo('molecules', key, 10), sfx.click()), [key, addTo])
 
   const molecule = tab === 'rantai' ? chain.molecule : tab === 'gugus' ? p.molecule : alloMol
 

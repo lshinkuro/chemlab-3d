@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { colorName } from '../engine/colorName'
-import { chemicals, liquidColor, pH, solids } from '../engine/reactionEngine'
+import { chemicals, liquidColor, pH, reactions, solids, type Reaction } from '../engine/reactionEngine'
+import { useProgress } from '../stores/progressStore'
 import { sfx } from '../lib/sound'
 import { useLab } from '../stores/labStore'
 import Equation from './Equation'
@@ -15,6 +16,36 @@ const HAZARD_LABEL: Record<string, string> = {
   flammable: '🔥 mudah terbakar',
   oxidizer: '⭕ oksidator',
   harmful: '❗ berbahaya',
+}
+
+// Open-ended goals for the free lab, checked against reactions already discovered (no extra saved state).
+const has = (t: string) => (r: Reaction) => r.effects.some((e) => e.type === t)
+const MISSIONS: { label: string; done: (r: Reaction) => boolean }[] = [
+  { label: '🫧 Hasilkan gelembung gas', done: has('bubbles') },
+  { label: '🧱 Buat endapan', done: has('precipitate') },
+  { label: '⚖️ Netralkan asam dengan basa', done: (r) => r.type === 'netralisasi' },
+  { label: '🔄 Temukan reaksi redoks', done: (r) => r.type === 'redoks' },
+  { label: '🌡️ Temukan reaksi eksoterm', done: (r) => r.deltaH !== null && r.deltaH < 0 },
+  { label: '🌫️ Keluarkan asap atau uap', done: has('smoke') },
+  { label: '🧽 Bikin busa menyembur', done: has('foam') },
+  { label: '💥 Picu ledakan kecil', done: has('explosion') },
+]
+
+function Missions() {
+  const t = useT()
+  const discovered = useProgress((s) => s.discovered)
+  const found = reactions.filter((r) => discovered.includes(r.id))
+  const done = MISSIONS.map((m) => found.some(m.done))
+  return (
+    <details className="missions" open>
+      <summary>🎯 {t('Misi lab')} <b>{done.filter(Boolean).length}/{MISSIONS.length}</b></summary>
+      <ul>
+        {MISSIONS.map((m, i) => (
+          <li key={m.label} className={done[i] ? 'done' : ''}>{t(m.label)}{done[i] && ' ✅'}</li>
+        ))}
+      </ul>
+    </details>
+  )
 }
 
 const REACTION_TYPE: Record<string, string> = { netralisasi: 'Netralisasi', pengendapan: 'Pengendapan', redoks: 'Redoks', gas: 'Pembentukan gas' }
@@ -105,6 +136,7 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
 
       <aside className="panel info">
         {guide ?? <Mascot say={tip} size={80} />}
+        {!guide && <Missions />}
         <h2>{t('Gelas kimia')}</h2>
         <dl>
           <dt>{t('Volume')}</dt>
