@@ -8,8 +8,8 @@ import { supabase, supabaseReady } from './supabase'
 
 export const useAuth = create<{ session: Session | null; syncing: boolean }>(() => ({ session: null, syncing: false }))
 
-const KINDS = ['flames', 'stations', 'molecules', 'atomChallenges', 'practicums'] as const
-const EMPTY: ProgressData = { xp: 0, discovered: [], quizBest: {}, pretest: {}, flames: [], practicums: [], stations: [], atomChallenges: [], molecules: [], badges: [] }
+const KINDS = ['flames', 'stations', 'molecules', 'atomChallenges', 'practicums', 'balanced', 'days', 'dailyDone'] as const
+const EMPTY: ProgressData = { xp: 0, discovered: [], quizBest: {}, pretest: {}, flames: [], practicums: [], stations: [], atomChallenges: [], molecules: [], badges: [], balanced: [], days: [], dailyDone: [] }
 let pulling = false
 
 const fresh = <T,>(cur: T[], prev: T[]) => cur.filter((x) => !prev.includes(x))
@@ -57,6 +57,10 @@ async function pull() {
     molecules: items('molecules'),
     practicums: items('practicums'),
     atomChallenges: items('atomChallenges').map(Number),
+    balanced: items('balanced'),
+    // Keep today's local activity even if its award call has not reached the server yet.
+    days: [...new Set([...items('days'), ...useProgress.getState().days])],
+    dailyDone: [...new Set([...items('dailyDone'), ...useProgress.getState().dailyDone])],
     badges: (badges.data ?? []).map((b) => b.badge_id),
     pretest: Object.fromEntries((pre.data ?? []).map((r) => [r.lesson_slug, { score: r.score, total: r.total }])),
   })
@@ -104,7 +108,7 @@ export const signOut = () => supabase?.auth.signOut()
 // UU PDP: students can download everything we hold about them, and delete it.
 export async function exportMyData() {
   const user = useAuth.getState().session?.user
-  const { toast: _t, discover: _d, quizDone: _q, pretestDone: _p, addTo: _a, atomChallenge: _c, reset: _r, ...local } = useProgress.getState()
+  const { toast: _t, act: _ac, solve: _so, discover: _d, quizDone: _q, pretestDone: _p, addTo: _a, atomChallenge: _c, reset: _r, ...local } = useProgress.getState()
   const data: Record<string, unknown> = { exportedAt: new Date().toISOString(), deviceProgress: local }
   if (supabase && user) {
     const tables = ['profiles', 'discoveries', 'quiz_results', 'achievements', 'badges', 'practicum_results', 'pretest_results', 'class_members']
