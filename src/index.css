@@ -258,8 +258,8 @@ dd { margin: 0; font-weight: 800; }
 .legend button { font-size: 0.82rem; padding: 0.25rem 0.7rem; border-radius: 999px; }
 .legend button[aria-pressed='true'] { background: var(--cat); }
 .chip-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--cat); border: 2px solid var(--ink); }
-.periodic-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.2rem; align-items: start; }
-.table-scroll { overflow-x: auto; padding: 4px 8px 8px 4px; }
+.periodic-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.2rem; align-items: start; }
+.table-scroll { overflow-x: auto; padding: 4px 8px 8px 4px; position: relative; } /* contains the absolutely positioned .sr-only names */
 .ptable { display: grid; grid-template-columns: 1.4rem repeat(18, minmax(42px, 1fr)); grid-template-rows: 1.4rem repeat(7, auto) 0.8rem auto auto; gap: 4px; min-width: 820px; }
 .pgroup { font-size: 0.7rem; font-weight: 800; color: var(--muted); display: grid; place-items: center; }
 .pplace { font-size: 0.62rem; font-weight: 800; border: 2px dashed var(--ink); border-radius: 8px; display: grid; place-items: center; text-align: center; opacity: 0.6; }
@@ -351,7 +351,7 @@ dd { margin: 0; font-weight: 800; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
-  .hero, .lesson-body, .periodic-layout { grid-template-columns: 1fr; }
+  .hero, .lesson-body, .periodic-layout { grid-template-columns: minmax(0, 1fr); }
   .features { grid-template-columns: repeat(2, 1fr); }
   .tokoh, .element-card { position: static; }
   .lab { grid-template-columns: 1fr; height: auto; }
@@ -388,7 +388,7 @@ dd { margin: 0; font-weight: 800; }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; }
 
 .settings-toggle { background: transparent; border-color: rgba(255, 255, 255, 0.35); color: #fff; box-shadow: none; padding: 0.3rem 0.55rem; }
-.settings { border: var(--line); border-radius: 22px; box-shadow: var(--pop); padding: 1.2rem 1.4rem; max-width: min(460px, calc(100vw - 32px)); color: var(--ink); }
+.settings { max-height: calc(100dvh - 32px); overflow-y: auto; border: var(--line); border-radius: 22px; box-shadow: var(--pop); padding: 1.2rem 1.4rem; max-width: min(460px, calc(100vw - 32px)); color: var(--ink); }
 .settings::backdrop { background: rgba(29, 27, 75, 0.45); }
 .settings fieldset { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
 .settings legend { font-weight: 800; margin-bottom: 0.3rem; }

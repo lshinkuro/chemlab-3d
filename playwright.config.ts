@@ -6,6 +6,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   use: {
     baseURL: 'http://localhost:4173',
+    locale: 'id-ID', // the default UI language for Indonesian browsers; one test switches to English
     // Software WebGL so the 3D scenes render on CI machines without a GPU.
     launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
   },

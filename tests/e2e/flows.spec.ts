@@ -63,3 +63,29 @@ test('settings: larger text is applied and remembered', async ({ page }) => {
   await page.reload()
   expect(await page.evaluate(() => document.documentElement.style.fontSize)).toBe('115%')
 })
+
+test('English: language switch translates the interface and names', async ({ page, isMobile }) => {
+  await page.goto('/tabel')
+  await page.getByRole('button', { name: 'Pengaturan' }).click()
+  await page.getByRole('button', { name: 'English' }).click()
+  await page.getByRole('button', { name: 'Done', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Periodic Table')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await page.getByRole('searchbox').fill('gold')
+  await page.getByRole('button', { name: /79 Au Gold/ }).click()
+  await expect(page.locator('.element-card h2')).toHaveText('Gold')
+  await page.goto('/lab/campur')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What shall we make today?')
+  await expect(page.getByText('Elephant Toothpaste')).toBeVisible()
+  if (isMobile) await page.getByRole('button', { name: /Menu/ }).click()
+  await expect(page.getByRole('link', { name: /Lessons/ }).first()).toBeVisible()
+})
+
+test('no page-level horizontal scroll on key pages', async ({ page }) => {
+  for (const path of ['/', '/materi/atom-unsur', '/lab/campur', '/tabel', '/praktikum/titrasi', '/profil']) {
+    await page.goto(path)
+    await page.locator('main h1').first().waitFor()
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow, path).toBeLessThanOrEqual(1)
+  }
+})

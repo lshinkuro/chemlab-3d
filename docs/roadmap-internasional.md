@@ -6,6 +6,19 @@ Legenda: 🤖 dikerjakan Claude di kode · 👤 butuh tindakan pemilik proyek (a
 
 Semua dikerjakan di branch `international`, satu commit per fase, lalu dibuka satu PR ke `main`.
 
+## Status (28 November 2026)
+
+| Fase | Status |
+|---|---|
+| A Kredibilitas, privasi, pemantauan | ✅ Kode selesai. 👤 A4 cari guru untuk review, A8 aktifkan Analytics di dashboard Vercel, A9 pasang SMTP |
+| B Ditemukan & cepat | ✅ Selesai. 👤 B7 domain sendiri |
+| C Aksesibilitas & kualitas | ✅ Selesai: axe WCAG 2.2 AA lolos di 12 halaman × 2 ukuran layar, 40 E2E, CI |
+| D Bukti belajar & sekolah | ✅ D1–D3 selesai. 👤 D3 jadikan akun Anda `editor`; D4 Google Classroom ditunda |
+| E Konten & pengalaman | ✅ 67 reaksi, 12 praktikum, suara, tutorial |
+| F Internasionalisasi | ✅ F1–F3 selesai (antarmuka + semua nama). ⏳ F4 isi bab, soal, petunjuk praktikum, dan stasiun menunggu review guru |
+
+**Belum diukur:** skor Lighthouse. Jalankan `npx lighthouse https://<domain> --view` setelah deploy.
+
 ---
 
 ## Fase A: Kredibilitas, privasi, pemantauan

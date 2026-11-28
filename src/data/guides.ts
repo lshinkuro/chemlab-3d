@@ -2,6 +2,8 @@ import { chemicals, liquidColor, pH, reactions, type Container, type Reaction } 
 import type { LabEvent } from '../stores/labStore'
 import type { Question } from './lessons'
 import practicumData from './practicums.json'
+import { EN } from './en'
+import { useSettings } from '../stores/settingsStore'
 
 // Guides are stored as plain data (so they can live in a database) and turned into runnable steps here.
 
@@ -48,12 +50,20 @@ export function evaluate(k: Check, ev: LabEvent[], c: Container): boolean {
   )
 }
 
+const en = () => useSettings.getState().lang === 'en'
+
+// Generated step texts follow the current language (getters are read at render time).
+// shortcut: hand-written step texts and notes in practicums.json stay Indonesian until roadmap F4.
 export function toStep(spec: StepSpec): Step {
-  if ('safety' in spec) return { text: 'Pakai kacamata pelindung & jas lab 🥽', manual: true, check: () => false }
-  if ('reset' in spec) return { text: 'Kosongkan gelas dengan tombol ♻️ Reset', target: 'reset', check: (ev, c) => evaluate({ empty: true }, ev, c) }
+  if ('safety' in spec) return { get text() { return en() ? 'Put on safety goggles & lab coat 🥽' : 'Pakai kacamata pelindung & jas lab 🥽' }, manual: true, check: () => false }
+  if ('reset' in spec) return { get text() { return en() ? 'Empty the beaker with ♻️ Reset' : 'Kosongkan gelas dengan tombol ♻️ Reset' }, target: 'reset', check: (ev, c) => evaluate({ empty: true }, ev, c) }
   if ('pour' in spec) {
     const k = spec.check ?? { poured: spec.pour }
-    return { text: `Tuang ${chemicals[spec.pour].name}${spec.note ?? ''}`, target: spec.pour, hint: spec.hint, check: (ev, c) => evaluate(k, ev, c) }
+    const id = spec.pour
+    return {
+      get text() { return en() ? `Pour ${EN.chemicals[id] ?? chemicals[id].name}${(spec.note ?? '').replace('boleh 2×', 'up to 2×').replace('katalis', 'catalyst')}` : `Tuang ${chemicals[id].name}${spec.note ?? ''}` },
+      target: id, hint: spec.hint, check: (ev, c) => evaluate(k, ev, c),
+    }
   }
   return { text: spec.text, target: spec.target, hint: spec.hint, check: (ev, c) => evaluate(spec.check, ev, c) }
 }
@@ -97,7 +107,7 @@ function stepsFor(r: Reaction, depth = 0): StepSpec[] {
   const minTemp = r.conditions?.minTemp
   if (minTemp)
     steps.push({
-      text: `Panaskan 🔥 sampai ≥ ${minTemp} °C`,
+      text: `Panaskan 🔥 sampai ≥ ${minTemp} °C`, // StepSpec text: stays Indonesian (shortcut above)
       hint: minTemp > 100 ? 'Jangan tambahkan air: larutan berair tidak bisa lebih panas dari 100 °C.' : undefined,
       target: 'heat',
       check: { tempAtLeast: minTemp },

@@ -6,8 +6,11 @@ import AccountBox from './AccountBox'
 import { JoinClass } from './TeacherPage'
 import Equation from './Equation'
 import Mascot from './Mascot'
+import { useNames, useT } from '../lib/i18n'
 
 export default function ProfilePage() {
+  const t = useT()
+  const names = useNames()
   const p = useProgress()
   const { level, title, progress } = levelOf(p.xp)
   const perfect = lessons.filter((l) => p.quizBest[l.slug] === quizSize(l.quiz)).length
@@ -20,7 +23,7 @@ export default function ProfilePage() {
     <div className="page">
       <div className="page-head">
         <div>
-          <h1>Profil & Buku Reaksi</h1>
+          <h1>{t('Profil & Buku Reaksi')}</h1>
           <AccountBox />
         </div>
         <Mascot size={90} say={`Level ${level}, gelar ${title}. ${100 - progress} XP lagi menuju level berikutnya!`} />
@@ -28,9 +31,9 @@ export default function ProfilePage() {
 
       <section className="profile-stats">
         <div className="stat tone-grape"><b>Lv {level}</b><span>{title}</span></div>
-        <div className="stat tone-mint"><b>{p.xp}</b><span>XP total</span></div>
-        <div className="stat tone-lemon"><b>{p.discovered.length}/{reactions.length}</b><span>Reaksi ditemukan</span></div>
-        <div className="stat tone-bubble"><b>{perfect}/{lessons.length}</b><span>Kuis sempurna</span></div>
+        <div className="stat tone-mint"><b>{p.xp}</b><span>{t('XP total')}</span></div>
+        <div className="stat tone-lemon"><b>{p.discovered.length}/{reactions.length}</b><span>{t('Reaksi ditemukan')}</span></div>
+        <div className="stat tone-bubble"><b>{perfect}/{lessons.length}</b><span>{t('Kuis sempurna')}</span></div>
         <div className="stat tone-white">
           <b>{paired.length ? `${prePct}% → ${postPct}%` : '–'}</b>
           <span>{paired.length ? `Kenaikan skor (pre-test → kuis), ${paired.length} bab` : 'Kerjakan pre-test & kuis untuk melihat kenaikan skormu'}</span>
@@ -39,7 +42,7 @@ export default function ProfilePage() {
 
       <JoinClass />
 
-      <h2>Badge</h2>
+      <h2>{t('Badge')}</h2>
       <ul className="badges">
         {BADGES.map((b) => {
           const got = p.badges.includes(b.id)
@@ -53,13 +56,13 @@ export default function ProfilePage() {
         })}
       </ul>
 
-      <h2>📖 Buku Reaksi</h2>
+      <h2>{t('📖 Buku Reaksi')}</h2>
       <ul className="reaction-book">
         {reactions.map((r) => {
           const got = p.discovered.includes(r.id)
           return (
             <li key={r.id} className={`rarity-card rarity-${r.rarity} ${got ? '' : 'locked'}`}>
-              <b>{got ? r.name : '???'}</b>
+              <b>{got ? names.reaction(r.id, r.name) : '???'}</b>
               <span className={`rarity rarity-${r.rarity}`}>{r.rarity}</span>
               {got ? <Equation ce={r.equation} /> : <a href={`/lab/campur/${r.id}`}>Coba temukan →</a>}
             </li>
@@ -67,7 +70,7 @@ export default function ProfilePage() {
         })}
       </ul>
 
-      <button className="danger" onClick={() => confirm('Hapus semua progres (XP, badge, reaksi)?') && p.reset()}>Hapus progres</button>
+      <button className="danger" onClick={() => confirm('Hapus semua progres (XP, badge, reaksi)?') && p.reset()}>{t('Hapus progres')}</button>
     </div>
   )
 }

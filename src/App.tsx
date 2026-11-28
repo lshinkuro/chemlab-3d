@@ -11,6 +11,7 @@ import { useMeta } from './lib/meta'
 import { usePath } from './lib/router'
 import { sfx } from './lib/sound'
 import { levelOf, useProgress } from './stores/progressStore'
+import { useLang, useT } from './lib/i18n'
 
 // Each page is its own chunk so the first visit downloads only what it shows.
 const AtomBuilder = lazy(() => import('./components/AtomBuilder'))
@@ -90,6 +91,9 @@ function metaFor(page: string, param?: string): [string, string] {
 }
 
 export default function App() {
+  const t = useT()
+  const lang = useLang()
+  useEffect(() => void (document.documentElement.lang = lang), [lang])
   const [page = '', param, sub] = useRoute()
   useMeta(...metaFor(page, param))
   // Move focus to the page heading after navigation so screen readers announce the new page.
@@ -113,18 +117,18 @@ export default function App() {
   useEffect(() => setMenuOpen(false), [page, param, sub]) // close the phone menu after navigating
   return (
     <div className="app">
-      <a className="skip-link" href="#konten" onClick={(e) => (e.preventDefault(), mainRef.current?.focus())}>Lewati ke konten</a>
+      <a className="skip-link" href="#konten" onClick={(e) => (e.preventDefault(), mainRef.current?.focus())}>{t('Lewati ke konten')}</a>
       <header className={`topbar ${menuOpen ? 'open' : ''}`}>
         <a className="brand" href="/">
           <span className="brand-flask">⚗️</span> ChemLab
         </a>
         <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>
-          <span aria-hidden>{menuOpen ? '✕' : '☰'}</span> Menu
+          <span aria-hidden>{menuOpen ? '✕' : '☰'}</span> {t('Menu')}
         </button>
         <nav id="main-nav" aria-label="Menu utama">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} aria-current={active === n.href ? 'page' : undefined}>
-              <span aria-hidden>{n.icon}</span> {n.label}
+              <span aria-hidden>{n.icon}</span> {t(n.label)}
             </a>
           ))}
         </nav>
@@ -133,7 +137,7 @@ export default function App() {
       </header>
       <main id="konten" ref={mainRef} tabIndex={-1} data-content={contentVersion}>
         <ErrorBoundary key={page + (param ?? '')}>
-        <Suspense fallback={<p className="page loading-page">Memuat…</p>}>
+        <Suspense fallback={<p className="page loading-page">{t('Memuat…')}</p>}>
         {page === 'materi' && param ? (
           <LessonView slug={param} />
         ) : page === 'materi' ? (
@@ -166,13 +170,13 @@ export default function App() {
       </main>
       <Toast />
       <footer className="site-footer">
-        <p>⚠️ Simulasi ini untuk pembelajaran. Jangan mencoba reaksi berbahaya di rumah.</p>
+        <p>{t('⚠️ Simulasi ini untuk pembelajaran. Jangan mencoba reaksi berbahaya di rumah.')}</p>
         <nav aria-label="Tautan bawah">
-          <a href="/guru">Mode Guru</a>
-          <a href="/tentang">Tentang & metodologi</a>
-          <a href="/privasi">Privasi</a>
-          <a href="/syarat">Syarat</a>
-          <a href="https://github.com/lshinkuro/chemlab-3d/issues/new" target="_blank" rel="noreferrer">Laporkan kesalahan</a>
+          <a href="/guru">{t('Mode Guru')}</a>
+          <a href="/tentang">{t('Tentang & metodologi')}</a>
+          <a href="/privasi">{t('Privasi')}</a>
+          <a href="/syarat">{t('Syarat')}</a>
+          <a href="https://github.com/lshinkuro/chemlab-3d/issues/new" target="_blank" rel="noreferrer">{t('Laporkan kesalahan')}</a>
         </nav>
       </footer>
       <Analytics />

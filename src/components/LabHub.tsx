@@ -3,6 +3,7 @@ import { reactions } from '../engine/reactionEngine'
 import { useProgress } from '../stores/progressStore'
 import MixingBench from './MixingBench'
 import Mascot from './Mascot'
+import { useT } from '../lib/i18n'
 
 const STATIONS = {
   campur: { icon: '🧪', title: 'Meja Campur', text: `${reactions.length} reaksi: endapan, gas, busa raksasa, ular gula, kristal perak, dan lain-lain.`, tone: 'mint', page: MixingBench },
@@ -14,13 +15,14 @@ const STATIONS = {
 } as const
 
 export default function LabHub({ station, sub }: { station?: string; sub?: string }) {
+  const t = useT()
   const discovered = useProgress((s) => s.discovered)
   const s = station ? STATIONS[station as keyof typeof STATIONS] : undefined
   if (s) {
     const Page = s.page as ComponentType<{ sub?: string }> // only the mixing bench uses `sub`
     return (
       <Suspense fallback={<p className="page">Menyiapkan stasiun…</p>}>
-        {station !== 'campur' && <a href="/lab" className="back back-bar">← Semua stasiun lab</a>}
+        {station !== 'campur' && <a href="/lab" className="back back-bar">{t('← Semua stasiun lab')}</a>}
         <Page sub={sub} />
       </Suspense>
     )
@@ -29,8 +31,8 @@ export default function LabHub({ station, sub }: { station?: string; sub?: strin
     <div className="page">
       <div className="page-head">
         <div>
-          <h1>Lab Kimia 3D</h1>
-          <p>Pilih stasiun percobaan. Semua aman, tidak ada yang benar-benar meledak.</p>
+          <h1>{t('Lab Kimia 3D')}</h1>
+          <p>{t('Pilih stasiun percobaan. Semua aman, tidak ada yang benar-benar meledak.')}</p>
         </div>
         <Mascot size={90} say={`Kamu sudah menemukan ${discovered.length} dari ${reactions.length} reaksi. Ayo kumpulkan semua!`} />
       </div>
@@ -38,13 +40,13 @@ export default function LabHub({ station, sub }: { station?: string; sub?: strin
         {Object.entries(STATIONS).map(([id, st]) => (
           <a key={id} href={`/lab/${id}`} className={`feature tone-${st.tone}`}>
             <span className="feature-icon" aria-hidden>{st.icon}</span>
-            <h2>{st.title}</h2>
+            <h2>{t(st.title)}</h2>
             <p>{st.text}</p>
           </a>
         ))}
         <a href="/praktikum" className="feature tone-white">
           <span className="feature-icon" aria-hidden>🥼</span>
-          <h2>Praktikum Terpandu</h2>
+          <h2>{t('Praktikum Terpandu')}</h2>
           <p>Langkah demi langkah seperti praktikum di sekolah, lengkap dengan laporan yang bisa dicetak.</p>
         </a>
       </div>

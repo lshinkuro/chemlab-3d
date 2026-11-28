@@ -7,6 +7,7 @@ import { scientists } from '../data/scientists'
 import Equation from './Equation'
 import Mascot from './Mascot'
 import Scientist from './Scientist'
+import { useNames, useT } from '../lib/i18n'
 
 type Picked = Record<number, number>
 
@@ -44,6 +45,7 @@ const PRETEST_SIZE = 3
 
 // A short check before reading; the first attempt is kept to measure learning gain against the quiz.
 function Pretest({ slug, bank }: { slug: string; bank: Question[] }) {
+  const t = useT()
   const result = useProgress((s) => s.pretest[slug])
   const best = useProgress((s) => s.quizBest[slug])
   const pretestDone = useProgress((s) => s.pretestDone)
@@ -64,7 +66,7 @@ function Pretest({ slug, bank }: { slug: string; bank: Question[] }) {
     )
   return (
     <section className="pretest" aria-labelledby="pretest-title">
-      <h2 id="pretest-title">📝 Cek pemahaman awal</h2>
+      <h2 id="pretest-title">{t('📝 Cek pemahaman awal')}</h2>
       <p>{PRETEST_SIZE} soal singkat sebelum membaca. Tidak apa-apa kalau salah: skornya hanya untuk melihat seberapa banyak kamu belajar dari bab ini.</p>
       <QuestionList questions={questions} picked={picked} pick={setPicked} explain={false} />
       {answered ? (
@@ -73,13 +75,14 @@ function Pretest({ slug, bank }: { slug: string; bank: Question[] }) {
           <button onClick={() => setOpen(false)}>Tutup</button>
         </p>
       ) : (
-        <button onClick={() => setOpen(false)}>Lewati pre-test</button>
+        <button onClick={() => setOpen(false)}>{t('Lewati pre-test')}</button>
       )}
     </section>
   )
 }
 
 function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
+  const t = useT()
   const [questions, setQuestions] = useState(() => drawQuiz(bank))
   const [picked, setPicked] = useState<Picked>({})
   const quizDone = useProgress((s) => s.quizDone)
@@ -91,13 +94,13 @@ function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
   }, [done, correct, questions.length, quizDone, slug])
   return (
     <section className="quiz" aria-labelledby="quiz-title">
-      <h2 id="quiz-title">Kuis {best !== undefined && <small className="best">Skor terbaik: {best}/{questions.length}</small>}</h2>
+      <h2 id="quiz-title">{t('Kuis')} {best !== undefined && <small className="best">{t('Skor terbaik')}: {best}/{questions.length}</small>}</h2>
       <p className="quiz-note">{questions.length} soal diacak dari bank {bank.length} soal. Setiap kali diulang, soal dan urutan jawabannya berbeda.</p>
       <QuestionList questions={questions} picked={picked} pick={setPicked} />
       {done === questions.length && (
         <div className="score">
           <b>
-            Skor: {correct}/{questions.length}
+            {t('Skor')}: {correct}/{questions.length}
           </b>
           <button
             onClick={() => {
@@ -105,7 +108,7 @@ function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
               setPicked({})
             }}
           >
-            🔀 Soal baru
+            {t('🔀 Soal baru')}
           </button>
         </div>
       )}
@@ -114,6 +117,8 @@ function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
 }
 
 export default function LessonView({ slug }: { slug: string }) {
+  const t = useT()
+  const names = useNames()
   const i = lessons.findIndex((l) => l.slug === slug)
   const lesson = lessons[i]
   if (!lesson) return <p className="page">Bab tidak ditemukan. <a href="/materi">Kembali ke daftar materi</a>.</p>
@@ -122,12 +127,12 @@ export default function LessonView({ slug }: { slug: string }) {
 
   return (
     <article className="page lesson" key={slug}>
-      <a href="/materi" className="back">← Semua bab</a>
+      <a href="/materi" className="back">{t('← Semua bab')}</a>
       <header className="lesson-head">
         <span className="lesson-emoji" aria-hidden>{lesson.emoji}</span>
         <div>
-          <span className="chapter-no">Bab {lesson.no} · Kelas {lesson.kelas}</span>
-          <h1>{lesson.title}</h1>
+          <span className="chapter-no">{t('Bab')} {lesson.no} · {t('Kelas')} {lesson.kelas}</span>
+          <h1>{names.lesson(slug, lesson.title)}</h1>
         </div>
       </header>
       <ul className="curriculum" aria-label="Pemetaan kurikulum">
@@ -137,13 +142,14 @@ export default function LessonView({ slug }: { slug: string }) {
         ))}
         {CURRICULUM[slug]?.ngss.map((c) => <li key={c} title="Next Generation Science Standards">🇺🇸 NGSS {c}</li>)}
         <li className={lesson.reviewedBy ? 'reviewed' : 'unreviewed'}>
-          {lesson.reviewedBy ? `✅ Direview ${lesson.reviewedBy}${lesson.reviewedAt ? `, ${lesson.reviewedAt}` : ''}` : '⏳ Belum direview guru'}
+          {lesson.reviewedBy ? `✅ ${names.lang === 'en' ? 'Reviewed by' : 'Direview'} ${lesson.reviewedBy}${lesson.reviewedAt ? `, ${lesson.reviewedAt}` : ''}` : t('⏳ Belum direview guru')}
         </li>
       </ul>
       <Mascot say={lesson.hook} />
 
       <div className="lesson-body">
         <div className="sections">
+          {names.lang === 'en' && <p className="observe" lang="en">🌐 {t('Isi bab ini belum tersedia dalam bahasa Inggris. Terjemahan menyusul setelah materi direview guru.')}</p>}
           <Pretest key={slug} slug={slug} bank={lesson.quiz} />
           {lesson.sections.map((s) => (
             <section key={s.title} className="concept">
@@ -160,7 +166,7 @@ export default function LessonView({ slug }: { slug: string }) {
           ))}
           {lesson.tryIn && (
             <a className="btn btn-orange try" href={lesson.tryIn === 'lab' ? '/lab' : '/atom'}>
-              {lesson.tryIn === 'lab' ? '🧪 Coba di Lab 3D' : '⚛️ Coba di Atom Builder'}
+              {t(lesson.tryIn === 'lab' ? '🧪 Coba di Lab 3D' : '⚛️ Coba di Atom Builder')}
             </a>
           )}
           <Quiz key={slug} slug={slug} bank={lesson.quiz} />
@@ -168,7 +174,7 @@ export default function LessonView({ slug }: { slug: string }) {
 
         {lesson.scientists && (
           <aside className="tokoh">
-            <h2>Tokoh di bab ini</h2>
+            <h2>{t('Tokoh di bab ini')}</h2>
             {lesson.scientists.map((id) => {
               const s = scientists[id]
               return (
@@ -187,8 +193,8 @@ export default function LessonView({ slug }: { slug: string }) {
       </div>
 
       <nav className="lesson-nav" aria-label="Bab lain">
-        {prev ? <a className="btn" href={`/materi/${prev.slug}`}>← Bab {prev.no}: {prev.title}</a> : <span />}
-        {next && <a className="btn" href={`/materi/${next.slug}`}>Bab {next.no}: {next.title} →</a>}
+        {prev ? <a className="btn" href={`/materi/${prev.slug}`}>← {t('Bab')} {prev.no}: {names.lesson(prev.slug, prev.title)}</a> : <span />}
+        {next && <a className="btn" href={`/materi/${next.slug}`}>{t('Bab')} {next.no}: {names.lesson(next.slug, next.title)} →</a>}
       </nav>
     </article>
   )

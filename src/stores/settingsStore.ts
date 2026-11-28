@@ -2,8 +2,10 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 
 export type Graphics = 'rendah' | 'sedang' | 'tinggi'
+export type Lang = 'id' | 'en'
 
 type Settings = {
+  lang: Lang
   graphics: Graphics
   reduceMotion: boolean
   textScale: 1 | 1.15 | 1.3
@@ -13,13 +15,15 @@ type Settings = {
 }
 
 // Weak devices (school laptops, budget phones) start on low graphics.
-const nav = navigator as Navigator & { deviceMemory?: number }
+const nav = (globalThis.navigator ?? {}) as Navigator & { deviceMemory?: number }
 const weak = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4
-const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+const prefersReduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches // absent in Node tests
 
 export const useSettings = create<Settings>()(
   persist(
     (set) => ({
+      // Indonesian browsers get Indonesian, everyone else English.
+      lang: nav.language?.toLowerCase().startsWith('id') ? 'id' : 'en',
       graphics: weak ? 'rendah' : 'tinggi',
       reduceMotion: prefersReduced,
       textScale: 1,
