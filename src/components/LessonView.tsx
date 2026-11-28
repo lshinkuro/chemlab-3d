@@ -8,6 +8,7 @@ import Equation from './Equation'
 import Mascot from './Mascot'
 import Scientist from './Scientist'
 import { useNames, useT } from '../lib/i18n'
+import Photo, { lessonPhoto } from './Photo'
 
 type Picked = Record<number, number>
 
@@ -135,6 +136,9 @@ export default function LessonView({ slug }: { slug: string }) {
           <h1>{names.lesson(slug, lesson.title)}</h1>
         </div>
       </header>
+      {lessonPhoto(slug) && (
+        <Photo photo={lessonPhoto(slug)!} alt={`${t('Gambar ilustrasi')}: ${lessonPhoto(slug)!.article}`} className="lesson-photo" />
+      )}
       <ul className="curriculum" aria-label="Pemetaan kurikulum">
         <li title="Kurikulum Merdeka">🇮🇩 Kurikulum Merdeka {fase(lesson.kelas)}</li>
         {CURRICULUM[slug]?.igcse.map((t) => (

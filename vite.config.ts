@@ -30,6 +30,8 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // the 3D chunk is ~1 MB
         navigateFallback: '/index.html',
         runtimeCaching: [
+          // Element & chapter photos from Wikimedia, so they also show offline after the first visit.
+          { urlPattern: /^https:\/\/(upload|thumb)\.wikimedia\.org\/.*/, handler: 'CacheFirst', options: { cacheName: 'photos', expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 90 }, cacheableResponse: { statuses: [0, 200] } } },
           { urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, handler: 'CacheFirst', options: { cacheName: 'fonts', expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 } } },
         ],
       },
