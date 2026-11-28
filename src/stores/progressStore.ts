@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { lessons } from '../data/lessons'
+import { quizSize } from '../lib/quiz'
 
 export type ProgressData = {
   xp: number
@@ -26,7 +27,7 @@ export const BADGES: { id: string; icon: string; name: string; how: string; earn
   { id: 'raja-karbon', icon: '💎', name: 'Raja Karbon', how: 'Rakit 8 molekul karbon berbeda', earned: (p) => p.molecules.length >= 8 },
   { id: 'elektro', icon: '⚡', name: 'Pemecah Air', how: 'Lakukan elektrolisis air dan uji gasnya', earned: (p) => p.stations.includes('elektrolisis') },
   { id: 'arsitek-atom', icon: '⚛️', name: 'Arsitek Atom', how: 'Selesaikan semua tantangan Atom Builder', earned: (p) => p.atomChallenges.length >= 4 },
-  { id: 'kutu-buku', icon: '🧠', name: 'Kutu Buku', how: 'Dapat nilai sempurna di 5 kuis bab', earned: (p) => lessons.filter((l) => p.quizBest[l.slug] === l.quiz.length).length >= 5 },
+  { id: 'kutu-buku', icon: '🧠', name: 'Kutu Buku', how: 'Dapat nilai sempurna di 5 kuis bab', earned: (p) => lessons.filter((l) => p.quizBest[l.slug] === quizSize(l.quiz)).length >= 5 },
 ]
 
 export function levelOf(xp: number) {

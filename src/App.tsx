@@ -62,13 +62,18 @@ export default function App() {
   const contentVersion = useContent((s) => s.version)
   useEffect(() => void loadContent(), [])
   const active = '#/' + (page ?? '')
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => setMenuOpen(false), [page, param, sub]) // close the phone menu after navigating
   return (
     <div className="app">
-      <header className="topbar">
+      <header className={`topbar ${menuOpen ? 'open' : ''}`}>
         <a className="brand" href="#/">
           <span className="brand-flask">⚗️</span> ChemLab
         </a>
-        <nav aria-label="Menu utama">
+        <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>
+          <span aria-hidden>{menuOpen ? '✕' : '☰'}</span> Menu
+        </button>
+        <nav id="main-nav" aria-label="Menu utama">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} aria-current={active === n.href ? 'page' : undefined}>
               <span aria-hidden>{n.icon}</span> {n.label}

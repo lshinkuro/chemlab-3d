@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { practicums, type Practicum } from '../data/guides'
+import { drawQuiz } from '../lib/quiz'
 import { saveReport } from '../lib/sync'
 import { useProgress } from '../stores/progressStore'
 import GuidePanel, { useGuide } from './GuidePanel'
@@ -70,9 +71,10 @@ function Briefing({ p, start }: { p: Practicum; start: () => void }) {
 
 function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['report']>[0] }) {
   const [picked, setPicked] = useState<Record<number, number>>({})
+  const [questions] = useState(() => drawQuiz(p.questions, p.questions.length)) // all questions, options shuffled
   const addTo = useProgress((s) => s.addTo)
-  const answered = Object.keys(picked).length === p.questions.length
-  const score = p.questions.filter((q, i) => picked[i] === q.answer).length
+  const answered = Object.keys(picked).length === questions.length
+  const score = questions.filter((q, i) => picked[i] === q.answer).length
   const rows = p.report(events)
   useEffect(() => {
     if (!answered) return
@@ -101,7 +103,7 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
       </section>
       <section className="quiz">
         <h2>Pertanyaan analisis</h2>
-        {p.questions.map((q, i) => (
+        {questions.map((q, i) => (
           <fieldset key={q.q} className="question">
             <legend>{i + 1}. {q.q}</legend>
             <div className="options">
@@ -120,7 +122,7 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
         <section className="concept">
           <h2>Kesimpulan</h2>
           <p>{p.kesimpulan}</p>
-          <p><b>Skor analisis: {score}/{p.questions.length}</b> · +150 XP</p>
+          <p><b>Skor analisis: {score}/{questions.length}</b> · +150 XP</p>
           <div className="report-actions">
             <button className="btn-orange" onClick={() => window.print()}>🖨️ Cetak / simpan PDF</button>
             <a className="btn" href="#/praktikum">Praktikum lain</a>
