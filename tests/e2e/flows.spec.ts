@@ -82,7 +82,7 @@ test('English: language switch translates the interface and names', async ({ pag
 })
 
 test('no page-level horizontal scroll on key pages', async ({ page }) => {
-  for (const path of ['/', '/materi/atom-unsur', '/lab/campur', '/tabel', '/serba-serbi', '/praktikum/titrasi', '/profil']) {
+  for (const path of ['/', '/materi/atom-unsur', '/lab/campur', '/tabel', '/serba-serbi', '/setarakan', '/praktikum/titrasi', '/profil']) {
     await page.goto(path)
     await page.locator('main h1').first().waitFor()
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -97,4 +97,17 @@ test('element cards and chapters show attributed photos', async ({ page }) => {
   await expect(card.locator('figcaption')).toContainText('Wikimedia Commons')
   await page.goto('/materi/koloid')
   await expect(page.locator('.lesson-photo figcaption a').first()).toHaveAttribute('href', /wikimedia|wikipedia/)
+})
+
+test('balancing water earns XP, starts a streak and counts toward the daily challenge', async ({ page }) => {
+  await page.goto('/setarakan')
+  await page.getByRole('button', { name: 'Periksa' }).click()
+  await expect(page.locator('.bubble')).toContainText('Belum setara')
+  await page.getByRole('button', { name: 'Tambah koefisien H2', exact: true }).click()
+  await page.getByRole('button', { name: 'Tambah koefisien H2O' }).click()
+  await page.getByRole('button', { name: 'Periksa' }).click()
+  await expect(page.locator('.bubble')).toContainText('Setara!')
+  await expect(page.getByText('1/25 setara')).toBeVisible()
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: '1 hari beruntun' })).toBeVisible()
 })

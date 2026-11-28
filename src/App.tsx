@@ -10,7 +10,7 @@ import { ErrorBoundary } from './lib/errors'
 import { useMeta } from './lib/meta'
 import { usePath } from './lib/router'
 import { sfx } from './lib/sound'
-import { levelOf, useProgress } from './stores/progressStore'
+import { levelOf, streakOf, useProgress } from './stores/progressStore'
 import { useLang, useT } from './lib/i18n'
 
 // Each page is its own chunk so the first visit downloads only what it shows.
@@ -25,6 +25,7 @@ const AboutPage = lazy(() => import('./components/InfoPages').then((m) => ({ def
 const PrivacyPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.PrivacyPage })))
 const TeacherPage = lazy(() => import('./components/TeacherPage'))
 const EditorPage = lazy(() => import('./components/EditorPage'))
+const BalanceGame = lazy(() => import('./components/BalanceGame'))
 const TriviaPage = lazy(() => import('./components/TriviaPage'))
 const TermsPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.TermsPage })))
 
@@ -57,12 +58,14 @@ function Toast() {
 
 function XpPill() {
   const xp = useProgress((s) => s.xp)
+  const streak = streakOf(useProgress((s) => s.days))
   const { level, title, progress } = levelOf(xp)
   return (
     <a href="/profil" className="xp-pill" title={`${title}: buka profil`}>
       <b>Lv {level}</b>
       <span className="xp-bar"><span style={{ width: `${progress}%` }} /></span>
       <small>{xp} XP</small>
+      {streak > 0 && <small title={`${streak} hari beruntun`}>🔥{streak}</small>}
     </a>
   )
 }
@@ -82,6 +85,7 @@ function metaFor(page: string, param?: string): [string, string] {
     case 'praktikum': return ['Praktikum Terpandu', 'Praktikum kimia virtual langkah demi langkah, lengkap dengan analisis dan laporan yang bisa dicetak.']
     case 'tabel': return ['Tabel Periodik Interaktif', '118 unsur lengkap dengan konfigurasi elektron, sifat, dan data PubChem.']
     case 'atom': return ['Atom Builder', 'Rakit atom dari proton, neutron, dan elektron. Pelajari isotop dan ion secara interaktif.']
+    case 'setarakan': return ['Game Setarakan Reaksi', 'Latihan menyetarakan persamaan reaksi kimia: atur koefisien sampai jumlah atom kiri dan kanan sama.']
     case 'serba-serbi': return ['Serba-serbi Kimia', 'Sejarah kimia, fakta unik, campuran seru, trik sehari-hari, dan ide usaha dari bahan kimia sederhana.']
     case 'profil': return ['Profil & Buku Reaksi', 'XP, badge, dan koleksi reaksi yang sudah kamu temukan.']
     case 'guru': return ['Mode Guru', 'Buat kelas, bagikan kode, dan pantau XP, kuis, praktikum, serta kenaikan skor siswa.']
@@ -153,6 +157,8 @@ export default function App() {
           <ProfilePage />
         ) : page === 'tabel' ? (
           <PeriodicPage />
+        ) : page === 'setarakan' ? (
+          <BalanceGame />
         ) : page === 'serba-serbi' ? (
           <TriviaPage />
         ) : page === 'atom' ? (

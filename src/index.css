@@ -140,7 +140,7 @@ main:focus, main h1:focus { outline: none; }
 .orbit span:nth-child(3) { transform: scaleY(0.38); }
 .hero-prof .scientist { position: relative; filter: drop-shadow(6px 6px 0 var(--ink)); }
 
-.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0 3rem; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 3rem; }
 .feature { text-decoration: none; border: var(--line); border-radius: 22px; padding: 1.2rem; box-shadow: var(--pop); transition: transform 0.1s; }
 .feature:hover { transform: rotate(-1.5deg) translateY(-3px); }
 .feature-icon { font-size: 2.4rem; display: block; margin-bottom: 0.4rem; }
@@ -463,3 +463,33 @@ dd { margin: 0; font-weight: 800; }
 .trivia-ce { overflow-x: auto; }
 .trivia-safety { background: #fff1e6; border-left: 4px solid var(--orange); border-radius: 8px; padding: 0.4rem 0.6rem; font-size: 0.9rem; color: #7a3a00; }
 .trivia-card.featured { margin-bottom: 1.4rem; font-size: 1.05rem; background: #fff8d6; animation: slide-in 0.4s ease; }
+
+/* ---------- hari ini ---------- */
+.today { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 1rem; margin-top: 1.5rem; }
+.today-card { border: var(--line); border-radius: 22px; padding: 1rem 1.2rem; box-shadow: var(--pop-sm); text-decoration: none; min-width: 0; }
+.today-card h2 { margin: 0.2rem 0; font-size: 1.2rem; }
+.today-card p { margin: 0.3rem 0 0; font-size: 0.95rem; }
+.today-card.done { opacity: 0.85; }
+.today-icon { font-size: 2rem; }
+.today-links { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+.today-links button { font-size: 0.85rem; padding: 0.3rem 0.7rem; }
+@media (max-width: 860px) { .today { grid-template-columns: 1fr; } }
+
+/* ---------- setarakan ---------- */
+.bal-score { font-weight: 800; font-size: 1.2rem; }
+.bal-nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.bal-nav select { max-width: 100%; }
+.bal-board { background: var(--card); border: var(--line); border-radius: 22px; padding: 1.2rem; box-shadow: var(--pop-sm); }
+.bal-board h2 { margin-top: 0; }
+.bal-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.4rem; font-size: 1.35rem; margin: 1rem 0; }
+.bal-term { display: inline-flex; align-items: center; gap: 0.35rem; }
+.bal-plus, .bal-arrow { font-weight: 800; padding: 0 0.2rem; }
+.bal-step { display: inline-flex; flex-direction: column; align-items: center; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.bal-step button { border: 0; border-radius: 0; box-shadow: none; padding: 0; width: 44px; height: 32px; font-size: 1.2rem; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+.bal-step button:hover:not(:disabled) { transform: none; box-shadow: none; }
+.bal-step output { font-weight: 800; font-size: 1.2rem; min-width: 40px; text-align: center; color: var(--grape); border-block: 2px solid var(--ink); }
+.bal-tally { border-collapse: collapse; margin: 0.5rem 0 1rem; min-width: 240px; }
+.bal-tally caption { text-align: left; font-weight: 800; margin-bottom: 0.3rem; }
+.bal-tally th, .bal-tally td { border: 2px solid var(--ink); padding: 0.25rem 0.8rem; text-align: center; }
+.bal-tally tr.ok { background: #e6fcf5; }
+.bal-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
