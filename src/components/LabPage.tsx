@@ -3,6 +3,7 @@ import { colorName } from '../engine/colorName'
 import { chemicals, liquidColor, pH, reactions, solids, type Reaction } from '../engine/reactionEngine'
 import { useProgress } from '../stores/progressStore'
 import { sfx } from '../lib/sound'
+import { speak } from '../lib/voice'
 import { useLab } from '../stores/labStore'
 import Equation from './Equation'
 import Mascot from './Mascot'
@@ -62,6 +63,9 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
     else if (has('foam') || has('smoke')) sfx.fizz()
     else if (has('bubbles')) sfx.bubbles()
     else sfx.pour()
+    // after the tip or guide step (child effects run first), explain what just happened
+    const { log, lastReactions: found } = useLab.getState()
+    if (log.at(-1)?.reactions.length) for (const r of found) speak(`${r.name}. ${r.explanation}`, { queue: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one sound per lab action
   }, [effectTick])
   const [drop, setDrop] = useState(false)
@@ -135,7 +139,7 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
       </section>
 
       <aside className="panel info">
-        {guide ?? <Mascot say={tip} size={80} />}
+        {guide ?? <Mascot say={tip} size={80} speak />}
         {!guide && <Missions />}
         <h2>{t('Gelas kimia')}</h2>
         <dl>

@@ -10,6 +10,7 @@ type Settings = {
   reduceMotion: boolean
   textScale: 1 | 1.15 | 1.3
   sound: boolean
+  voice: boolean // Prof. Atom reads tips and practicum steps aloud
   tutorialSeen: boolean
   set: (patch: Partial<Omit<Settings, 'set'>>) => void
 }
@@ -28,6 +29,7 @@ export const useSettings = create<Settings>()(
       reduceMotion: prefersReduced,
       textScale: 1,
       sound: true,
+      voice: true,
       tutorialSeen: false,
       set: (patch) => set(patch),
     }),

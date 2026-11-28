@@ -100,7 +100,7 @@ function Bubbles() {
   }, [effectTick, effects])
 
   useFrame(({ clock }) => {
-    const active = performance.now() < until.current
+    const active = performance.now() < until.current || container.tempC >= 98 // boiling
     const level = (Math.min(container.volumeMl, MAX_ML) / MAX_ML) * (BEAKER_H - 0.1)
     mesh.current.visible = active && level > 0.05
     if (!mesh.current.visible) return
@@ -123,26 +123,50 @@ function Bubbles() {
   )
 }
 
-// Pour stream + explosion flash/shake, both replayed from effectTick.
+// A bottle of the poured chemical flies in, tips over the beaker and pours, then leaves. Plus explosion flash/shake.
+const POUR_MS = 1100
+const BOTTLE_SCALE = 1.4
+const BOTTLE_AT = new THREE.Vector3(1.0, BEAKER_H + 1.1, 0.4)
+const BOTTLE_OFF = new THREE.Vector3(2.6, BEAKER_H + 2.6, 1)
+const TILT = 2.05
+const ease = (x: number) => x * x * (3 - 2 * x)
+
 function PourAndExplosion() {
-  const { effects, effectTick, lastPoured } = useLab()
+  const { effects, effectTick, lastPoured, log } = useLab()
+  const bottle = useRef<THREE.Group>(null!)
   const stream = useRef<THREE.Mesh>(null!)
   const flash = useRef<THREE.PointLight>(null!)
-  const pourUntil = useRef(0)
+  const pourStart = useRef(-1e9)
   const boomUntil = useRef(0)
   const camera = useThree((s) => s.camera)
   const base = useRef<THREE.Vector3 | null>(null)
+  const mouth = useMemo(() => new THREE.Vector3(), [])
 
   useEffect(() => {
     if (!effectTick) return
     const now = performance.now()
-    pourUntil.current = now + 600
+    if (log.at(-1)?.kind === 'pour') pourStart.current = now
     if (effects.some((e) => e.type === 'explosion')) boomUntil.current = now + 700
-  }, [effectTick, effects])
+  }, [effectTick, effects, log])
 
   useFrame(() => {
     const now = performance.now()
-    stream.current.visible = now < pourUntil.current
+    const p = (now - pourStart.current) / POUR_MS
+    bottle.current.visible = p < 1
+    stream.current.visible = false
+    if (p < 1) {
+      // 0-25% fly in and tip, 25-70% pour, 70-100% tip back and fly off
+      const k = p < 0.25 ? ease(p / 0.25) : p < 0.7 ? 1 : ease(1 - (p - 0.7) / 0.3)
+      bottle.current.position.lerpVectors(BOTTLE_OFF, BOTTLE_AT, k)
+      bottle.current.rotation.z = TILT * k
+      if (p > 0.22 && p < 0.72) {
+        mouth.set(0, 0.5 * BOTTLE_SCALE, 0).applyEuler(bottle.current.rotation).add(bottle.current.position)
+        const surface = 0.05 + (Math.min(useLab.getState().container.volumeMl, MAX_ML) / MAX_ML) * (BEAKER_H - 0.1)
+        stream.current.visible = true
+        stream.current.position.set(mouth.x, (mouth.y + surface) / 2, mouth.z)
+        stream.current.scale.set(1, mouth.y - surface, 1)
+      }
+    }
     const boom = Math.max(0, (boomUntil.current - now) / 700)
     flash.current.intensity = boom * 60
     if (boom > 0 && !useSettings.getState().reduceMotion) {
@@ -161,8 +185,26 @@ function PourAndExplosion() {
   const color = lastPoured ? chemicals[lastPoured].color ?? '#d6ecff' : '#d6ecff'
   return (
     <>
-      <mesh ref={stream} position={[0, BEAKER_H + 0.4, 0]} visible={false}>
-        <cylinderGeometry args={[0.04, 0.04, 1.6, 8]} />
+      <group ref={bottle} visible={false} scale={BOTTLE_SCALE}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.22, 0.24, 0.6, 24]} />
+          <meshStandardMaterial color="#e7f5ff" roughness={0.1} transparent opacity={0.3} depthWrite={false} />
+        </mesh>
+        <mesh position={[0, -0.08, 0]}>
+          <cylinderGeometry args={[0.19, 0.21, 0.4, 24]} />
+          <meshStandardMaterial color={color} roughness={0.2} />
+        </mesh>
+        <mesh position={[0, 0.4, 0]}>
+          <cylinderGeometry args={[0.08, 0.13, 0.2, 16]} />
+          <meshStandardMaterial color="#e7f5ff" roughness={0.1} transparent opacity={0.45} />
+        </mesh>
+        <mesh position={[0, 0, 0.245]}>
+          <planeGeometry args={[0.28, 0.24]} />
+          <meshStandardMaterial color="#ffffff" />
+        </mesh>
+      </group>
+      <mesh ref={stream} visible={false}>
+        <cylinderGeometry args={[0.035, 0.05, 1, 10]} />
         <meshStandardMaterial color={color} transparent opacity={0.8} />
       </mesh>
       <pointLight ref={flash} position={[0, BEAKER_H, 0]} color="#ffb347" intensity={0} distance={8} />
@@ -170,10 +212,56 @@ function PourAndExplosion() {
   )
 }
 
+// Steam drifts off the surface once the beaker is hot; it thickens towards boiling.
+const STEAM = 18
+function Steam() {
+  const container = useLab((s) => s.container)
+  const mesh = useRef<THREE.InstancedMesh>(null!)
+  const mat = useRef<THREE.MeshStandardMaterial>(null!)
+  const seeds = useMemo(() => Array.from({ length: STEAM }, () => [Math.random(), Math.random(), Math.random()]), [])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  const hot = container.volumeMl > 0 ? Math.min(1, Math.max(0, (container.tempC - 55) / 45)) : 0
+  useFrame(({ clock }) => {
+    mesh.current.visible = hot > 0
+    if (!hot) return
+    const t = clock.elapsedTime
+    const surface = (Math.min(container.volumeMl, MAX_ML) / MAX_ML) * (BEAKER_H - 0.1)
+    mat.current.opacity = 0.35 * hot
+    seeds.forEach(([a, r, s], i) => {
+      const k = (t * (0.15 + s * 0.15) + a) % 1
+      dummy.position.set(Math.sin(a * 9 + t * 0.7) * 0.5 * r + k * 0.3, surface + k * 2.6, Math.cos(a * 7 + t * 0.5) * 0.5 * r)
+      dummy.scale.setScalar((0.15 + k * 0.45) * (1 - k * 0.5))
+      dummy.updateMatrix()
+      mesh.current.setMatrixAt(i, dummy.matrix)
+    })
+    mesh.current.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <instancedMesh ref={mesh} args={[undefined, undefined, STEAM]} visible={false}>
+      <sphereGeometry args={[1, 10, 10]} />
+      <meshStandardMaterial ref={mat} color="#ffffff" transparent depthWrite={false} />
+    </instancedMesh>
+  )
+}
+
+// Camera glides in from further back when the lab opens.
+function Intro() {
+  const camera = useThree((s) => s.camera)
+  const start = useRef(-1)
+  const [from, to] = useMemo(() => [new THREE.Vector3(3.5, 6, 11), camera.position.clone()], [camera])
+  useFrame(() => {
+    if (start.current < 0) start.current = performance.now()
+    const k = (performance.now() - start.current) / 1800
+    if (k >= 1 || useSettings.getState().reduceMotion) return
+    camera.position.lerpVectors(from, to, ease(Math.max(0, k)))
+  })
+  return null
+}
+
 // Sparks out of the beaker mouth: big orange burst on explosions, small golden one on any visible reaction.
 const SPARKS = 60
 function Sparks() {
-  const { effects, effectTick, lastReactions } = useLab()
+  const { effects, effectTick, log } = useLab()
   const mesh = useRef<THREE.InstancedMesh>(null!)
   const mat = useRef<THREE.MeshBasicMaterial>(null!)
   const start = useRef(-1e9)
@@ -184,11 +272,11 @@ function Sparks() {
   useEffect(() => {
     if (!effectTick) return
     const boom = effects.some((e) => e.type === 'explosion')
-    if (!boom && !(lastReactions.length && effects.length)) return
+    if (!boom && !(log.at(-1)?.reactions.length && effects.length)) return
     start.current = performance.now()
     power.current = boom ? 1 : 0.45
     mat.current.color.set(boom ? '#ff9f1c' : '#ffe066')
-  }, [effectTick, effects, lastReactions])
+  }, [effectTick, effects, log])
   useFrame(() => {
     const t = (performance.now() - start.current) / 1000
     mesh.current.visible = t < 1.4
@@ -328,6 +416,9 @@ export default function LabScene() {
       <Bubbles />
       <PourAndExplosion />
       <Sparks />
+      <Steam />
+      <Intro />
+      <spotLight position={[0, 6.5, 2.5]} angle={0.38} penumbra={0.7} intensity={70} color="#fff4e0" />
       <Foam />
       <Smoke />
       <HotPlate />

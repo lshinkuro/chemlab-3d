@@ -146,6 +146,7 @@ export default function FlameTest() {
       <aside className="panel info" aria-live="polite">
         <Mascot
           size={80}
+          speak
           say={sample ? `Nyala ${sample.name}: ${sample.label}!` : 'Setiap logam punya warna nyala khas, seperti sidik jari. Coba semuanya!'}
         />
         {sample && (

@@ -164,7 +164,7 @@ export default function SteelStation() {
       </section>
 
       <aside className="panel info" aria-live="polite">
-        <Mascot size={80} say={say} />
+        <Mascot size={80} speak say={say} />
         <h2>Reaksi di tanur tinggi</h2>
         {BLAST.slice(0, blastStep).map((b) => (
           <div key={b.ce} className="reaction">

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { advance, type Step } from '../data/guides'
 import type { Container } from '../engine/reactionEngine'
 import { useLab, type LabEvent } from '../stores/labStore'
+import { speak, stopSpeaking } from '../lib/voice'
 
 // Walks the steps in order: each step's check sees the events since the previous step was completed.
 export function useGuide(steps: Step[], done?: (events: LabEvent[], c: Container) => boolean) {
@@ -44,6 +45,10 @@ export default function GuidePanel({
   doneText: string
 }) {
   const step = steps[current]
+  // Read the current step aloud (with the title on the first one) so the practicum explains itself.
+  const line = finished ? doneText : `${current === 0 ? `${title}. ` : ''}Langkah ${current + 1}. ${step?.text ?? ''}. ${step?.hint ?? ''}`
+  useEffect(() => speak(line), [line])
+  useEffect(() => stopSpeaking, [])
   return (
     <div className="guide">
       <h2>{title}</h2>

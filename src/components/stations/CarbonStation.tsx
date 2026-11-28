@@ -139,7 +139,7 @@ export default function CarbonStation() {
       <aside className="panel info" aria-live="polite">
         {tab === 'rantai' && (
           <>
-            <Mascot size={80} say={`Atom karbon selalu membentuk 4 ikatan. Lihat bagaimana jumlah H berubah saat ikatannya jadi rangkap!`} />
+            <Mascot size={80} speak say={`Atom karbon selalu membentuk 4 ikatan. Lihat bagaimana jumlah H berubah saat ikatannya jadi rangkap!`} />
             <h2>{chain.name}</h2>
             <p className="notation-sm"><Equation ce={chain.formula} /></p>
             <dl>
@@ -153,7 +153,7 @@ export default function CarbonStation() {
         )}
         {tab === 'gugus' && (
           <>
-            <Mascot size={80} say={`${p.name}: ${p.group}`} />
+            <Mascot size={80} speak say={`${p.name}: ${p.group}`} />
             <h2>{p.name}</h2>
             <p className="notation-sm"><Equation ce={p.formula} /></p>
             <p>{p.note}</p>
@@ -161,7 +161,7 @@ export default function CarbonStation() {
         )}
         {tab === 'alotrop' && (
           <>
-            <Mascot size={80} say="Intan dan isi pensil sama-sama karbon murni. Bedanya cuma susunan atomnya!" />
+            <Mascot size={80} speak say="Intan dan isi pensil sama-sama karbon murni. Bedanya cuma susunan atomnya!" />
             <h2>{a.name}</h2>
             <p>{a.note}</p>
             <p className="hint">{alloMol.atoms.length} atom C · {alloMol.bonds.length} ikatan ditampilkan</p>

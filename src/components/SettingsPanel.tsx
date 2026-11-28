@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useSettings, type Graphics } from '../stores/settingsStore'
 import { useT } from '../lib/i18n'
+import { canSpeak, stopSpeaking } from '../lib/voice'
 
 export default function SettingsPanel() {
   const ref = useRef<HTMLDialogElement>(null)
@@ -48,6 +49,11 @@ export default function SettingsPanel() {
         <label className="check">
           <input type="checkbox" checked={s.sound} onChange={(e) => s.set({ sound: e.target.checked })} /> {t('Efek suara')}
         </label>
+        {canSpeak && (
+          <label className="check">
+            <input type="checkbox" checked={s.voice} onChange={(e) => (s.set({ voice: e.target.checked }), e.target.checked || stopSpeaking())} /> {t('Suara Prof. Atom (narasi)')}
+          </label>
+        )}
         <label className="check">
           <input type="checkbox" checked={!s.tutorialSeen} onChange={(e) => s.set({ tutorialSeen: !e.target.checked })} /> {t('Tampilkan tutorial lagi')}
         </label>

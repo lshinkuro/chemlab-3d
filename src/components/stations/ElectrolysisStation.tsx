@@ -146,7 +146,7 @@ export default function ElectrolysisStation() {
         </StationCanvas>
       </section>
       <aside className="panel info" aria-live="polite">
-        <Mascot size={80} say={say} />
+        <Mascot size={80} speak say={say} />
         {tested.h2 && <p className="observe">🕯️ <b>"Pop!"</b> Gas katode meletup kecil, berarti itu <b>hidrogen</b>.</p>}
         {tested.o2 && <p className="observe">🔥 Bara menyala terang, berarti itu <b>oksigen</b>.</p>}
         <h2>Reaksi elektrolisis</h2>

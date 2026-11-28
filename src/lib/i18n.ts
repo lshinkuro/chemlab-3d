@@ -51,7 +51,7 @@ const UI: Record<string, string> = {
   'Profil & Buku Reaksi': 'Profile & Reaction Book', Badge: 'Badges', '📖 Buku Reaksi': '📖 Reaction Book', 'XP total': 'Total XP', 'Reaksi ditemukan': 'Reactions found',
   'Kuis sempurna': 'Perfect quizzes', 'Hapus progres': 'Delete progress', Bahasa: 'Language', 'Kualitas grafis 3D': '3D graphics quality', 'Ukuran teks': 'Text size',
   Rendah: 'Low', Sedang: 'Medium', Tinggi: 'High', Normal: 'Normal', Besar: 'Large', 'Sangat besar': 'Extra large', Selesai: 'Done',
-  'Kurangi gerakan (matikan animasi & guncangan kamera)': 'Reduce motion (turn off animations & camera shake)', 'Efek suara': 'Sound effects',
+  'Kurangi gerakan (matikan animasi & guncangan kamera)': 'Reduce motion (turn off animations & camera shake)', 'Efek suara': 'Sound effects', 'Suara Prof. Atom (narasi)': 'Prof. Atom voice (narration)', '🔊 Dengarkan penjelasan': '🔊 Listen to the briefing',
   'Tampilkan tutorial lagi': 'Show the tutorial again', 'Pilih "Rendah" jika lab terasa patah-patah di HP atau laptop sekolah.': 'Choose "Low" if the lab stutters on a phone or school laptop.',
   Lewati: 'Skip', Lanjut: 'Next',
   'Lihat pembahasan': 'Show solution', Rangkuman: 'Summary', Glosarium: 'Glossary',
