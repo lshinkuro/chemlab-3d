@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { practicums, recipes } from '../data/guides'
 import { lessons } from '../data/lessons'
+import { trivia } from '../data/trivia'
 import { chemicals, reactions } from '../engine/reactionEngine'
 import { applyRows } from './content'
 import { contentRows } from './contentRows'
@@ -12,6 +13,7 @@ const snapshot = () =>
       chemicals,
       reactions,
       lessons,
+      trivia,
       practicums: practicums.map((p) => ({ ...p, steps: p.steps.map((s) => s.text), report: p.report([]) })),
       recipes: recipes.map((r) => [r.id, r.steps.map((s) => s.text)]),
     }),

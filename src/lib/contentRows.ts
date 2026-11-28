@@ -7,6 +7,7 @@ import { periodic } from '../data/periodic'
 import practicums from '../data/practicums.json'
 import reactions from '../data/reactions.json'
 import { scientists } from '../data/scientists'
+import { trivia } from '../data/trivia'
 
 export type Row = Record<string, unknown>
 export type Table = { table: string; key: string[]; rows: Row[] }
@@ -45,6 +46,9 @@ export function contentRows(): Table[] {
   { table: 'practicums', rows: practicums.map((p, i) => ({
     id: p.id, title: p.title, icon: p.icon, kelas: p.kelas, tujuan: p.tujuan, teori: p.teori, kesimpulan: p.kesimpulan,
     alat: p.alat, bahan: p.bahan, allowed: p.allowed, steps: p.steps, report: p.report, questions: p.questions, sort: i,
+  })), key: ['id'] },
+  { table: 'trivia', rows: trivia.map((x, i) => ({
+    id: x.id, category: x.category, emoji: x.emoji, title: x.title, text: x.text, ce: x.ce ?? null, safety: x.safety ?? null, sort: i,
   })), key: ['id'] },
   ]
 }

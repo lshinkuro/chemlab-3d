@@ -3,6 +3,7 @@ import { rebuildRecipes, toPracticum, practicums, type PracticumSpec } from '../
 import { lessons, type Lesson, type SectionKind } from '../data/lessons'
 import { periodic } from '../data/periodic'
 import { scientists, type Scientist } from '../data/scientists'
+import { trivia, type Trivia } from '../data/trivia'
 import { chemicals, reactions, type Chemical, type Reaction } from '../engine/reactionEngine'
 import { supabaseReady } from './supabase'
 
@@ -10,7 +11,9 @@ import { supabaseReady } from './supabase'
 // shortcut: content arrays are swapped in place so existing imports keep working; move to a context/store if content becomes per-user.
 
 type Rows = Record<string, Record<string, unknown>[]>
-const TABLES = ['chemicals', 'reactions', 'lessons', 'lesson_sections', 'quiz_questions', 'elements', 'scientists', 'practicums'] as const
+const TABLES = ['chemicals', 'reactions', 'lessons', 'lesson_sections', 'quiz_questions', 'elements', 'scientists', 'practicums', 'trivia'] as const
+// Tables added after launch: a database that has not run their migration yet just keeps the bundled copy.
+const OPTIONAL = new Set<string>(['trivia'])
 const CACHE_KEY = 'chemlab-content'
 
 export const useContent = create<{ version: number; source: 'bawaan' | 'supabase' | 'cache' }>(() => ({ version: 0, source: 'bawaan' }))
@@ -62,6 +65,13 @@ export function applyRows(rows: Rows) {
     const next = rows.practicums.filter((p) => p.published !== false).map(({ sort: _s, published: _p, ...p }) => toPracticum(p as unknown as PracticumSpec))
     practicums.splice(0, practicums.length, ...next)
   }
+  if (rows.trivia?.length) {
+    const next = rows.trivia
+      .filter((x) => x.published !== false)
+      .sort((a, b) => (a.sort as number) - (b.sort as number))
+      .map(({ sort: _s, published: _p, ...x }) => clean<Trivia>(x))
+    trivia.splice(0, trivia.length, ...next)
+  }
 }
 
 export async function loadContent() {
@@ -70,6 +80,7 @@ export async function loadContent() {
   try {
     const results = await Promise.all(
       TABLES.map((t) => db.from(t).select('*').limit(5000).then(({ data, error }) => {
+        if (error && OPTIONAL.has(t)) return [t, []] as const
         if (error) throw error
         return [t, data] as const
       })),

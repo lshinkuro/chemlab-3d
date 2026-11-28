@@ -5,7 +5,7 @@ import { lessons } from '../src/data/lessons'
 import { SITE_URL } from '../src/lib/meta'
 
 const paths = [
-  '/', '/materi', '/lab', '/praktikum', '/tabel', '/atom', '/tentang', '/privasi', '/syarat',
+  '/', '/materi', '/lab', '/praktikum', '/tabel', '/atom', '/serba-serbi', '/tentang', '/privasi', '/syarat',
   ...lessons.map((l) => `/materi/${l.slug}`),
   ...['campur', 'nyala', 'baja', 'koin', 'karbon', 'elektrolisis'].map((s) => `/lab/${s}`),
   ...practicums.map((p) => `/praktikum/${p.id}`),

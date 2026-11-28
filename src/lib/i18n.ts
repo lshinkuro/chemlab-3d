@@ -56,6 +56,7 @@ const UI: Record<string, string> = {
   Lewati: 'Skip', Lanjut: 'Next',
   'Lihat pembahasan': 'Show solution', Rangkuman: 'Summary', Glosarium: 'Glossary',
   'Cek pemahaman': 'Quick check', 'Daftar isi': 'Contents', '📇 Mode kartu': '📇 Card mode', '📜 Tampilkan semua': '📜 Show all',
+  'Serba-serbi': 'Fun facts', 'Serba-serbi Kimia': 'Chemistry Fun Facts', 'Sejarah, fakta unik, campuran seru, trik sehari-hari, sampai ide usaha dari bahan kimia sederhana.': 'History, odd facts, fun mixtures, everyday tricks, and small-business ideas from simple chemicals.', Kategori: 'Category', Semua: 'All', Sejarah: 'History', 'Fakta unik': 'Odd facts', 'Kalau dicampur…': 'If you mix…', 'Trik sehari-hari': 'Everyday tricks', 'Ide bisnis': 'Business ideas', 'Fakta acak': 'Random fact', 'Sebelum menjual, uji produk dalam jumlah kecil, beri label bahan, dan urus izin (PIRT, BPOM, atau PKRT) sesuai jenis produknya.': 'Before selling, test small batches, label the ingredients, and get the permit your product type needs.',
   'Misi lab': 'Lab missions', '🫧 Hasilkan gelembung gas': '🫧 Make gas bubbles', '🧱 Buat endapan': '🧱 Form a precipitate',
   '⚖️ Netralkan asam dengan basa': '⚖️ Neutralise an acid with a base', '🔄 Temukan reaksi redoks': '🔄 Find a redox reaction',
   '🌡️ Temukan reaksi eksoterm': '🌡️ Find an exothermic reaction', '🌫️ Keluarkan asap atau uap': '🌫️ Release smoke or steam',
