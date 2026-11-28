@@ -37,6 +37,12 @@ describe('guided practicums', () => {
     expect(p.report(events).length).toBeGreaterThan(0)
   })
 
+  it('calorimetry recovers the −57.3 kJ/mol used by the engine', () => {
+    const p = practicums.find((x) => x.id === 'kalorimeter')!
+    const { events } = play(p.steps)
+    expect(p.report(events).at(-1)![1]).toBe('-57.3 kJ/mol')
+  })
+
   it('titration reaches the end point just past 20 mL NaOH', () => {
     const p = practicums.find((x) => x.id === 'titrasi')!
     const { events } = play(p.steps, true)

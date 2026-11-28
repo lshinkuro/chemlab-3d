@@ -1,60 +1,1081 @@
 [
-  { "id": "H2O", "name": "Air", "formula": "H2O", "state": "l", "shelf": "Pelarut & lainnya", "pourMl": 10, "pourMol": 0.555 },
-  { "id": "HCl", "name": "Asam Klorida 1 M", "formula": "HCl", "state": "aq", "shelf": "Asam", "acid": 1, "pourMl": 10, "pourMol": 0.01, "hazards": ["corrosive"] },
-  { "id": "H2SO4", "name": "Asam Sulfat Pekat", "formula": "H2SO4", "state": "l", "shelf": "Asam", "acid": 2, "pourMl": 10, "pourMol": 0.18, "hazards": ["corrosive"] },
-  { "id": "CH3COOH", "name": "Cuka (Asam Asetat 1 M)", "formula": "CH3COOH", "state": "aq", "shelf": "Asam", "ka": 1.8e-5, "pourMl": 10, "pourMol": 0.01 },
-  { "id": "NaOH", "name": "Natrium Hidroksida 1 M", "formula": "NaOH", "state": "aq", "shelf": "Basa", "base": 1, "pourMl": 10, "pourMol": 0.01, "hazards": ["corrosive"] },
-  { "id": "NaOHs", "name": "Pelet NaOH (2 g)", "formula": "NaOH", "state": "s", "shelf": "Basa", "color": "#ffffff", "pourMl": 0, "pourMol": 0.05, "hazards": ["corrosive"] },
-  { "id": "Na2CO3", "name": "Natrium Karbonat 1 M", "formula": "Na2CO3", "state": "aq", "shelf": "Basa", "kb": 2.1e-4, "pourMl": 10, "pourMol": 0.01 },
-  { "id": "NaHCO3", "name": "Soda Kue (NaHCO₃, 1 g)", "formula": "NaHCO3", "state": "s", "shelf": "Basa", "color": "#ffffff", "pourMl": 0, "pourMol": 0.012 },
-  { "id": "NaCl", "name": "Natrium Klorida 1 M", "formula": "NaCl", "state": "aq", "shelf": "Garam", "pourMl": 10, "pourMol": 0.01 },
-  { "id": "AgNO3", "name": "Perak Nitrat 1 M", "formula": "AgNO3", "state": "aq", "shelf": "Garam", "pourMl": 10, "pourMol": 0.01, "hazards": ["corrosive", "oxidizer"] },
-  { "id": "CuSO4", "name": "Tembaga(II) Sulfat 1 M", "formula": "CuSO4", "state": "aq", "shelf": "Garam", "color": "#2f8fe8", "pourMl": 10, "pourMol": 0.01, "hazards": ["harmful"] },
-  { "id": "CuSO45H2O", "name": "Kristal Terusi (CuSO₄·5H₂O)", "formula": "CuSO4*5H2O", "state": "s", "shelf": "Garam", "color": "#1e6fd9", "pourMl": 0, "pourMol": 0.01, "hazards": ["harmful"] },
-  { "id": "PbNO32", "name": "Timbal(II) Nitrat 1 M", "formula": "Pb(NO3)2", "state": "aq", "shelf": "Garam", "pourMl": 10, "pourMol": 0.01, "hazards": ["toxic"] },
-  { "id": "KI", "name": "Kalium Iodida 1 M", "formula": "KI", "state": "aq", "shelf": "Garam", "pourMl": 10, "pourMol": 0.01 },
-  { "id": "FeCl3", "name": "Besi(III) Klorida 1 M", "formula": "FeCl3", "state": "aq", "shelf": "Garam", "color": "#e8a838", "pourMl": 10, "pourMol": 0.01, "hazards": ["corrosive"] },
-  { "id": "KSCN", "name": "Kalium Tiosianat 1 M", "formula": "KSCN", "state": "aq", "shelf": "Garam", "pourMl": 10, "pourMol": 0.01, "hazards": ["harmful"] },
-  { "id": "BaCl2", "name": "Barium Klorida 1 M", "formula": "BaCl2", "state": "aq", "shelf": "Garam", "pourMl": 10, "pourMol": 0.01, "hazards": ["toxic"] },
-  { "id": "Na2SO4", "name": "Natrium Sulfat 1 M", "formula": "Na2SO4", "state": "aq", "shelf": "Garam", "pourMl": 10, "pourMol": 0.01 },
-  { "id": "NH4Cl", "name": "Amonium Klorida (2,7 g)", "formula": "NH4Cl", "state": "s", "shelf": "Garam", "color": "#ffffff", "pourMl": 0, "pourMol": 0.05, "hazards": ["harmful"] },
-  { "id": "Zn", "name": "Butiran Seng", "formula": "Zn", "state": "s", "shelf": "Logam", "color": "#a9b4c2", "pourMl": 0, "pourMol": 0.01 },
-  { "id": "Mg", "name": "Pita Magnesium", "formula": "Mg", "state": "s", "shelf": "Logam", "color": "#d9dde3", "pourMl": 0, "pourMol": 0.01, "hazards": ["flammable"] },
-  { "id": "Fe", "name": "Paku Besi", "formula": "Fe", "state": "s", "shelf": "Logam", "color": "#6c6f75", "pourMl": 0, "pourMol": 0.01 },
-  { "id": "Cu", "name": "Kawat Tembaga", "formula": "Cu", "state": "s", "shelf": "Logam", "color": "#c46a3c", "pourMl": 0, "pourMol": 0.005 },
-  { "id": "Na", "name": "Logam Natrium (potongan kecil)", "formula": "Na", "state": "s", "shelf": "Logam", "color": "#c9ccd1", "pourMl": 0, "pourMol": 0.01, "hazards": ["flammable", "corrosive"] },
-  { "id": "CaCO3", "name": "Batu Pualam (CaCO₃)", "formula": "CaCO3", "state": "s", "shelf": "Pelarut & lainnya", "color": "#f1efe8", "pourMl": 0, "pourMol": 0.01 },
-  { "id": "H2O2", "name": "Hidrogen Peroksida + Sabun", "formula": "H2O2", "state": "aq", "shelf": "Pelarut & lainnya", "pourMl": 10, "pourMol": 0.06, "hazards": ["oxidizer", "corrosive"] },
-  { "id": "Gula", "name": "Gula Pasir (3,4 g)", "formula": "C12H22O11", "state": "s", "shelf": "Pelarut & lainnya", "color": "#ffffff", "pourMl": 0, "pourMol": 0.01 },
-  { "id": "Amilum", "name": "Larutan Kanji (Amilum)", "formula": "(C6H10O5)_n", "state": "aq", "shelf": "Pelarut & lainnya", "color": "#f4f1e6", "pourMl": 10, "pourMol": 0.001 },
-  { "id": "I2", "name": "Larutan Iodin (Lugol)", "formula": "I2", "state": "aq", "shelf": "Pelarut & lainnya", "color": "#b5651d", "pourMl": 1, "pourMol": 0.0005, "hazards": ["harmful"] },
-  { "id": "PP", "name": "Fenolftalein (2 tetes)", "formula": "PP", "state": "aq", "shelf": "Indikator", "indicator": [[8.2, "#ff4fa3"]], "pourMl": 0.1, "pourMol": 0.00001 },
-  { "id": "Kubis", "name": "Ekstrak Kubis Ungu", "formula": "Kubis", "state": "aq", "shelf": "Indikator", "indicator": [[0, "#e8174a"], [3, "#e64980"], [5, "#ae3ec9"], [6.5, "#7048e8"], [7.5, "#4263eb"], [9, "#2f9e44"], [11, "#94d82d"], [12.5, "#fcc419"]], "pourMl": 1, "pourMol": 0.00001 },
-  { "id": "UI", "name": "Indikator Universal", "formula": "UI", "state": "aq", "shelf": "Indikator", "indicator": [[0, "#e03131"], [3, "#ff6b00"], [5, "#fcc419"], [6.5, "#51cf66"], [8, "#1c7ed6"], [10, "#5f3dc4"], [12, "#862e9c"]], "pourMl": 0.5, "pourMol": 0.00001 },
-
-  { "id": "AgCl", "name": "Perak Klorida", "formula": "AgCl", "state": "s", "color": "#f4f4f4" },
-  { "id": "NaNO3", "name": "Natrium Nitrat", "formula": "NaNO3", "state": "aq" },
-  { "id": "CuOH2", "name": "Tembaga(II) Hidroksida", "formula": "Cu(OH)2", "state": "s", "color": "#4aa8e8" },
-  { "id": "PbI2", "name": "Timbal(II) Iodida", "formula": "PbI2", "state": "s", "color": "#f5c518" },
-  { "id": "KNO3", "name": "Kalium Nitrat", "formula": "KNO3", "state": "aq" },
-  { "id": "CO2", "name": "Karbon Dioksida", "formula": "CO2", "state": "g" },
-  { "id": "H2", "name": "Gas Hidrogen", "formula": "H2", "state": "g" },
-  { "id": "O2", "name": "Gas Oksigen", "formula": "O2", "state": "g" },
-  { "id": "NH3", "name": "Gas Amonia", "formula": "NH3", "state": "g" },
-  { "id": "H2Og", "name": "Uap Air", "formula": "H2O", "state": "g" },
-  { "id": "ZnCl2", "name": "Seng Klorida", "formula": "ZnCl2", "state": "aq" },
-  { "id": "MgCl2", "name": "Magnesium Klorida", "formula": "MgCl2", "state": "aq" },
-  { "id": "CaCl2", "name": "Kalsium Klorida", "formula": "CaCl2", "state": "aq" },
-  { "id": "FeSCN", "name": "Besi(III) Tiosianat", "formula": "[Fe(SCN)]Cl2", "state": "aq", "color": "#8b0a1a" },
-  { "id": "KCl", "name": "Kalium Klorida", "formula": "KCl", "state": "aq" },
-  { "id": "FeOH3", "name": "Besi(III) Hidroksida", "formula": "Fe(OH)3", "state": "s", "color": "#a0522d" },
-  { "id": "FeSO4", "name": "Besi(II) Sulfat", "formula": "FeSO4", "state": "aq", "color": "#c5e8b7" },
-  { "id": "Ag", "name": "Kristal Perak", "formula": "Ag", "state": "s", "color": "#e9ecef" },
-  { "id": "CuNO32", "name": "Tembaga(II) Nitrat", "formula": "Cu(NO3)2", "state": "aq", "color": "#3b8fd9" },
-  { "id": "BaSO4", "name": "Barium Sulfat", "formula": "BaSO4", "state": "s", "color": "#fafafa" },
-  { "id": "CH3COONa", "name": "Natrium Asetat", "formula": "CH3COONa", "state": "aq", "kb": 5.6e-10 },
-  { "id": "NH4Claq", "name": "Amonium Klorida (larut)", "formula": "NH4Cl", "state": "aq", "ka": 5.6e-10 },
-  { "id": "CuSO4s", "name": "Tembaga(II) Sulfat Anhidrat", "formula": "CuSO4", "state": "s", "color": "#f1f1f1" },
-  { "id": "C", "name": "Karbon (Arang)", "formula": "C", "state": "s", "color": "#1b1b1b" },
-  { "id": "Kanji-Iodin", "name": "Kompleks Amilum-Iodin", "formula": "(C6H10O5)_n*I2", "state": "aq", "color": "#1b1464" }
+  {
+    "id": "H2O",
+    "name": "Air",
+    "formula": "H2O",
+    "state": "l",
+    "shelf": "Pelarut & lainnya",
+    "pourMl": 10,
+    "pourMol": 0.555
+  },
+  {
+    "id": "HCl",
+    "name": "Asam Klorida 1 M",
+    "formula": "HCl",
+    "state": "aq",
+    "shelf": "Asam",
+    "acid": 1,
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "corrosive"
+    ]
+  },
+  {
+    "id": "H2SO4",
+    "name": "Asam Sulfat Pekat",
+    "formula": "H2SO4",
+    "state": "l",
+    "shelf": "Asam",
+    "acid": 2,
+    "pourMl": 10,
+    "pourMol": 0.18,
+    "hazards": [
+      "corrosive"
+    ]
+  },
+  {
+    "id": "CH3COOH",
+    "name": "Cuka (Asam Asetat 1 M)",
+    "formula": "CH3COOH",
+    "state": "aq",
+    "shelf": "Asam",
+    "ka": 1.8e-05,
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "NaOH",
+    "name": "Natrium Hidroksida 1 M",
+    "formula": "NaOH",
+    "state": "aq",
+    "shelf": "Basa",
+    "base": 1,
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "corrosive"
+    ]
+  },
+  {
+    "id": "NaOHs",
+    "name": "Pelet NaOH (2 g)",
+    "formula": "NaOH",
+    "state": "s",
+    "shelf": "Basa",
+    "color": "#ffffff",
+    "pourMl": 0,
+    "pourMol": 0.05,
+    "hazards": [
+      "corrosive"
+    ]
+  },
+  {
+    "id": "Na2CO3",
+    "name": "Natrium Karbonat 1 M",
+    "formula": "Na2CO3",
+    "state": "aq",
+    "shelf": "Basa",
+    "kb": 0.00021,
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "NaHCO3",
+    "name": "Soda Kue (NaHCO₃, 1 g)",
+    "formula": "NaHCO3",
+    "state": "s",
+    "shelf": "Basa",
+    "color": "#ffffff",
+    "pourMl": 0,
+    "pourMol": 0.012
+  },
+  {
+    "id": "NaCl",
+    "name": "Natrium Klorida 1 M",
+    "formula": "NaCl",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "AgNO3",
+    "name": "Perak Nitrat 1 M",
+    "formula": "AgNO3",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "corrosive",
+      "oxidizer"
+    ]
+  },
+  {
+    "id": "CuSO4",
+    "name": "Tembaga(II) Sulfat 1 M",
+    "formula": "CuSO4",
+    "state": "aq",
+    "shelf": "Garam",
+    "color": "#2f8fe8",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "harmful"
+    ]
+  },
+  {
+    "id": "CuSO45H2O",
+    "name": "Kristal Terusi (CuSO₄·5H₂O)",
+    "formula": "CuSO4*5H2O",
+    "state": "s",
+    "shelf": "Garam",
+    "color": "#1e6fd9",
+    "pourMl": 0,
+    "pourMol": 0.01,
+    "hazards": [
+      "harmful"
+    ]
+  },
+  {
+    "id": "PbNO32",
+    "name": "Timbal(II) Nitrat 1 M",
+    "formula": "Pb(NO3)2",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "toxic"
+    ]
+  },
+  {
+    "id": "KI",
+    "name": "Kalium Iodida 1 M",
+    "formula": "KI",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "FeCl3",
+    "name": "Besi(III) Klorida 1 M",
+    "formula": "FeCl3",
+    "state": "aq",
+    "shelf": "Garam",
+    "color": "#e8a838",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "corrosive"
+    ]
+  },
+  {
+    "id": "KSCN",
+    "name": "Kalium Tiosianat 1 M",
+    "formula": "KSCN",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "harmful"
+    ]
+  },
+  {
+    "id": "BaCl2",
+    "name": "Barium Klorida 1 M",
+    "formula": "BaCl2",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "toxic"
+    ]
+  },
+  {
+    "id": "Na2SO4",
+    "name": "Natrium Sulfat 1 M",
+    "formula": "Na2SO4",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "NH4Cl",
+    "name": "Amonium Klorida (2,7 g)",
+    "formula": "NH4Cl",
+    "state": "s",
+    "shelf": "Garam",
+    "color": "#ffffff",
+    "pourMl": 0,
+    "pourMol": 0.05,
+    "hazards": [
+      "harmful"
+    ]
+  },
+  {
+    "id": "Zn",
+    "name": "Butiran Seng",
+    "formula": "Zn",
+    "state": "s",
+    "shelf": "Logam",
+    "color": "#a9b4c2",
+    "pourMl": 0,
+    "pourMol": 0.01
+  },
+  {
+    "id": "Mg",
+    "name": "Pita Magnesium",
+    "formula": "Mg",
+    "state": "s",
+    "shelf": "Logam",
+    "color": "#d9dde3",
+    "pourMl": 0,
+    "pourMol": 0.01,
+    "hazards": [
+      "flammable"
+    ]
+  },
+  {
+    "id": "Fe",
+    "name": "Paku Besi",
+    "formula": "Fe",
+    "state": "s",
+    "shelf": "Logam",
+    "color": "#6c6f75",
+    "pourMl": 0,
+    "pourMol": 0.01
+  },
+  {
+    "id": "Cu",
+    "name": "Kawat Tembaga",
+    "formula": "Cu",
+    "state": "s",
+    "shelf": "Logam",
+    "color": "#c46a3c",
+    "pourMl": 0,
+    "pourMol": 0.005
+  },
+  {
+    "id": "Na",
+    "name": "Logam Natrium (potongan kecil)",
+    "formula": "Na",
+    "state": "s",
+    "shelf": "Logam",
+    "color": "#c9ccd1",
+    "pourMl": 0,
+    "pourMol": 0.01,
+    "hazards": [
+      "flammable",
+      "corrosive"
+    ]
+  },
+  {
+    "id": "CaCO3",
+    "name": "Batu Pualam (CaCO₃)",
+    "formula": "CaCO3",
+    "state": "s",
+    "shelf": "Pelarut & lainnya",
+    "color": "#f1efe8",
+    "pourMl": 0,
+    "pourMol": 0.01
+  },
+  {
+    "id": "H2O2",
+    "name": "Hidrogen Peroksida + Sabun",
+    "formula": "H2O2",
+    "state": "aq",
+    "shelf": "Pelarut & lainnya",
+    "pourMl": 10,
+    "pourMol": 0.06,
+    "hazards": [
+      "oxidizer",
+      "corrosive"
+    ]
+  },
+  {
+    "id": "Gula",
+    "name": "Gula Pasir (3,4 g)",
+    "formula": "C12H22O11",
+    "state": "s",
+    "shelf": "Pelarut & lainnya",
+    "color": "#ffffff",
+    "pourMl": 0,
+    "pourMol": 0.01
+  },
+  {
+    "id": "Amilum",
+    "name": "Larutan Kanji (Amilum)",
+    "formula": "(C6H10O5)_n",
+    "state": "aq",
+    "shelf": "Pelarut & lainnya",
+    "color": "#f4f1e6",
+    "pourMl": 10,
+    "pourMol": 0.001
+  },
+  {
+    "id": "I2",
+    "name": "Larutan Iodin (Lugol)",
+    "formula": "I2",
+    "state": "aq",
+    "shelf": "Pelarut & lainnya",
+    "color": "#b5651d",
+    "pourMl": 1,
+    "pourMol": 0.0005,
+    "hazards": [
+      "harmful"
+    ]
+  },
+  {
+    "id": "PP",
+    "name": "Fenolftalein (2 tetes)",
+    "formula": "PP",
+    "state": "aq",
+    "shelf": "Indikator",
+    "indicator": [
+      [
+        8.2,
+        "#ff4fa3"
+      ]
+    ],
+    "pourMl": 0.1,
+    "pourMol": 1e-05
+  },
+  {
+    "id": "Kubis",
+    "name": "Ekstrak Kubis Ungu",
+    "formula": "Kubis",
+    "state": "aq",
+    "shelf": "Indikator",
+    "indicator": [
+      [
+        0,
+        "#e8174a"
+      ],
+      [
+        3,
+        "#e64980"
+      ],
+      [
+        5,
+        "#ae3ec9"
+      ],
+      [
+        6.5,
+        "#7048e8"
+      ],
+      [
+        7.5,
+        "#4263eb"
+      ],
+      [
+        9,
+        "#2f9e44"
+      ],
+      [
+        11,
+        "#94d82d"
+      ],
+      [
+        12.5,
+        "#fcc419"
+      ]
+    ],
+    "pourMl": 1,
+    "pourMol": 1e-05
+  },
+  {
+    "id": "UI",
+    "name": "Indikator Universal",
+    "formula": "UI",
+    "state": "aq",
+    "shelf": "Indikator",
+    "indicator": [
+      [
+        0,
+        "#e03131"
+      ],
+      [
+        3,
+        "#ff6b00"
+      ],
+      [
+        5,
+        "#fcc419"
+      ],
+      [
+        6.5,
+        "#51cf66"
+      ],
+      [
+        8,
+        "#1c7ed6"
+      ],
+      [
+        10,
+        "#5f3dc4"
+      ],
+      [
+        12,
+        "#862e9c"
+      ]
+    ],
+    "pourMl": 0.5,
+    "pourMol": 1e-05
+  },
+  {
+    "id": "AgCl",
+    "name": "Perak Klorida",
+    "formula": "AgCl",
+    "state": "s",
+    "color": "#f4f4f4"
+  },
+  {
+    "id": "NaNO3",
+    "name": "Natrium Nitrat",
+    "formula": "NaNO3",
+    "state": "aq"
+  },
+  {
+    "id": "CuOH2",
+    "name": "Tembaga(II) Hidroksida",
+    "formula": "Cu(OH)2",
+    "state": "s",
+    "color": "#4aa8e8"
+  },
+  {
+    "id": "PbI2",
+    "name": "Timbal(II) Iodida",
+    "formula": "PbI2",
+    "state": "s",
+    "color": "#f5c518"
+  },
+  {
+    "id": "KNO3",
+    "name": "Kalium Nitrat",
+    "formula": "KNO3",
+    "state": "aq"
+  },
+  {
+    "id": "CO2",
+    "name": "Karbon Dioksida",
+    "formula": "CO2",
+    "state": "g"
+  },
+  {
+    "id": "H2",
+    "name": "Gas Hidrogen",
+    "formula": "H2",
+    "state": "g"
+  },
+  {
+    "id": "O2",
+    "name": "Gas Oksigen",
+    "formula": "O2",
+    "state": "g"
+  },
+  {
+    "id": "NH3",
+    "name": "Gas Amonia",
+    "formula": "NH3",
+    "state": "g"
+  },
+  {
+    "id": "H2Og",
+    "name": "Uap Air",
+    "formula": "H2O",
+    "state": "g"
+  },
+  {
+    "id": "ZnCl2",
+    "name": "Seng Klorida 0,1 M",
+    "formula": "ZnCl2",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.002
+  },
+  {
+    "id": "MgCl2",
+    "name": "Magnesium Klorida 1 M",
+    "formula": "MgCl2",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "CaCl2",
+    "name": "Kalsium Klorida 1 M",
+    "formula": "CaCl2",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "FeSCN",
+    "name": "Besi(III) Tiosianat",
+    "formula": "[Fe(SCN)]Cl2",
+    "state": "aq",
+    "color": "#8b0a1a"
+  },
+  {
+    "id": "KCl",
+    "name": "Kalium Klorida",
+    "formula": "KCl",
+    "state": "aq"
+  },
+  {
+    "id": "FeOH3",
+    "name": "Besi(III) Hidroksida",
+    "formula": "Fe(OH)3",
+    "state": "s",
+    "color": "#a0522d"
+  },
+  {
+    "id": "FeSO4",
+    "name": "Besi(II) Sulfat 1 M",
+    "formula": "FeSO4",
+    "state": "aq",
+    "color": "#c5e8b7",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "Ag",
+    "name": "Kristal Perak",
+    "formula": "Ag",
+    "state": "s",
+    "color": "#e9ecef"
+  },
+  {
+    "id": "CuNO32",
+    "name": "Tembaga(II) Nitrat",
+    "formula": "Cu(NO3)2",
+    "state": "aq",
+    "color": "#3b8fd9"
+  },
+  {
+    "id": "BaSO4",
+    "name": "Barium Sulfat",
+    "formula": "BaSO4",
+    "state": "s",
+    "color": "#fafafa"
+  },
+  {
+    "id": "CH3COONa",
+    "name": "Natrium Asetat",
+    "formula": "CH3COONa",
+    "state": "aq",
+    "kb": 5.6e-10
+  },
+  {
+    "id": "NH4Claq",
+    "name": "Amonium Klorida (larut)",
+    "formula": "NH4Cl",
+    "state": "aq",
+    "ka": 5.6e-10
+  },
+  {
+    "id": "CuSO4s",
+    "name": "Tembaga(II) Sulfat Anhidrat",
+    "formula": "CuSO4",
+    "state": "s",
+    "color": "#f1f1f1"
+  },
+  {
+    "id": "C",
+    "name": "Karbon (Arang)",
+    "formula": "C",
+    "state": "s",
+    "color": "#1b1b1b"
+  },
+  {
+    "id": "Kanji-Iodin",
+    "name": "Kompleks Amilum-Iodin",
+    "formula": "(C6H10O5)_n*I2",
+    "state": "aq",
+    "color": "#1b1464"
+  },
+  {
+    "id": "NaBr",
+    "name": "Natrium Bromida 1 M",
+    "formula": "NaBr",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "K2CrO4",
+    "name": "Kalium Kromat 0,5 M",
+    "formula": "K2CrO4",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.005,
+    "color": "#f2c200",
+    "hazards": [
+      "toxic",
+      "oxidizer"
+    ]
+  },
+  {
+    "id": "AlCl3",
+    "name": "Aluminium Klorida 0,1 M",
+    "formula": "AlCl3",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.002,
+    "hazards": [
+      "corrosive"
+    ]
+  },
+  {
+    "id": "Na2S",
+    "name": "Natrium Sulfida 1 M",
+    "formula": "Na2S",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "kb": 0.1,
+    "hazards": [
+      "toxic",
+      "corrosive"
+    ]
+  },
+  {
+    "id": "Na2SO3",
+    "name": "Natrium Sulfit 1 M",
+    "formula": "Na2SO3",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "Na2S2O3",
+    "name": "Natrium Tiosulfat 1 M",
+    "formula": "Na2S2O3",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "KMnO4",
+    "name": "Kalium Permanganat 0,02 M",
+    "formula": "KMnO4",
+    "state": "aq",
+    "shelf": "Garam",
+    "pourMl": 10,
+    "pourMol": 0.0002,
+    "color": "#7b1fa2",
+    "hazards": [
+      "oxidizer",
+      "harmful"
+    ]
+  },
+  {
+    "id": "HNO3",
+    "name": "Asam Nitrat 1 M",
+    "formula": "HNO3",
+    "state": "aq",
+    "shelf": "Asam",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "acid": 1,
+    "hazards": [
+      "corrosive",
+      "oxidizer"
+    ]
+  },
+  {
+    "id": "KOH",
+    "name": "Kalium Hidroksida 1 M",
+    "formula": "KOH",
+    "state": "aq",
+    "shelf": "Basa",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "base": 1,
+    "hazards": [
+      "corrosive"
+    ]
+  },
+  {
+    "id": "NH3aq",
+    "name": "Amonia 1 M",
+    "formula": "NH3",
+    "state": "aq",
+    "shelf": "Basa",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "kb": 1.8e-05,
+    "hazards": [
+      "harmful"
+    ]
+  },
+  {
+    "id": "Ca",
+    "name": "Logam Kalsium (butiran)",
+    "formula": "Ca",
+    "state": "s",
+    "shelf": "Logam",
+    "pourMl": 0,
+    "pourMol": 0.01,
+    "color": "#d0d4d9",
+    "hazards": [
+      "flammable"
+    ]
+  },
+  {
+    "id": "K",
+    "name": "Logam Kalium (potongan kecil)",
+    "formula": "K",
+    "state": "s",
+    "shelf": "Logam",
+    "pourMl": 0,
+    "pourMol": 0.01,
+    "color": "#bfc4cc",
+    "hazards": [
+      "flammable",
+      "corrosive"
+    ]
+  },
+  {
+    "id": "Li",
+    "name": "Logam Litium (potongan kecil)",
+    "formula": "Li",
+    "state": "s",
+    "shelf": "Logam",
+    "pourMl": 0,
+    "pourMol": 0.01,
+    "color": "#cfd3d8",
+    "hazards": [
+      "flammable",
+      "corrosive"
+    ]
+  },
+  {
+    "id": "Etanol",
+    "name": "Etanol",
+    "formula": "C2H5OH",
+    "state": "l",
+    "shelf": "Organik & biokimia",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "hazards": [
+      "flammable"
+    ]
+  },
+  {
+    "id": "Lemak",
+    "name": "Minyak/Lemak (tristearin)",
+    "formula": "C57H110O6",
+    "state": "l",
+    "shelf": "Organik & biokimia",
+    "pourMl": 10,
+    "pourMol": 0.002,
+    "color": "#f6e7a8"
+  },
+  {
+    "id": "Glukosa",
+    "name": "Larutan Glukosa 1 M",
+    "formula": "C6H12O6",
+    "state": "aq",
+    "shelf": "Organik & biokimia",
+    "pourMl": 10,
+    "pourMol": 0.01
+  },
+  {
+    "id": "FehlingA",
+    "name": "Pereaksi Fehling (Cu²⁺ + tartrat)",
+    "formula": "CuSO4",
+    "state": "aq",
+    "shelf": "Organik & biokimia",
+    "pourMl": 10,
+    "pourMol": 0.01,
+    "color": "#2f8fe8"
+  },
+  {
+    "id": "Tollens",
+    "name": "Pereaksi Tollens",
+    "formula": "Ag(NH3)2NO3",
+    "state": "aq",
+    "shelf": "Organik & biokimia",
+    "pourMl": 10,
+    "pourMol": 0.005,
+    "hazards": [
+      "corrosive"
+    ]
+  },
+  {
+    "id": "Biuret",
+    "name": "Pereaksi Biuret",
+    "formula": "CuSO4",
+    "state": "aq",
+    "shelf": "Organik & biokimia",
+    "pourMl": 10,
+    "pourMol": 0.001,
+    "color": "#7fb6ee"
+  },
+  {
+    "id": "Albumin",
+    "name": "Putih Telur (Albumin)",
+    "formula": "Albumin",
+    "state": "aq",
+    "shelf": "Organik & biokimia",
+    "pourMl": 10,
+    "pourMol": 0.001,
+    "color": "#f4f1e6"
+  },
+  {
+    "id": "AgBr",
+    "name": "Perak Bromida",
+    "formula": "AgBr",
+    "state": "s",
+    "color": "#f1e4a8"
+  },
+  {
+    "id": "AgI",
+    "name": "Perak Iodida",
+    "formula": "AgI",
+    "state": "s",
+    "color": "#f3e36b"
+  },
+  {
+    "id": "PbCl2",
+    "name": "Timbal(II) Klorida",
+    "formula": "PbCl2",
+    "state": "s",
+    "color": "#f8f9fa"
+  },
+  {
+    "id": "PbSO4",
+    "name": "Timbal(II) Sulfat",
+    "formula": "PbSO4",
+    "state": "s",
+    "color": "#f8f9fa"
+  },
+  {
+    "id": "Ag2CrO4",
+    "name": "Perak Kromat",
+    "formula": "Ag2CrO4",
+    "state": "s",
+    "color": "#a0322a"
+  },
+  {
+    "id": "BaCO3",
+    "name": "Barium Karbonat",
+    "formula": "BaCO3",
+    "state": "s",
+    "color": "#fafafa"
+  },
+  {
+    "id": "MgOH2",
+    "name": "Magnesium Hidroksida",
+    "formula": "Mg(OH)2",
+    "state": "s",
+    "color": "#fafafa"
+  },
+  {
+    "id": "ZnOH2",
+    "name": "Seng Hidroksida",
+    "formula": "Zn(OH)2",
+    "state": "s",
+    "color": "#f1f3f5"
+  },
+  {
+    "id": "Na2ZnOH4",
+    "name": "Natrium Zinkat",
+    "formula": "Na2[Zn(OH)4]",
+    "state": "aq"
+  },
+  {
+    "id": "AlOH3",
+    "name": "Aluminium Hidroksida",
+    "formula": "Al(OH)3",
+    "state": "s",
+    "color": "#eef1f4"
+  },
+  {
+    "id": "NaAlOH4",
+    "name": "Natrium Aluminat",
+    "formula": "Na[Al(OH)4]",
+    "state": "aq"
+  },
+  {
+    "id": "FeOH2",
+    "name": "Besi(II) Hidroksida",
+    "formula": "Fe(OH)2",
+    "state": "s",
+    "color": "#4f6b3a"
+  },
+  {
+    "id": "CuS",
+    "name": "Tembaga(II) Sulfida",
+    "formula": "CuS",
+    "state": "s",
+    "color": "#1b1b1b"
+  },
+  {
+    "id": "PbS",
+    "name": "Timbal(II) Sulfida",
+    "formula": "PbS",
+    "state": "s",
+    "color": "#212529"
+  },
+  {
+    "id": "H2S",
+    "name": "Gas Hidrogen Sulfida",
+    "formula": "H2S",
+    "state": "g"
+  },
+  {
+    "id": "SO2",
+    "name": "Gas Belerang Dioksida",
+    "formula": "SO2",
+    "state": "g"
+  },
+  {
+    "id": "MgAc2",
+    "name": "Magnesium Asetat",
+    "formula": "Mg(CH3COO)2",
+    "state": "aq"
+  },
+  {
+    "id": "ZnSO4",
+    "name": "Seng Sulfat",
+    "formula": "ZnSO4",
+    "state": "aq"
+  },
+  {
+    "id": "MgSO4",
+    "name": "Magnesium Sulfat",
+    "formula": "MgSO4",
+    "state": "aq"
+  },
+  {
+    "id": "FeCl2",
+    "name": "Besi(II) Klorida",
+    "formula": "FeCl2",
+    "state": "aq",
+    "color": "#c5e8b7"
+  },
+  {
+    "id": "K2SO4",
+    "name": "Kalium Sulfat",
+    "formula": "K2SO4",
+    "state": "aq"
+  },
+  {
+    "id": "MnSO4",
+    "name": "Mangan(II) Sulfat",
+    "formula": "MnSO4",
+    "state": "aq",
+    "color": "#f7e3ea"
+  },
+  {
+    "id": "Fe2SO43",
+    "name": "Besi(III) Sulfat",
+    "formula": "Fe2(SO4)3",
+    "state": "aq",
+    "color": "#d9a43a"
+  },
+  {
+    "id": "CuNH34",
+    "name": "Tetraamintembaga(II) Sulfat",
+    "formula": "[Cu(NH3)4]SO4",
+    "state": "aq",
+    "color": "#1a3fd1"
+  },
+  {
+    "id": "EtilAsetat",
+    "name": "Etil Asetat",
+    "formula": "CH3COOC2H5",
+    "state": "aq"
+  },
+  {
+    "id": "Sabun",
+    "name": "Natrium Stearat (sabun)",
+    "formula": "C17H35COONa",
+    "state": "aq",
+    "color": "#fff8e7"
+  },
+  {
+    "id": "Gliserol",
+    "name": "Gliserol",
+    "formula": "C3H5(OH)3",
+    "state": "aq"
+  },
+  {
+    "id": "NaGlukonat",
+    "name": "Natrium Glukonat",
+    "formula": "C6H11O7Na",
+    "state": "aq"
+  },
+  {
+    "id": "Cu2O",
+    "name": "Tembaga(I) Oksida",
+    "formula": "Cu2O",
+    "state": "s",
+    "color": "#b5361c"
+  },
+  {
+    "id": "AsamGlukonat",
+    "name": "Asam Glukonat",
+    "formula": "C6H12O7",
+    "state": "aq"
+  },
+  {
+    "id": "NH4NO3",
+    "name": "Amonium Nitrat",
+    "formula": "NH4NO3",
+    "state": "aq"
+  },
+  {
+    "id": "BiuretUngu",
+    "name": "Kompleks Biuret (ungu)",
+    "formula": "BiuretKompleks",
+    "state": "aq",
+    "color": "#7b2cbf"
+  },
+  {
+    "id": "Xanto",
+    "name": "Protein ternitrasi (kuning)",
+    "formula": "Xantoprotein",
+    "state": "aq",
+    "color": "#f5c518"
+  },
+  {
+    "id": "CaOH2",
+    "name": "Kalsium Hidroksida",
+    "formula": "Ca(OH)2",
+    "state": "aq",
+    "base": 2
+  },
+  {
+    "id": "LiOH",
+    "name": "Litium Hidroksida",
+    "formula": "LiOH",
+    "state": "aq",
+    "base": 1
+  },
+  {
+    "id": "S",
+    "name": "Belerang (koloid)",
+    "formula": "S",
+    "state": "s",
+    "color": "#f5f0b0"
+  }
 ]

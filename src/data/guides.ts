@@ -106,12 +106,23 @@ function stepsFor(r: Reaction, depth = 0): StepSpec[] {
 }
 
 const CATEGORY_ICON: Record<string, string> = {
-  'Endapan warna-warni': '🌧️', 'Gas & busa': '🫧', 'Logam & redoks': '🔩', 'Asam & basa': '🍋', 'Panas & dingin': '🌡️', 'Warna ajaib': '🎨',
+  'Endapan warna-warni': '🌧️', 'Gas & busa': '🫧', 'Logam & redoks': '🔩', 'Asam & basa': '🍋', 'Panas & dingin': '🌡️',
+  'Warna ajaib': '🎨', 'Organik & uji makanan': '🧬',
+}
+
+const BY_TYPE: Record<string, string> = {
+  pengendapan: 'Endapan warna-warni', amfoter: 'Endapan warna-warni', 'laju reaksi': 'Endapan warna-warni',
+  redoks: 'Logam & redoks', netralisasi: 'Asam & basa', pelarutan: 'Panas & dingin', dekomposisi: 'Panas & dingin',
+  kesetimbangan: 'Warna ajaib', kompleks: 'Warna ajaib',
+  esterifikasi: 'Organik & uji makanan', saponifikasi: 'Organik & uji makanan', 'uji makanan': 'Organik & uji makanan', dehidrasi: 'Organik & uji makanan',
 }
 
 function categoryOf(r: Reaction) {
-  if (r.effects.some((e) => e.type === 'foam' || e.type === 'bubbles')) return r.type === 'redoks' && r.id !== 'gas-zn-hcl' && r.id !== 'gas-mg-hcl' ? 'Logam & redoks' : 'Gas & busa'
-  return { pengendapan: 'Endapan warna-warni', redoks: 'Logam & redoks', netralisasi: 'Asam & basa', pelarutan: 'Panas & dingin', dekomposisi: 'Panas & dingin', kesetimbangan: 'Warna ajaib', 'uji makanan': 'Warna ajaib' }[r.type] ?? 'Gas & busa'
+  const byType = BY_TYPE[r.type]
+  if (byType === 'Organik & uji makanan') return byType
+  // Fizzing metal + acid reactions read as "gas" to students, other redox as "metals".
+  if (r.effects.some((e) => e.type === 'foam' || e.type === 'bubbles')) return r.type === 'redoks' && !/^gas-/.test(r.id) && r.reactants.H2O === undefined ? 'Logam & redoks' : 'Gas & busa'
+  return byType ?? 'Gas & busa'
 }
 
 function goalOf(r: Reaction) {
@@ -179,7 +190,8 @@ export type PracticumSpec = {
 
 export type Practicum = Omit<PracticumSpec, 'steps' | 'report'> & { steps: Step[]; report: (events: LabEvent[]) => [string, string][] }
 
-// Report placeholders: {totalMl:ID}, {ratio:ID:ID}, {tempAfter:REACTION}, {highestTemp}, {lowestTemp}.
+// Report placeholders: {totalMl:ID}, {ratio:ID:ID}, {tempAfter:REACTION}, {highestTemp}, {lowestTemp},
+// and for calorimetry {finalTemp}, {finalVolume}, {deltaT}, {qJ}, {dHkJ:ID}.
 export function fillTemplate(template: string, ev: LabEvent[]): string {
   const temps = ev.map((e) => e.container.tempC)
   const deg = (t: number) => `${t.toFixed(1)} °C`
@@ -190,6 +202,15 @@ export function fillTemplate(template: string, ev: LabEvent[]): string {
       const e = ev.find((x) => x.reactions.includes(a))
       return e ? deg(e.container.tempC) : '–'
     }
+    // Calorimetry: the beaker starts at 25 °C; q = m·c·ΔT with m ≈ volume of the (dilute) solution.
+    const last = ev.at(-1)?.container
+    const deltaT = (last?.tempC ?? 25) - 25
+    const q = (last?.volumeMl ?? 0) * 4.18 * deltaT
+    if (key === 'finalTemp') return deg(last?.tempC ?? 25)
+    if (key === 'finalVolume') return (last?.volumeMl ?? 0).toFixed(1)
+    if (key === 'deltaT') return deltaT.toFixed(1)
+    if (key === 'qJ') return q.toFixed(0)
+    if (key === 'dHkJ' && a) return (-q / 1000 / Math.max(1e-9, totalMl(ev, a) / 1000)).toFixed(1) // 1 M solutions: mol = L
     if (key === 'highestTemp') return deg(Math.max(25, ...temps))
     if (key === 'lowestTemp') return deg(Math.min(25, ...temps))
     return all

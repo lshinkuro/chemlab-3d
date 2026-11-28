@@ -531,6 +531,54 @@
     "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
   },
   {
+    "id": "redox-kmno4-h2o2",
+    "name": "Ungu Hilang (Permanganat + Peroksida)",
+    "reactants": {
+      "H2SO4": 3,
+      "KMnO4": 2,
+      "H2O2": 5
+    },
+    "products": {
+      "K2SO4": 1,
+      "MnSO4": 2,
+      "O2": 5,
+      "H2O": 8
+    },
+    "equation": "2KMnO4 + 5H2O2 + 3H2SO4 -> K2SO4 + 2MnSO4 + 5O2 ^ + 8H2O",
+    "type": "redoks",
+    "deltaH": -689.2,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "O2"
+      }
+    ],
+    "explanation": "Mn dalam MnO₄⁻ (biloks +7, ungu) tereduksi menjadi Mn²⁺ (+2, hampir tak berwarna), sedangkan H₂O₂ teroksidasi menjadi O₂.",
+    "rarity": "rare",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "redox-h2o2-ki-acid",
+    "name": "Iodin dari Iodida",
+    "reactants": {
+      "H2SO4": 1,
+      "H2O2": 1,
+      "KI": 2
+    },
+    "products": {
+      "I2": 1,
+      "K2SO4": 1,
+      "H2O": 2
+    },
+    "equation": "H2O2 + 2KI + H2SO4 -> I2 + K2SO4 + 2H2O",
+    "type": "redoks",
+    "deltaH": -247.4,
+    "effects": [],
+    "explanation": "Dalam suasana asam, H₂O₂ mengoksidasi I⁻ menjadi I₂ yang cokelat. Tambahkan larutan kanji untuk melihat warna biru-hitam!",
+    "rarity": "rare",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
     "id": "elephant-toothpaste",
     "name": "Pasta Gigi Gajah",
     "reactants": {
@@ -638,5 +686,915 @@
     "explanation": "Garam amonium yang dipanaskan bersama basa kuat melepas gas NH₃ yang berbau menyengat. Cara ini dipakai untuk menguji ion NH₄⁺.",
     "rarity": "rare",
     "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-agno3-nabr",
+    "name": "Endapan Krem Perak Bromida",
+    "reactants": {
+      "AgNO3": 1,
+      "NaBr": 1
+    },
+    "products": {
+      "AgBr": 1,
+      "NaNO3": 1
+    },
+    "equation": "AgNO3(aq) + NaBr(aq) -> AgBr(s) v + NaNO3(aq)",
+    "type": "pengendapan",
+    "deltaH": -84.4,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#f1e4a8"
+      }
+    ],
+    "explanation": "Ion Br⁻ membentuk AgBr berwarna krem. Dulu AgBr dipakai pada film foto karena peka cahaya.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-agno3-ki",
+    "name": "Endapan Kuning Perak Iodida",
+    "reactants": {
+      "AgNO3": 1,
+      "KI": 1
+    },
+    "products": {
+      "AgI": 1,
+      "KNO3": 1
+    },
+    "equation": "AgNO3(aq) + KI(aq) -> AgI(s) v + KNO3(aq)",
+    "type": "pengendapan",
+    "deltaH": -112.2,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#f3e36b"
+      }
+    ],
+    "explanation": "AgI kuning pucat sangat sukar larut. AgCl putih, AgBr krem, AgI kuning: cara membedakan ion halida.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-pbno32-nacl",
+    "name": "Endapan Timbal(II) Klorida",
+    "reactants": {
+      "PbNO32": 1,
+      "NaCl": 2
+    },
+    "products": {
+      "PbCl2": 1,
+      "NaNO3": 2
+    },
+    "equation": "Pb(NO3)2(aq) + 2NaCl(aq) -> PbCl2(s) v + 2NaNO3(aq)",
+    "type": "pengendapan",
+    "deltaH": -23.3,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#f8f9fa"
+      }
+    ],
+    "explanation": "PbCl₂ putih. Uniknya, PbCl₂ larut kembali dalam air panas, sehingga bisa dibedakan dari AgCl.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-pbno32-na2so4",
+    "name": "Endapan Timbal(II) Sulfat",
+    "reactants": {
+      "PbNO32": 1,
+      "Na2SO4": 1
+    },
+    "products": {
+      "PbSO4": 1,
+      "NaNO3": 2
+    },
+    "equation": "Pb(NO3)2(aq) + Na2SO4(aq) -> PbSO4(s) v + 2NaNO3(aq)",
+    "type": "pengendapan",
+    "deltaH": -9.0,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#f8f9fa"
+      }
+    ],
+    "explanation": "PbSO₄ putih terbentuk. Zat ini juga terbentuk pada elektrode aki saat dipakai.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-agno3-k2cro4",
+    "name": "Endapan Merah Bata Perak Kromat",
+    "reactants": {
+      "AgNO3": 2,
+      "K2CrO4": 1
+    },
+    "products": {
+      "Ag2CrO4": 1,
+      "KNO3": 2
+    },
+    "equation": "2AgNO3(aq) + K2CrO4(aq) -> Ag2CrO4(s) v + 2KNO3(aq)",
+    "type": "pengendapan",
+    "deltaH": -61.7,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#a0322a"
+      }
+    ],
+    "explanation": "Ag₂CrO₄ merah bata. Dipakai sebagai indikator titik akhir pada titrasi argentometri (metode Mohr).",
+    "rarity": "rare",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-bacl2-na2co3",
+    "name": "Endapan Barium Karbonat",
+    "reactants": {
+      "BaCl2": 1,
+      "Na2CO3": 1
+    },
+    "products": {
+      "BaCO3": 1,
+      "NaCl": 2
+    },
+    "equation": "BaCl2(aq) + Na2CO3(aq) -> BaCO3(s) v + 2NaCl(aq)",
+    "type": "pengendapan",
+    "deltaH": 1.7,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#fafafa"
+      }
+    ],
+    "explanation": "BaCO₃ putih. Berbeda dengan BaSO₄, endapan ini larut dalam asam sambil melepas CO₂. Inilah cara membedakan ion karbonat dan sulfat.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-cacl2-na2co3",
+    "name": "Batu Kapur dari Larutan",
+    "reactants": {
+      "CaCl2": 1,
+      "Na2CO3": 1
+    },
+    "products": {
+      "CaCO3": 1,
+      "NaCl": 2
+    },
+    "equation": "CaCl2(aq) + Na2CO3(aq) -> CaCO3(s) v + 2NaCl(aq)",
+    "type": "pengendapan",
+    "deltaH": 12.3,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#f1efe8"
+      }
+    ],
+    "explanation": "CaCO₃ adalah zat penyusun batu kapur, pualam, cangkang kerang, dan kerak di panci (air sadah).",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-mgcl2-naoh",
+    "name": "Endapan Magnesium Hidroksida",
+    "reactants": {
+      "MgCl2": 1,
+      "NaOH": 2
+    },
+    "products": {
+      "MgOH2": 1,
+      "NaCl": 2
+    },
+    "equation": "MgCl2(aq) + 2NaOH(aq) -> Mg(OH)2(s) v + 2NaCl(aq)",
+    "type": "pengendapan",
+    "deltaH": 2.4,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#fafafa"
+      }
+    ],
+    "explanation": "Mg(OH)₂ putih adalah bahan aktif obat maag (antasida): basa lemah yang menetralkan asam lambung.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-zncl2-naoh",
+    "name": "Endapan Seng Hidroksida",
+    "reactants": {
+      "ZnCl2": 1,
+      "NaOH": 2
+    },
+    "products": {
+      "ZnOH2": 1,
+      "NaCl": 2
+    },
+    "equation": "ZnCl2(aq) + 2NaOH(aq) -> Zn(OH)2(s) v + 2NaCl(aq)",
+    "type": "pengendapan",
+    "deltaH": -28.0,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#f1f3f5"
+      }
+    ],
+    "explanation": "Zn(OH)₂ putih. Tambahkan NaOH lagi dan lihat endapannya larut kembali, karena Zn(OH)₂ bersifat amfoter.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "amphoteric-znoh2-naoh",
+    "name": "Seng Hidroksida Larut Lagi",
+    "reactants": {
+      "ZnOH2": 1,
+      "NaOH": 2
+    },
+    "products": {
+      "Na2ZnOH4": 1
+    },
+    "equation": "Zn(OH)2(s) + 2NaOH(aq) -> Na2[Zn(OH)4](aq)",
+    "type": "amfoter",
+    "deltaH": null,
+    "effects": [],
+    "explanation": "Zat amfoter bereaksi dengan asam maupun basa. Dalam basa berlebih, Zn(OH)₂ membentuk ion zinkat yang larut.",
+    "rarity": "rare",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
+  },
+  {
+    "id": "precipitation-alcl3-naoh",
+    "name": "Gel Aluminium Hidroksida",
+    "reactants": {
+      "AlCl3": 1,
+      "NaOH": 3
+    },
+    "products": {
+      "AlOH3": 1,
+      "NaCl": 3
+    },
+    "equation": "AlCl3(aq) + 3NaOH(aq) -> Al(OH)3(s) v + 3NaCl(aq)",
+    "type": "pengendapan",
+    "deltaH": -56.0,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#eef1f4"
+      }
+    ],
+    "explanation": "Al(OH)₃ berupa gel putih. Pakai takaran Tetes untuk melihatnya, karena NaOH berlebih akan melarutkannya lagi.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "amphoteric-aloh3-naoh",
+    "name": "Aluminium Hidroksida Larut Lagi",
+    "reactants": {
+      "AlOH3": 1,
+      "NaOH": 1
+    },
+    "products": {
+      "NaAlOH4": 1
+    },
+    "equation": "Al(OH)3(s) + NaOH(aq) -> Na[Al(OH)4](aq)",
+    "type": "amfoter",
+    "deltaH": null,
+    "effects": [],
+    "explanation": "Al(OH)₃ juga amfoter: larut dalam basa kuat berlebih membentuk ion aluminat. Sifat ini dipakai pada proses Bayer untuk memurnikan bauksit.",
+    "rarity": "rare",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
+  },
+  {
+    "id": "precipitation-feso4-naoh",
+    "name": "Endapan Hijau Besi(II) Hidroksida",
+    "reactants": {
+      "FeSO4": 1,
+      "NaOH": 2
+    },
+    "products": {
+      "FeOH2": 1,
+      "Na2SO4": 1
+    },
+    "equation": "FeSO4(aq) + 2NaOH(aq) -> Fe(OH)2(s) v + Na2SO4(aq)",
+    "type": "pengendapan",
+    "deltaH": -19.9,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#4f6b3a"
+      }
+    ],
+    "explanation": "Fe²⁺ memberi endapan hijau kusam, sedangkan Fe³⁺ memberi endapan cokelat. Warna endapan membedakan biloks besi.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-cuso4-na2s",
+    "name": "Endapan Hitam Tembaga(II) Sulfida",
+    "reactants": {
+      "CuSO4": 1,
+      "Na2S": 1
+    },
+    "products": {
+      "CuS": 1,
+      "Na2SO4": 1
+    },
+    "equation": "CuSO4(aq) + Na2S(aq) -> CuS(s) v + Na2SO4(aq)",
+    "type": "pengendapan",
+    "deltaH": -151.0,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#1b1b1b"
+      }
+    ],
+    "explanation": "Sulfida logam berat umumnya hitam dan sangat sukar larut. Cara ini dipakai untuk mengendapkan logam berat dari limbah.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "precipitation-pbno32-na2s",
+    "name": "Endapan Hitam Timbal(II) Sulfida",
+    "reactants": {
+      "PbNO32": 1,
+      "Na2S": 1
+    },
+    "products": {
+      "PbS": 1,
+      "NaNO3": 2
+    },
+    "equation": "Pb(NO3)2(aq) + Na2S(aq) -> PbS(s) v + 2NaNO3(aq)",
+    "type": "pengendapan",
+    "deltaH": -131.8,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#212529"
+      }
+    ],
+    "explanation": "PbS hitam adalah mineral galena, bijih utama logam timbal.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "complex-cuso4-nh3",
+    "name": "Biru Tua Kompleks Amina",
+    "reactants": {
+      "CuSO4": 1,
+      "NH3aq": 4
+    },
+    "products": {
+      "CuNH34": 1
+    },
+    "equation": "CuSO4(aq) + 4NH3(aq) -> [Cu(NH3)4]SO4(aq)",
+    "type": "kompleks",
+    "deltaH": null,
+    "effects": [],
+    "explanation": "Molekul NH₃ menjadi ligan yang mengikat Cu²⁺ membentuk ion kompleks biru tua pekat. Ini uji khas ion Cu²⁺.",
+    "simplified": true,
+    "rarity": "rare",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
+  },
+  {
+    "id": "gas-na2s-hcl",
+    "name": "Gas Bau Telur Busuk",
+    "reactants": {
+      "Na2S": 1,
+      "HCl": 2
+    },
+    "products": {
+      "NaCl": 2,
+      "H2S": 1
+    },
+    "equation": "Na2S(aq) + 2HCl(aq) -> 2NaCl(aq) + H2S(g) ^",
+    "type": "gas",
+    "deltaH": -53.7,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "H2S"
+      }
+    ],
+    "explanation": "H₂S berbau telur busuk dan beracun. Bau di sekitar kawah gunung berapi berasal dari gas ini.",
+    "simplified": true,
+    "rarity": "rare",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "gas-na2so3-hcl",
+    "name": "Gas Belerang Dioksida",
+    "reactants": {
+      "Na2SO3": 1,
+      "HCl": 2
+    },
+    "products": {
+      "NaCl": 2,
+      "H2O": 1,
+      "SO2": 1
+    },
+    "equation": "Na2SO3(aq) + 2HCl(aq) -> 2NaCl(aq) + H2O(l) + SO2(g) ^",
+    "type": "gas",
+    "deltaH": 52.9,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "SO2"
+      }
+    ],
+    "explanation": "SO₂ berbau menyengat. Di udara, SO₂ dari pembakaran batu bara menjadi penyebab hujan asam.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "cloudy-thiosulfate",
+    "name": "Larutan Jadi Keruh (Belerang)",
+    "reactants": {
+      "Na2S2O3": 1,
+      "HCl": 2
+    },
+    "products": {
+      "NaCl": 2,
+      "S": 1,
+      "SO2": 1,
+      "H2O": 1
+    },
+    "equation": "Na2S2O3(aq) + 2HCl(aq) -> 2NaCl(aq) + S(s) v + SO2(g) + H2O(l)",
+    "type": "laju reaksi",
+    "deltaH": 65.9,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#f5f0b0"
+      }
+    ],
+    "explanation": "Belerang koloid membuat larutan perlahan keruh kekuningan. Percobaan \"tanda silang menghilang\" ini klasik untuk mengukur laju reaksi.",
+    "rarity": "rare",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "gas-mg-ch3cooh",
+    "name": "Magnesium + Cuka",
+    "reactants": {
+      "Mg": 1,
+      "CH3COOH": 2
+    },
+    "products": {
+      "MgAc2": 1,
+      "H2": 1
+    },
+    "equation": "Mg(s) + 2CH3COOH(aq) -> Mg(CH3COO)2(aq) + H2(g) ^",
+    "type": "redoks",
+    "deltaH": -467.3,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "H2"
+      }
+    ],
+    "explanation": "Asam lemah juga bereaksi dengan logam aktif, tetapi lebih lambat daripada HCl karena [H⁺]-nya lebih kecil.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "neutralization-koh-hcl",
+    "name": "Netralisasi KOH",
+    "reactants": {
+      "KOH": 1,
+      "HCl": 1
+    },
+    "products": {
+      "KCl": 1,
+      "H2O": 1
+    },
+    "equation": "KOH(aq) + HCl(aq) -> KCl(aq) + H2O(l)",
+    "type": "netralisasi",
+    "deltaH": -57.3,
+    "effects": [],
+    "explanation": "Semua netralisasi asam kuat dengan basa kuat pada dasarnya reaksi yang sama, yaitu H⁺ + OH⁻ → H₂O, sehingga ΔH-nya sama (±−57 kJ).",
+    "source": "Entalpi netralisasi asam kuat–basa kuat −57,3 kJ/mol (nilai standar)",
+    "rarity": "common"
+  },
+  {
+    "id": "neutralization-hno3-naoh",
+    "name": "Netralisasi Asam Nitrat",
+    "reactants": {
+      "HNO3": 1,
+      "NaOH": 1
+    },
+    "products": {
+      "NaNO3": 1,
+      "H2O": 1
+    },
+    "equation": "HNO3(aq) + NaOH(aq) -> NaNO3(aq) + H2O(l)",
+    "type": "netralisasi",
+    "deltaH": -57.3,
+    "effects": [],
+    "explanation": "NaNO₃ yang terbentuk dipakai sebagai pupuk dan bahan pengawet daging.",
+    "source": "Entalpi netralisasi asam kuat–basa kuat −57,3 kJ/mol (nilai standar)",
+    "rarity": "common"
+  },
+  {
+    "id": "neutralization-nh3-hcl",
+    "name": "Netralisasi Basa Lemah",
+    "reactants": {
+      "NH3aq": 1,
+      "HCl": 1
+    },
+    "products": {
+      "NH4Claq": 1
+    },
+    "equation": "NH3(aq) + HCl(aq) -> NH4Cl(aq)",
+    "type": "netralisasi",
+    "deltaH": -52.2,
+    "effects": [],
+    "explanation": "Basa lemah dinetralkan asam kuat. Garam NH₄Cl yang terbentuk bersifat sedikit asam karena terhidrolisis.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "decompose-nahco3",
+    "name": "Soda Kue Dipanaskan",
+    "reactants": {
+      "NaHCO3": 2
+    },
+    "products": {
+      "Na2CO3": 1,
+      "H2Og": 1,
+      "CO2": 1
+    },
+    "conditions": {
+      "minTemp": 80
+    },
+    "equation": "2NaHCO3(s) ->[\\Delta] Na2CO3(s) + H2O(g) + CO2(g)",
+    "type": "dekomposisi",
+    "deltaH": 135.6,
+    "effects": [
+      {
+        "type": "smoke",
+        "color": "#ffffff"
+      }
+    ],
+    "explanation": "Pemanasan menguraikan soda kue dan melepas CO₂. Inilah yang membuat adonan kue mengembang di oven.",
+    "simplified": true,
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "alkali-li-h2o",
+    "name": "Litium + Air",
+    "reactants": {
+      "Li": 2,
+      "H2O": 2
+    },
+    "products": {
+      "LiOH": 2,
+      "H2": 1
+    },
+    "equation": "2Li(s) + 2H2O(l) -> 2LiOH(aq) + H2(g) ^",
+    "type": "redoks",
+    "deltaH": -445.4,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "H2"
+      }
+    ],
+    "explanation": "Litium bereaksi tenang sambil berdesis. Makin ke bawah golongan IA, reaksinya makin hebat: Li < Na < K.",
+    "rarity": "rare",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "alkali-k-h2o",
+    "name": "Kalium + Air",
+    "reactants": {
+      "K": 2,
+      "H2O": 2
+    },
+    "products": {
+      "KOH": 2,
+      "H2": 1
+    },
+    "equation": "2K(s) + 2H2O(l) -> 2KOH(aq) + H2(g) ^",
+    "type": "redoks",
+    "deltaH": -393.2,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "H2"
+      },
+      {
+        "type": "explosion"
+      }
+    ],
+    "explanation": "Kalium jauh lebih reaktif daripada natrium. Gas H₂ langsung terbakar dengan nyala ungu khas kalium.",
+    "rarity": "epic",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "earth-ca-h2o",
+    "name": "Kalsium + Air",
+    "reactants": {
+      "Ca": 1,
+      "H2O": 2
+    },
+    "products": {
+      "CaOH2": 1,
+      "H2": 1
+    },
+    "equation": "Ca(s) + 2H2O(l) -> Ca(OH)2(aq) + H2(g) ^",
+    "type": "redoks",
+    "deltaH": -431.2,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "H2"
+      }
+    ],
+    "explanation": "Logam alkali tanah lebih lambat daripada alkali. Larutan Ca(OH)₂ yang terbentuk adalah air kapur.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "earth-mg-hot-h2o",
+    "name": "Magnesium + Air Panas",
+    "reactants": {
+      "Mg": 1,
+      "H2O": 2
+    },
+    "products": {
+      "MgOH2": 1,
+      "H2": 1
+    },
+    "conditions": {
+      "minTemp": 80
+    },
+    "equation": "Mg(s) + 2H2O(l) ->[\\Delta] Mg(OH)2(s) + H2(g) ^",
+    "type": "redoks",
+    "deltaH": -352.9,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "H2"
+      }
+    ],
+    "explanation": "Mg hampir tidak bereaksi dengan air dingin, tetapi bereaksi dengan air panas. Ini bukti kereaktifan Mg di bawah Na dan Ca.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "redox-zn-cuso4",
+    "name": "Seng Berlapis Tembaga",
+    "reactants": {
+      "Zn": 1,
+      "CuSO4": 1
+    },
+    "products": {
+      "ZnSO4": 1,
+      "Cu": 1
+    },
+    "equation": "Zn(s) + CuSO4(aq) -> ZnSO4(aq) + Cu(s)",
+    "type": "redoks",
+    "deltaH": -218.7,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#c46a3c"
+      }
+    ],
+    "explanation": "Inilah reaksi sel volta Zn–Cu yang terjadi langsung di satu gelas. Energinya terlepas sebagai panas, bukan listrik.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "redox-mg-cuso4",
+    "name": "Magnesium Berlapis Tembaga",
+    "reactants": {
+      "Mg": 1,
+      "CuSO4": 1
+    },
+    "products": {
+      "MgSO4": 1,
+      "Cu": 1
+    },
+    "equation": "Mg(s) + CuSO4(aq) -> MgSO4(aq) + Cu(s)",
+    "type": "redoks",
+    "deltaH": -531.7,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#c46a3c"
+      }
+    ],
+    "explanation": "Makin jauh jarak dua logam dalam deret volta, makin besar energi reaksinya. Bandingkan suhunya dengan Zn + CuSO₄!",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "gas-fe-hcl",
+    "name": "Besi + Asam",
+    "reactants": {
+      "Fe": 1,
+      "HCl": 2
+    },
+    "products": {
+      "FeCl2": 1,
+      "H2": 1
+    },
+    "equation": "Fe(s) + 2HCl(aq) -> FeCl2(aq) + H2(g) ^",
+    "type": "redoks",
+    "deltaH": -89.1,
+    "effects": [
+      {
+        "type": "bubbles",
+        "gas": "H2"
+      }
+    ],
+    "explanation": "Besi bereaksi pelan dengan asam membentuk Fe²⁺ berwarna hijau pucat. Karena itu wadah logam tidak boleh dipakai menyimpan cuka.",
+    "rarity": "common",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "redox-kmno4-feso4",
+    "name": "Titrasi Permanganometri",
+    "reactants": {
+      "H2SO4": 8,
+      "KMnO4": 2,
+      "FeSO4": 10
+    },
+    "products": {
+      "K2SO4": 1,
+      "MnSO4": 2,
+      "Fe2SO43": 5,
+      "H2O": 8
+    },
+    "equation": "2KMnO4 + 10FeSO4 + 8H2SO4 -> K2SO4 + 2MnSO4 + 5Fe2(SO4)3 + 8H2O",
+    "type": "redoks",
+    "deltaH": -1239.2,
+    "effects": [],
+    "explanation": "KMnO₄ bertindak sebagai indikatornya sendiri: warna ungu hilang selama masih ada Fe²⁺, sehingga dipakai untuk menentukan kadar besi.",
+    "simplified": true,
+    "rarity": "rare",
+    "source": "ΔH dihitung dari entalpi pembentukan standar ΔHf° (tabel NBS / CRC Handbook of Chemistry and Physics)"
+  },
+  {
+    "id": "esterification",
+    "name": "Aroma Buah (Esterifikasi)",
+    "reactants": {
+      "CH3COOH": 1,
+      "Etanol": 1
+    },
+    "products": {
+      "EtilAsetat": 1,
+      "H2O": 1
+    },
+    "conditions": {
+      "catalyst": "H2SO4",
+      "minTemp": 60
+    },
+    "equation": "CH3COOH + C2H5OH <=>[H2SO4][\\Delta] CH3COOC2H5 + H2O",
+    "type": "esterifikasi",
+    "deltaH": null,
+    "effects": [
+      {
+        "type": "smoke",
+        "color": "#fff4e6"
+      }
+    ],
+    "explanation": "Asam karboksilat + alkohol menghasilkan ester beraroma buah. H₂SO₄ pekat menjadi katalis sekaligus penarik air. Reaksinya setimbang.",
+    "simplified": true,
+    "rarity": "rare",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
+  },
+  {
+    "id": "saponification",
+    "name": "Membuat Sabun (Saponifikasi)",
+    "reactants": {
+      "Lemak": 1,
+      "NaOH": 3
+    },
+    "products": {
+      "Gliserol": 1,
+      "Sabun": 3
+    },
+    "conditions": {
+      "minTemp": 70
+    },
+    "equation": "C3H5(OOCC17H35)3 + 3NaOH ->[\\Delta] C3H5(OH)3 + 3C17H35COONa",
+    "type": "saponifikasi",
+    "deltaH": null,
+    "effects": [
+      {
+        "type": "foam",
+        "color": "#fff8e7"
+      }
+    ],
+    "explanation": "Lemak dihidrolisis basa menjadi gliserol dan garam asam lemak, yaitu sabun. Ujung ionik sabun suka air, ekor panjangnya suka minyak.",
+    "simplified": true,
+    "rarity": "epic",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
+  },
+  {
+    "id": "fehling",
+    "name": "Uji Fehling: Endapan Merah Bata",
+    "reactants": {
+      "Glukosa": 1,
+      "FehlingA": 2,
+      "NaOH": 5
+    },
+    "products": {
+      "NaGlukonat": 1,
+      "Cu2O": 1,
+      "Na2SO4": 2,
+      "H2O": 3
+    },
+    "conditions": {
+      "minTemp": 70
+    },
+    "equation": "C6H12O6 + 2Cu^2+ + 5OH- ->[\\Delta] C6H11O7^- + Cu2O v + 3H2O",
+    "type": "uji makanan",
+    "deltaH": null,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#b5361c"
+      }
+    ],
+    "explanation": "Gula pereduksi seperti glukosa mereduksi Cu²⁺ (biru) menjadi Cu₂O merah bata. Uji ini juga dipakai untuk mendeteksi glukosa dalam urine.",
+    "simplified": true,
+    "rarity": "rare",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
+  },
+  {
+    "id": "tollens",
+    "name": "Cermin Perak (Uji Tollens)",
+    "reactants": {
+      "Glukosa": 1,
+      "Tollens": 2,
+      "H2O": 1
+    },
+    "products": {
+      "AsamGlukonat": 1,
+      "Ag": 2,
+      "NH4NO3": 2,
+      "NH3": 2
+    },
+    "conditions": {
+      "minTemp": 50
+    },
+    "equation": "C6H12O6 + 2Ag(NH3)2NO3 + H2O ->[\\Delta] C6H12O7 + 2Ag v + 2NH4NO3 + 2NH3",
+    "type": "uji makanan",
+    "deltaH": null,
+    "effects": [
+      {
+        "type": "precipitate",
+        "color": "#e9ecef"
+      }
+    ],
+    "explanation": "Aldehid mereduksi ion Ag⁺ menjadi logam perak yang melapisi dinding tabung seperti cermin. Keton tidak bereaksi, sehingga uji ini membedakan aldehid dan keton.",
+    "simplified": true,
+    "rarity": "epic",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
+  },
+  {
+    "id": "biuret",
+    "name": "Uji Biuret: Ungu = Protein",
+    "reactants": {
+      "Albumin": 1,
+      "Biuret": 1
+    },
+    "products": {
+      "BiuretUngu": 1
+    },
+    "equation": "Protein + Cu^2+ (basa) -> kompleks ungu",
+    "type": "uji makanan",
+    "deltaH": null,
+    "effects": [],
+    "explanation": "Ion Cu²⁺ dalam suasana basa membentuk kompleks ungu dengan ikatan peptida. Makin banyak protein, makin pekat ungunya.",
+    "noBalance": true,
+    "simplified": true,
+    "rarity": "common",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
+  },
+  {
+    "id": "xanthoproteic",
+    "name": "Uji Xantoproteat: Kuning",
+    "reactants": {
+      "Albumin": 1,
+      "HNO3": 1
+    },
+    "products": {
+      "Xanto": 1
+    },
+    "conditions": {
+      "minTemp": 60
+    },
+    "equation": "Protein (cincin benzena) + HNO3 ->[\\Delta] senyawa nitro kuning",
+    "type": "uji makanan",
+    "deltaH": null,
+    "effects": [],
+    "explanation": "HNO₃ menitrasi cincin benzena pada asam amino tirosin dan fenilalanina, menghasilkan warna kuning. Kulit yang terkena HNO₃ juga menguning karena reaksi ini.",
+    "noBalance": true,
+    "simplified": true,
+    "rarity": "rare",
+    "source": "Reaksi uji kualitatif standar (buku teks kimia SMA/universitas)"
   }
 ]
