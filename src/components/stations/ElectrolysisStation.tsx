@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useProgress } from '../../stores/progressStore'
+import { sfx, useHum } from '../../lib/sound'
 import StationCanvas from '../../three/StationCanvas'
 import Equation from '../Equation'
 import Mascot from '../Mascot'
@@ -104,6 +105,7 @@ export default function ElectrolysisStation() {
   const [h2, setH2] = useState(0)
   const [tested, setTested] = useState<{ h2?: boolean; o2?: boolean }>({})
   const addTo = useProgress((s) => s.addTo)
+  useHum('buzz', on)
 
   useEffect(() => {
     if (!on) return
@@ -127,9 +129,9 @@ export default function ElectrolysisStation() {
     <div className="lab">
       <aside className="panel shelf">
         <h2>Alat Hofmann</h2>
-        <button className="btn-orange" onClick={() => setOn(!on)}>{on ? '⏸ Matikan arus' : '⚡ Nyalakan arus'}</button>
-        <button disabled={!enough} onClick={() => setTested({ ...tested, h2: true })}>🕯️ Uji gas katode dengan nyala lilin</button>
-        <button disabled={!enough} onClick={() => setTested({ ...tested, o2: true })}>🔥 Uji gas anode dengan bara api</button>
+        <button className="btn-orange" onClick={() => (sfx.click(), setOn(!on))}>{on ? '⏸ Matikan arus' : '⚡ Nyalakan arus'}</button>
+        <button disabled={!enough} onClick={() => (sfx.pop(), setTested({ ...tested, h2: true }))}>🕯️ Uji gas katode dengan nyala lilin</button>
+        <button disabled={!enough} onClick={() => (sfx.whoosh(), setTested({ ...tested, o2: true }))}>🔥 Uji gas anode dengan bara api</button>
         <button onClick={() => (setOn(false), setH2(0), setTested({}))}>♻️ Ulangi</button>
         <dl>
           <dt>Gas H₂ (katode −)</dt>

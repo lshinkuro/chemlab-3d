@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
+import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { chemicals, liquidColor, solids } from '../engine/reactionEngine'
@@ -7,22 +7,47 @@ import { useLab } from '../stores/labStore'
 import LabProps from './LabProps'
 import { GRAPHICS, useSettings } from '../stores/settingsStore'
 import { SceneButtons, SceneMover } from './SceneControls'
+import { Bench } from './StationCanvas'
 
 const BEAKER_R = 0.9
 const BEAKER_H = 2
 const MAX_ML = 100
 
+const GLASS = { transmission: 1, roughness: 0.05, ior: 1.5, thickness: 0.05, transparent: true, opacity: 0.35 }
+
+// Glass beaker with a thick rim, a pouring lip and white 25/50/75 mL marks.
 function Beaker() {
   return (
-    <mesh position={[0, BEAKER_H / 2, 0]}>
-      <cylinderGeometry args={[BEAKER_R, BEAKER_R * 0.95, BEAKER_H, 48, 1, true]} />
-      <meshPhysicalMaterial transmission={1} roughness={0.05} ior={1.5} thickness={0.05} side={THREE.DoubleSide} transparent opacity={0.35} />
-    </mesh>
+    <group>
+      <mesh position={[0, BEAKER_H / 2, 0]}>
+        <cylinderGeometry args={[BEAKER_R, BEAKER_R * 0.95, BEAKER_H, 48, 1, true]} />
+        <meshPhysicalMaterial {...GLASS} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh position={[0, BEAKER_H, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[BEAKER_R, 0.035, 10, 48]} />
+        <meshPhysicalMaterial {...GLASS} opacity={0.6} />
+      </mesh>
+      <mesh position={[-BEAKER_R - 0.04, BEAKER_H - 0.02, 0]} rotation={[0, 0, -0.5]}>
+        <cylinderGeometry args={[0.06, 0.12, 0.16, 12, 1, true, 0, Math.PI]} />
+        <meshPhysicalMaterial {...GLASS} side={THREE.DoubleSide} opacity={0.6} />
+      </mesh>
+      {[25, 50, 75].map((ml) => (
+        <mesh key={ml} position={[0, (ml / MAX_ML) * (BEAKER_H - 0.1), 0]} rotation={[Math.PI / 2, 0, 0.9]}>
+          <torusGeometry args={[BEAKER_R * 0.975 + 0.006, 0.01, 4, 16, ml === 50 ? 0.7 : 0.4]} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={0.85} />
+        </mesh>
+      ))}
+    </group>
   )
 }
 
 function Liquid() {
   const container = useLab((s) => s.container)
+  const effectTick = useLab((s) => s.effectTick)
+  const wobble = useRef(-1e9)
+  useEffect(() => {
+    if (effectTick) wobble.current = performance.now()
+  }, [effectTick])
   const mesh = useRef<THREE.Mesh>(null!)
   const mat = useRef<THREE.MeshPhysicalMaterial>(null!)
   const target = useMemo(() => new THREE.Color(), [])
@@ -35,6 +60,10 @@ function Liquid() {
     mesh.current.scale.y = y
     mesh.current.position.y = 0.02 + y / 2
     mesh.current.visible = y > 0.005
+    // the surface sloshes for a moment after every pour
+    const t = (performance.now() - wobble.current) / 1000
+    const amp = useSettings.getState().reduceMotion ? 0 : 0.06 * Math.exp(-t * 2.5)
+    mesh.current.rotation.set(Math.sin(t * 11) * amp, 0, Math.cos(t * 9) * amp)
   })
 
   return (
@@ -138,6 +167,46 @@ function PourAndExplosion() {
       </mesh>
       <pointLight ref={flash} position={[0, BEAKER_H, 0]} color="#ffb347" intensity={0} distance={8} />
     </>
+  )
+}
+
+// Sparks out of the beaker mouth: big orange burst on explosions, small golden one on any visible reaction.
+const SPARKS = 60
+function Sparks() {
+  const { effects, effectTick, lastReactions } = useLab()
+  const mesh = useRef<THREE.InstancedMesh>(null!)
+  const mat = useRef<THREE.MeshBasicMaterial>(null!)
+  const start = useRef(-1e9)
+  const power = useRef(1)
+  const dirs = useMemo(() => Array.from({ length: SPARKS }, () => new THREE.Vector3(Math.random() - 0.5, 0.6 + Math.random(), Math.random() - 0.5).normalize()), [])
+  const speed = useMemo(() => dirs.map(() => 2 + Math.random() * 3), [dirs])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  useEffect(() => {
+    if (!effectTick) return
+    const boom = effects.some((e) => e.type === 'explosion')
+    if (!boom && !(lastReactions.length && effects.length)) return
+    start.current = performance.now()
+    power.current = boom ? 1 : 0.45
+    mat.current.color.set(boom ? '#ff9f1c' : '#ffe066')
+  }, [effectTick, effects, lastReactions])
+  useFrame(() => {
+    const t = (performance.now() - start.current) / 1000
+    mesh.current.visible = t < 1.4
+    if (!mesh.current.visible) return
+    dirs.forEach((d, i) => {
+      const v = speed[i] * power.current
+      dummy.position.set(d.x * v * t, BEAKER_H + d.y * v * t - 4.9 * t * t, d.z * v * t)
+      dummy.scale.setScalar(0.04 * (1 - t / 1.4) * (0.5 + power.current))
+      dummy.updateMatrix()
+      mesh.current.setMatrixAt(i, dummy.matrix)
+    })
+    mesh.current.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <instancedMesh ref={mesh} args={[undefined, undefined, SPARKS]} visible={false}>
+      <sphereGeometry args={[1, 6, 6]} />
+      <meshBasicMaterial ref={mat} blending={THREE.AdditiveBlending} depthWrite={false} transparent />
+    </instancedMesh>
   )
 }
 
@@ -251,21 +320,14 @@ export default function LabScene() {
         <Lightformer intensity={1.5} color="#ffd6f0" position={[-5, 2, 2]} scale={[5, 5, 1]} rotation-y={Math.PI / 2} />
         <Lightformer intensity={1.5} color="#c3fae8" position={[5, 2, 2]} scale={[5, 5, 1]} rotation-y={-Math.PI / 2} />
       </Environment>
-      <mesh position={[0, -0.1, 0]} receiveShadow>
-        <boxGeometry args={[8, 0.2, 4]} />
-        <meshStandardMaterial color="#ffffff" />
-      </mesh>
-      <mesh position={[0, -0.21, 0]}>
-        <boxGeometry args={[8.1, 0.04, 4.1]} />
-        <meshStandardMaterial color="#19d3a2" />
-      </mesh>
-      <ContactShadows position={[0, 0.01, 0]} opacity={0.35} scale={8} blur={2} />
+      <Bench w={8} d={4} />
       <LabProps />
       <Beaker />
       <Liquid />
       <Precipitate />
       <Bubbles />
       <PourAndExplosion />
+      <Sparks />
       <Foam />
       <Smoke />
       <HotPlate />

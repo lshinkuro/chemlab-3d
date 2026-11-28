@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useProgress } from '../../stores/progressStore'
+import { sfx, useHum } from '../../lib/sound'
 import StationCanvas from '../../three/StationCanvas'
 import Equation from '../Equation'
 import Mascot from '../Mascot'
@@ -104,10 +105,13 @@ export default function FlameTest() {
   const tested = useProgress((s) => s.flames)
 
   const timer = useRef(0)
+  useHum('hiss')
 
   const test = (s: Sample) => {
     setSample(s)
     setTesting(true)
+    sfx.whoosh()
+    if (s.id === 'Mg') sfx.sizzle()
     addTo('flames', s.id, 15)
     window.clearTimeout(timer.current) // a new test restarts the 3.5 s burn
     timer.current = window.setTimeout(() => setTesting(false), 3500)
