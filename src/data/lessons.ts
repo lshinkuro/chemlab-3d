@@ -13,7 +13,9 @@ export type Lesson = {
   quiz: Question[]
 }
 
-export const lessons: Lesson[] = [
+import { EXTRA } from './lessons-extra'
+
+const base: Lesson[] = [
   {
     slug: 'hakikat-kimia', no: 1, kelas: 10, emoji: '🥽',
     title: 'Hakikat Ilmu Kimia & Keselamatan Lab',
@@ -721,3 +723,10 @@ export const lessons: Lesson[] = [
     ],
   },
 ]
+
+// Chapters plus the extra subchapters and question bank from lessons-extra.ts.
+export const lessons: Lesson[] = base.map((l) => ({
+  ...l,
+  sections: [...l.sections, ...(EXTRA[l.slug]?.sections ?? [])],
+  quiz: [...l.quiz, ...(EXTRA[l.slug]?.quiz ?? [])],
+}))

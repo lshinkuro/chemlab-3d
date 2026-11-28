@@ -26,7 +26,7 @@ export default function MateriPage() {
                     <span className="chapter-emoji" aria-hidden>{l.emoji}</span>
                     <span className="chapter-no">Bab {l.no}</span>
                     <b>{l.title}</b>
-                    <small>{l.sections.length} subbab · {l.quiz.length} soal</small>
+                    <small>{l.sections.length} subbab · bank {l.quiz.length} soal</small>
                   </a>
                 </li>
               ))}

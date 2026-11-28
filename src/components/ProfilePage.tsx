@@ -1,4 +1,5 @@
 import { lessons } from '../data/lessons'
+import { quizSize } from '../lib/quiz'
 import { reactions } from '../engine/reactionEngine'
 import { BADGES, levelOf, useProgress } from '../stores/progressStore'
 import AccountBox from './AccountBox'
@@ -8,7 +9,7 @@ import Mascot from './Mascot'
 export default function ProfilePage() {
   const p = useProgress()
   const { level, title, progress } = levelOf(p.xp)
-  const perfect = lessons.filter((l) => p.quizBest[l.slug] === l.quiz.length).length
+  const perfect = lessons.filter((l) => p.quizBest[l.slug] === quizSize(l.quiz)).length
   return (
     <div className="page">
       <div className="page-head">

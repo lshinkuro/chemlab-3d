@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { drawQuiz } from '../lib/quiz'
 import { useProgress } from '../stores/progressStore'
 import { lessons, type Question } from '../data/lessons'
 import { scientists } from '../data/scientists'
@@ -6,7 +7,8 @@ import Equation from './Equation'
 import Mascot from './Mascot'
 import Scientist from './Scientist'
 
-function Quiz({ slug, questions }: { slug: string; questions: Question[] }) {
+function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
+  const [questions, setQuestions] = useState(() => drawQuiz(bank))
   const [picked, setPicked] = useState<Record<number, number>>({})
   const quizDone = useProgress((s) => s.quizDone)
   const best = useProgress((s) => s.quizBest[slug])
@@ -18,6 +20,7 @@ function Quiz({ slug, questions }: { slug: string; questions: Question[] }) {
   return (
     <section className="quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Kuis {best !== undefined && <small className="best">Skor terbaik: {best}/{questions.length}</small>}</h2>
+      <p className="quiz-note">{questions.length} soal diacak dari bank {bank.length} soal. Setiap kali diulang, soal dan urutan jawabannya berbeda.</p>
       {questions.map((q, i) => (
         <fieldset key={q.q} className="question">
           <legend>
@@ -47,7 +50,14 @@ function Quiz({ slug, questions }: { slug: string; questions: Question[] }) {
           <b>
             Skor: {correct}/{questions.length}
           </b>
-          <button onClick={() => setPicked({})}>Ulangi kuis</button>
+          <button
+            onClick={() => {
+              setQuestions(drawQuiz(bank))
+              setPicked({})
+            }}
+          >
+            🔀 Soal baru
+          </button>
         </div>
       )}
     </section>
@@ -93,7 +103,7 @@ export default function LessonView({ slug }: { slug: string }) {
               {lesson.tryIn === 'lab' ? '🧪 Coba di Lab 3D' : '⚛️ Coba di Atom Builder'}
             </a>
           )}
-          <Quiz key={slug} slug={slug} questions={lesson.quiz} />
+          <Quiz key={slug} slug={slug} bank={lesson.quiz} />
         </div>
 
         {lesson.scientists && (
