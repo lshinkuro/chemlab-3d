@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { rebuildRecipes, toPracticum, practicums, type PracticumSpec } from '../data/guides'
-import { lessons, type Lesson } from '../data/lessons'
+import { lessons, type Lesson, type SectionKind } from '../data/lessons'
 import { periodic } from '../data/periodic'
 import { scientists, type Scientist } from '../data/scientists'
 import { chemicals, reactions, type Chemical, type Reaction } from '../engine/reactionEngine'
@@ -47,7 +47,7 @@ export function applyRows(rows: Rows) {
         emoji: (l.emoji as string) ?? '📘', hook: (l.hook as string) ?? '',
         scientists: (l.scientists as string[])?.length ? (l.scientists as string[]) : undefined, tryIn: (l.try_in as Lesson['tryIn']) ?? undefined,
         reviewedBy: (l.reviewed_by as string) ?? undefined, reviewedAt: (l.reviewed_at as string) ?? undefined,
-        sections: (sections[l.slug as string] ?? []).sort(pos).map((s) => ({ title: s.title as string, text: s.text as string[], ce: (s.ce as string[])?.length ? (s.ce as string[]) : undefined })),
+        sections: (sections[l.slug as string] ?? []).sort(pos).map((s) => ({ title: s.title as string, text: s.text as string[], ce: (s.ce as string[])?.length ? (s.ce as string[]) : undefined, kind: s.kind && s.kind !== 'konsep' ? (s.kind as SectionKind) : undefined })),
         quiz: (quiz[l.slug as string] ?? []).sort(pos).map((q) => ({ q: q.q as string, options: q.options as string[], answer: q.answer as number, why: (q.why as string) ?? '' })),
       }))
       .sort((a, b) => a.no - b.no)

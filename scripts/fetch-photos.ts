@@ -39,6 +39,9 @@ const LESSON_ARTICLES: Record<string, string[]> = {
   organik: ['Organic chemistry', 'Alkane', 'Petroleum'],
   makromolekul: ['Polymer', 'Benzene', 'Protein'],
   'kimia-inti': ['Nuclear fission', 'Radioactive decay', 'Marie Curie'],
+  'kimia-hijau': ['Green chemistry', 'Biodiesel', 'Bioplastic'],
+  'kimia-lingkungan': ['Greenhouse effect', 'Acid rain', 'Ozone depletion'],
+  nanoteknologi: ['Nanotechnology', 'Carbon nanotube', 'Graphene'],
 }
 
 type Photo = { src: string; page: string; artist: string; license: string; licenseUrl: string | null; alt: string }
@@ -135,7 +138,7 @@ async function main() {
 
   writeFileSync('src/data/photos.json', JSON.stringify({ fetchedAt: new Date().toISOString().slice(0, 10), elements, lessons }, null, 1) + '\n')
   const count = (o: Record<string, unknown>) => Object.values(o).filter(Boolean).length
-  console.log(`unsur: ${count(elements)}/118 berfoto, bab: ${count(lessons)}/26 berfoto`)
+  console.log(`unsur: ${count(elements)}/118 berfoto, bab: ${count(lessons)}/${Object.keys(lessons).length} berfoto`)
 }
 
 await main()

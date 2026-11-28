@@ -211,7 +211,10 @@ export const EN = {
   "kimia-unsur": "Chemistry of the Elements",
   "organik": "Organic Chemistry: Hydrocarbons & Derivatives",
   "makromolekul": "Benzene & Macromolecules",
-  "kimia-inti": "Nuclear Chemistry"
+  "kimia-inti": "Nuclear Chemistry",
+    "kimia-hijau": "Green Chemistry & Sustainable Development",
+    "kimia-lingkungan": "Environmental Chemistry & Climate Change",
+    "nanoteknologi": "Nanotechnology"
 } as Record<string, string>,
   practicums: {
   "titrasi": "Acid–Base Titration",

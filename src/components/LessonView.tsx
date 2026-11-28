@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { drawQuiz, quizSize } from '../lib/quiz'
 import { useProgress } from '../stores/progressStore'
 import { CURRICULUM, fase, IGCSE_TOPICS } from '../data/curriculum'
-import { lessons, type Question } from '../data/lessons'
+import { lessons, type Question, type Section } from '../data/lessons'
 import { scientists } from '../data/scientists'
 import Equation from './Equation'
 import Mascot from './Mascot'
@@ -117,6 +117,55 @@ function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
   )
 }
 
+function LessonSection({ s }: { s: Section }) {
+  const t = useT()
+  const equations = s.ce?.map((c) => (
+    <div key={c} className="ce">
+      <Equation ce={c} />
+    </div>
+  ))
+  if (s.kind === 'contoh')
+    return (
+      <section className="concept contoh">
+        <h2>✏️ {s.title}</h2>
+        <p className="soal">{s.text[0]}</p>
+        <details>
+          <summary>{t('Lihat pembahasan')}</summary>
+          <ol>
+            {s.text.slice(1).map((line) => <li key={line}>{line}</li>)}
+          </ol>
+          {equations}
+        </details>
+      </section>
+    )
+  if (s.kind === 'rangkuman')
+    return (
+      <section className="concept rangkuman">
+        <h2>📌 {t('Rangkuman')}</h2>
+        <ul>{s.text.map((line) => <li key={line}>{line}</li>)}</ul>
+      </section>
+    )
+  if (s.kind === 'glosarium')
+    return (
+      <section className="concept glosarium">
+        <h2>📖 {t('Glosarium')}</h2>
+        <dl>
+          {s.text.map((line) => {
+            const i = line.indexOf(': ')
+            return [<dt key={`t${line}`}>{line.slice(0, i)}</dt>, <dd key={`d${line}`}>{line.slice(i + 2)}</dd>]
+          })}
+        </dl>
+      </section>
+    )
+  return (
+    <section className="concept">
+      <h2>{s.title}</h2>
+      {s.text.map((line) => <p key={line}>{line}</p>)}
+      {equations}
+    </section>
+  )
+}
+
 export default function LessonView({ slug }: { slug: string }) {
   const t = useT()
   const names = useNames()
@@ -156,17 +205,7 @@ export default function LessonView({ slug }: { slug: string }) {
           {names.lang === 'en' && <p className="observe" lang="en">🌐 {t('Isi bab ini belum tersedia dalam bahasa Inggris. Terjemahan menyusul setelah materi direview guru.')}</p>}
           <Pretest key={slug} slug={slug} bank={lesson.quiz} />
           {lesson.sections.map((s) => (
-            <section key={s.title} className="concept">
-              <h2>{s.title}</h2>
-              {s.text.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-              {s.ce?.map((c) => (
-                <div key={c} className="ce">
-                  <Equation ce={c} />
-                </div>
-              ))}
-            </section>
+            <LessonSection key={s.title} s={s} />
           ))}
           {lesson.tryIn && (
             <a className="btn btn-orange try" href={lesson.tryIn === 'lab' ? '/lab' : '/atom'}>

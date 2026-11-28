@@ -1012,6 +1012,33 @@
    "licenseUrl": null,
    "alt": "Simple diagram of nuclear fission. In the first frame, a neutron is about to be captured by the nucleus of a U-235 atom. In the second frame, the neutron has be",
    "article": "Nuclear fission"
+  },
+  "kimia-hijau": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/R%C3%A9giolis_Granville-Paris_en_gare_d%27Argentan_%28ao%C3%BBt_2019%29.JPG/960px-R%C3%A9giolis_Granville-Paris_en_gare_d%27Argentan_%28ao%C3%BBt_2019%29.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9giolis_Granville-Paris_en_gare_d%27Argentan_(ao%C3%BBt_2019).JPG",
+   "artist": "Florian Pépellin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "Sight of the French SNCF Intercités train n° 3430 from Granville (Normandy) to Paris, stopped at Argentan station, in Orne.",
+   "article": "Biodiesel"
+  },
+  "kimia-lingkungan": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Climate_Change_Schematic.svg/960px-Climate_Change_Schematic.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Climate_Change_Schematic.svg",
+   "artist": "Efbrazil",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "A diagram showing how fossil fuels lead to climate change without showing complications like reflected light or a more complete picture of Earth's energy budget",
+   "article": "Greenhouse effect"
+  },
+  "nanoteknologi": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Fullerene_Nanogears_-_GPN-2000-001535.jpg/960px-Fullerene_Nanogears_-_GPN-2000-001535.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fullerene_Nanogears_-_GPN-2000-001535.jpg",
+   "artist": "NASA",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "The Numerical Aerospace Simulation Systems Division (NAS) of the NASA Ames Research Center, Moffett Field, California is conducting research into molecular-size",
+   "article": "Nanotechnology"
   }
  }
 }

@@ -20,7 +20,7 @@ export function contentRows(): Table[] {
     scientists: l.scientists ?? [], try_in: l.tryIn ?? null, curriculum: CURRICULUM[l.slug] ?? null,
   })), key: ['slug'] },
   { table: 'lesson_sections', rows: lessons.flatMap((l) => l.sections.map((s, i) => ({
-    lesson_slug: l.slug, position: i, title: s.title, text: s.text, ce: s.ce ?? [],
+    lesson_slug: l.slug, position: i, title: s.title, text: s.text, ce: s.ce ?? [], kind: s.kind ?? 'konsep',
   }))), key: ['lesson_slug', 'position'] },
   { table: 'quiz_questions', rows: lessons.flatMap((l) => l.quiz.map((q, i) => ({
     lesson_slug: l.slug, position: i, q: q.q, options: q.options, answer: q.answer, why: q.why,

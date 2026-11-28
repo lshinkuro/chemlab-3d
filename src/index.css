@@ -186,6 +186,15 @@ main:focus, main h1:focus { outline: none; }
 .concept { background: var(--card); border: var(--line); border-radius: 20px; padding: 1.1rem 1.3rem; box-shadow: var(--pop-sm); }
 .concept h2 { color: var(--grape); }
 .concept p { max-width: 72ch; }
+.contoh { border-color: var(--orange); }
+.contoh .soal { font-weight: 700; }
+.contoh details { background: var(--paper); border-radius: 12px; padding: 0.6rem 0.9rem; }
+.contoh summary { cursor: pointer; font-weight: 800; color: var(--grape); }
+.contoh ol { margin: 0.6rem 0 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.rangkuman { background: #fff9db; }
+.rangkuman ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.glosarium dl { grid-template-columns: minmax(8rem, auto) 1fr; }
+.glosarium dd { font-weight: 500; }
 .ce { background: var(--paper); border: 2px dashed var(--grape); border-radius: 12px; padding: 0.5rem 0.8rem; margin-top: 0.5rem; overflow-x: auto; font-size: 1.1rem; }
 .try { align-self: flex-start; font-size: 1.05rem; box-shadow: var(--pop); }
 .tokoh { position: sticky; top: 5rem; display: flex; flex-direction: column; gap: 0.8rem; }

@@ -30,6 +30,9 @@ export const CURRICULUM: Record<string, Curriculum> = {
   organik: { igcse: [11], ngss: [] },
   makromolekul: { igcse: [11], ngss: [] },
   'kimia-inti': { igcse: ['A'], ngss: ['HS-PS1-8'] },
+  'kimia-hijau': { igcse: [10], ngss: [] },
+  'kimia-lingkungan': { igcse: [10], ngss: [] },
+  nanoteknologi: { igcse: [], ngss: [] },
 }
 
 export const IGCSE_TOPICS: Record<number, string> = {
