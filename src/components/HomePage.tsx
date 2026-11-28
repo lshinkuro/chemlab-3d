@@ -30,7 +30,7 @@ function Today() {
     <section className="today" aria-label={t('Hari ini')}>
       <div className="today-card tone-orange">
         <span className="today-icon" aria-hidden>🔥</span>
-        <h2>{streak} {t('hari beruntun')}</h2>
+        <h2>{streak ? `${streak} ${t('hari beruntun')}` : t('Mulai streak-mu')}</h2>
         <p>{days.includes(date) ? t('Hari ini sudah tercatat. Sampai jumpa besok!') : streak ? t('Lakukan satu kegiatan hari ini agar tidak putus.') : t('Lakukan satu kegiatan untuk memulai.')}</p>
       </div>
       <a className={`today-card tone-mint ${done ? 'done' : ''}`} href={challenge.href}>

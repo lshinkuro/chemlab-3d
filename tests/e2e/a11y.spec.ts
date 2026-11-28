@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 for (const path of PAGES) {
   test(`no WCAG A/AA violations on ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }) // measure settled colours, not a bubble mid fade-in
     await page.goto(path)
     await page.locator('main h1').first().waitFor()
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).exclude('canvas').analyze()

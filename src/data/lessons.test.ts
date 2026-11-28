@@ -18,8 +18,8 @@ describe('lesson content', () => {
     }
   })
 
-  it('kelas 10 chapters are complete: 20+ questions, worked examples, summary, glossary', () => {
-    for (const l of lessons.filter((x) => x.kelas === 10)) {
+  it('every chapter is complete: 20+ questions, worked examples, summary, glossary', () => {
+    for (const l of lessons) {
       expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(20)
       expect(l.sections.filter((s) => s.kind === 'contoh').length, `${l.slug} worked examples`).toBeGreaterThanOrEqual(2)
       expect(l.sections.some((s) => s.kind === 'rangkuman'), `${l.slug} summary`).toBe(true)

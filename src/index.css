@@ -485,7 +485,7 @@ dd { margin: 0; font-weight: 800; }
 .bal-term { display: inline-flex; align-items: center; gap: 0.35rem; }
 .bal-plus, .bal-arrow { font-weight: 800; padding: 0 0.2rem; }
 .bal-step { display: inline-flex; flex-direction: column; align-items: center; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
-.bal-step button { border: 0; border-radius: 0; box-shadow: none; padding: 0; width: 40px; height: 28px; font-size: 1rem; }
+.bal-step button { border: 0; border-radius: 0; box-shadow: none; padding: 0; width: 44px; height: 32px; font-size: 1.2rem; font-weight: 800; display: grid; place-items: center; line-height: 1; }
 .bal-step button:hover:not(:disabled) { transform: none; box-shadow: none; }
 .bal-step output { font-weight: 800; font-size: 1.2rem; min-width: 40px; text-align: center; color: var(--grape); border-block: 2px solid var(--ink); }
 .bal-tally { border-collapse: collapse; margin: 0.5rem 0 1rem; min-width: 240px; }
