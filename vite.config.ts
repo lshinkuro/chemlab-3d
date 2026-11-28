@@ -26,10 +26,14 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // index.html is NOT precached: a stale cached page points at JS files that no longer exist after a deploy
+        // (blank page). Pages go network-first and fall back to the last copy only when offline.
+        globPatterns: ['**/*.{js,css,svg,png,woff2}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // the 3D chunk is ~1 MB
-        navigateFallback: '/index.html',
+        navigateFallback: null,
+        cleanupOutdatedCaches: true,
         runtimeCaching: [
+          { urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst', options: { cacheName: 'pages', networkTimeoutSeconds: 4, expiration: { maxEntries: 50 } } },
           // Element & chapter photos from Wikimedia, so they also show offline after the first visit.
           { urlPattern: /^https:\/\/(upload|thumb)\.wikimedia\.org\/.*/, handler: 'CacheFirst', options: { cacheName: 'photos', expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 90 }, cacheableResponse: { statuses: [0, 200] } } },
           { urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, handler: 'CacheFirst', options: { cacheName: 'fonts', expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 } } },

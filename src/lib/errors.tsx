@@ -18,6 +18,17 @@ export function installGlobalErrorReporting() {
   window.addEventListener('unhandledrejection', (e) => reportError(e.reason))
 }
 
+// Drop the service worker and caches so the next load is guaranteed to be the deployed version.
+async function hardReload() {
+  try {
+    const regs = (await navigator.serviceWorker?.getRegistrations()) ?? []
+    await Promise.all(regs.map((r) => r.unregister()))
+    await Promise.all(((await window.caches?.keys()) ?? []).map((k) => caches.delete(k)))
+  } finally {
+    location.reload()
+  }
+}
+
 export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() {
@@ -33,7 +44,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
         <h1>Waduh, ada yang error 🧪💥</h1>
         <p>Halaman ini gagal dimuat. Kesalahannya sudah tercatat. Coba muat ulang halaman, atau kembali ke beranda.</p>
         <p>
-          <a className="btn btn-orange" href="/">Kembali ke beranda</a> <button onClick={() => location.reload()}>Muat ulang</button>
+          <a className="btn btn-orange" href="/">Kembali ke beranda</a> <button onClick={() => void hardReload()}>Muat ulang versi terbaru</button>
         </p>
       </div>
     )

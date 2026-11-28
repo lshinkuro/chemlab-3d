@@ -22,7 +22,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p style="font-family:system-ui;padding:2rem;color:#1d1b4b">Memuat ChemLab… <noscript>ChemLab membutuhkan JavaScript.</noscript></p></div>
+    <script>
+      // A missing /assets/ file means this page is older than the deployed app: clear the service worker
+      // and its caches, then reload once (guarded so it can never loop).
+      addEventListener('error', function (e) {
+        var src = e.target && (e.target.src || e.target.href)
+        if (!src || src.indexOf('/assets/') < 0 || sessionStorage.getItem('chemlab-recovered')) return
+        sessionStorage.setItem('chemlab-recovered', '1')
+        var sw = navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister() })) }) : Promise.resolve()
+        var c = window.caches ? caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n) })) }) : Promise.resolve()
+        Promise.all([sw, c]).finally(function () { location.reload() })
+      }, true)
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
