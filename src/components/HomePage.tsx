@@ -1,12 +1,13 @@
 import { lessons } from '../data/lessons'
 import { scientists } from '../data/scientists'
 import Scientist from './Scientist'
+import Tutorial from './Tutorial'
 
 const FEATURES = [
-  { href: '#/lab', icon: '🧪', title: 'Lab 3D', text: 'Enam stasiun: meja campur, uji nyala, tanur baja, alkimia koin, ikatan karbon, elektrolisis.', tone: 'mint' },
-  { href: '#/materi', icon: '📚', title: `${lessons.length} bab materi`, text: 'Kimia SMA kelas 10–12, lengkap dengan kuis tiap bab.', tone: 'grape' },
-  { href: '#/tabel', icon: '🗂️', title: 'Tabel periodik', text: 'Semua 118 unsur, lengkap dengan konfigurasi elektron dan fakta seru.', tone: 'lemon' },
-  { href: '#/atom', icon: '⚛️', title: 'Atom Builder', text: 'Rakit atommu sendiri dari proton, neutron, dan elektron.', tone: 'bubble' },
+  { href: '/lab', icon: '🧪', title: 'Lab 3D', text: 'Enam stasiun: meja campur, uji nyala, tanur baja, alkimia koin, ikatan karbon, elektrolisis.', tone: 'mint' },
+  { href: '/materi', icon: '📚', title: `${lessons.length} bab materi`, text: 'Kimia SMA kelas 10–12, lengkap dengan kuis tiap bab.', tone: 'grape' },
+  { href: '/tabel', icon: '🗂️', title: 'Tabel periodik', text: 'Semua 118 unsur, lengkap dengan konfigurasi elektron dan fakta seru.', tone: 'lemon' },
+  { href: '/atom', icon: '⚛️', title: 'Atom Builder', text: 'Rakit atommu sendiri dari proton, neutron, dan elektron.', tone: 'bubble' },
 ]
 
 const GALLERY = ['democritus', 'lavoisier', 'dalton', 'mendeleev', 'curie', 'rutherford', 'bohr', 'lewis']
@@ -14,6 +15,7 @@ const GALLERY = ['democritus', 'lavoisier', 'dalton', 'mendeleev', 'curie', 'rut
 export default function HomePage() {
   return (
     <div className="home">
+      <Tutorial />
       <section className="hero">
         <div className="hero-copy">
           <h1>Kimia SMA yang bisa kamu coba sendiri.</h1>
@@ -22,8 +24,8 @@ export default function HomePage() {
             campur? Tenang, di sini tidak ada yang benar-benar meledak.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-orange" href="#/lab">Mulai eksperimen</a>
-            <a className="btn" href="#/materi/atom-unsur">Belajar dari atom</a>
+            <a className="btn btn-orange" href="/lab">Mulai eksperimen</a>
+            <a className="btn" href="/materi/atom-unsur">Belajar dari atom</a>
           </div>
         </div>
         <div className="hero-prof">

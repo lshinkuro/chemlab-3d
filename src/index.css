@@ -75,9 +75,32 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .topbar nav a:hover { border-color: rgba(255, 255, 255, 0.4); }
 .topbar nav a[aria-current='page'] { background: var(--mint); color: var(--ink); border-color: var(--mint); }
 .menu-toggle { display: none; background: var(--lemon); box-shadow: none; border-color: var(--lemon); padding: 0.3rem 0.8rem; }
+.class-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+.class-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.class-head h2 { margin: 0; margin-right: auto; }
+.class-code { font-family: 'Baloo 2', sans-serif; font-size: 1.4rem; font-weight: 800; letter-spacing: 0.15em; background: var(--lemon); border: var(--line); border-radius: 12px; padding: 0 0.6rem; }
+
+.report-table { margin: 0.8rem 0; }
+.report-table th { width: auto; }
+.editor { margin-top: 1rem; }
+.editor-grid { display: flex; flex-direction: column; gap: 0.7rem; max-width: 720px; }
+.editor-grid textarea, .editor-grid select { font: inherit; border: var(--line); border-radius: 12px; padding: 0.5rem 0.7rem; }
+.join-class { margin-bottom: 2rem; }
+.joined { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pretest { background: #e3fbf4; border: var(--line); border-radius: 20px; padding: 1rem 1.2rem; box-shadow: var(--pop-sm); }
+.pretest-summary { margin: 0; font-weight: 600; background: #e3fbf4; border: 2px solid var(--mint); border-radius: 12px; padding: 0.5rem 0.8rem; align-self: flex-start; }
 .quiz-note { font-size: 0.9rem; opacity: 0.85; }
 main { flex: 1; min-height: 0; }
-.disclaimer { padding: 0.5rem 1.25rem; background: var(--lemon); border-top: var(--line); font-weight: 600; font-size: 0.85rem; }
+.site-footer { padding: 0.6rem 1.25rem; background: var(--lemon); border-top: var(--line); font-weight: 600; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; align-items: center; }
+.site-footer p { margin: 0; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.skip-link { position: absolute; left: 0.5rem; top: -3rem; z-index: 100; background: var(--lemon); color: var(--ink); padding: 0.5rem 1rem; border-radius: 12px; font-weight: 800; }
+.skip-link:focus { top: 0.5rem; }
+main:focus, main h1:focus { outline: none; }
+.loading-page { font-weight: 700; color: var(--muted); }
+.prose { max-width: 760px; }
+.prose h2 { margin-top: 1.6rem; color: var(--grape); }
+.prose li { margin-bottom: 0.4rem; }
 
 .page { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
@@ -149,6 +172,10 @@ main { flex: 1; min-height: 0; }
 .chapter small { color: var(--muted); }
 
 /* ---------- lesson ---------- */
+.curriculum { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.curriculum li { font-size: 0.8rem; font-weight: 700; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 0.1rem 0.6rem; }
+.curriculum .unreviewed { background: #fff3bf; }
+.curriculum .reviewed { background: #d3f9d8; }
 .back { font-weight: 700; text-decoration: none; color: var(--grape); }
 .lesson-head { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
 .lesson-emoji { font-size: 3rem; width: 5rem; height: 5rem; display: grid; place-items: center; background: var(--lemon); border: var(--line); border-radius: 24px; box-shadow: var(--pop); flex-shrink: 0; }
@@ -315,7 +342,7 @@ dd { margin: 0; font-weight: 800; }
 .account .why.wrong { background: #ffe3e3; color: var(--ink); }
 
 @media print {
-  .topbar, .disclaimer, .report-actions, .toast, .back { display: none !important; }
+  .topbar, .site-footer, .skip-link, .report-actions, .toast, .back { display: none !important; }
   body { background: #fff; }
   .concept, .quiz { box-shadow: none; }
   .quiz { background: #fff; color: #000; }
@@ -351,3 +378,13 @@ dd { margin: 0; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; }
+
+.settings-toggle { background: transparent; border-color: rgba(255, 255, 255, 0.35); color: #fff; box-shadow: none; padding: 0.3rem 0.55rem; }
+.settings { border: var(--line); border-radius: 22px; box-shadow: var(--pop); padding: 1.2rem 1.4rem; max-width: min(460px, calc(100vw - 32px)); color: var(--ink); }
+.settings::backdrop { background: rgba(29, 27, 75, 0.45); }
+.settings fieldset { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.settings legend { font-weight: 800; margin-bottom: 0.3rem; }
+.settings .check { margin-bottom: 0.6rem; }
+.scene-buttons { position: absolute; top: 0.7rem; right: 0.7rem; display: flex; gap: 0.3rem; z-index: 2; }
+.scene-buttons button { padding: 0.15rem 0.55rem; font-size: 1.05rem; line-height: 1.3; }

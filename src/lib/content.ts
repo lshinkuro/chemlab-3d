@@ -4,7 +4,7 @@ import { lessons, type Lesson } from '../data/lessons'
 import { periodic } from '../data/periodic'
 import { scientists, type Scientist } from '../data/scientists'
 import { chemicals, reactions, type Chemical, type Reaction } from '../engine/reactionEngine'
-import { supabase } from './supabase'
+import { supabaseReady } from './supabase'
 
 // Content ships bundled (works offline) and is replaced by the Supabase copy when it loads.
 // shortcut: content arrays are swapped in place so existing imports keep working; move to a context/store if content becomes per-user.
@@ -30,7 +30,7 @@ export function applyRows(rows: Rows) {
     const known = (side: unknown) => Object.keys(side as object).every((id) => chemicals[id])
     const next = rows.reactions
       .filter((r) => r.published !== false && known(r.reactants) && known(r.products))
-      .map((r) => clean<Reaction>({ ...r, deltaH: r.delta_h ?? null, noBalance: r.no_balance || null, simplified: r.simplified || null, delta_h: null, no_balance: null, priority: null, published: null, lesson_slug: null, source: null }))
+      .map((r) => clean<Reaction>({ ...r, deltaH: r.delta_h ?? null, noBalance: r.no_balance || null, simplified: r.simplified || null, delta_h: null, no_balance: null, priority: null, published: null, lesson_slug: null }))
     for (const r of next) if (r.deltaH === undefined) r.deltaH = null
     reactions.splice(0, reactions.length, ...next)
     rebuildRecipes()
@@ -46,6 +46,7 @@ export function applyRows(rows: Rows) {
         slug: l.slug as string, no: l.no as number, kelas: l.kelas as Lesson['kelas'], title: l.title as string,
         emoji: (l.emoji as string) ?? '📘', hook: (l.hook as string) ?? '',
         scientists: (l.scientists as string[])?.length ? (l.scientists as string[]) : undefined, tryIn: (l.try_in as Lesson['tryIn']) ?? undefined,
+        reviewedBy: (l.reviewed_by as string) ?? undefined, reviewedAt: (l.reviewed_at as string) ?? undefined,
         sections: (sections[l.slug as string] ?? []).sort(pos).map((s) => ({ title: s.title as string, text: s.text as string[], ce: (s.ce as string[])?.length ? (s.ce as string[]) : undefined })),
         quiz: (quiz[l.slug as string] ?? []).sort(pos).map((q) => ({ q: q.q as string, options: q.options as string[], answer: q.answer as number, why: (q.why as string) ?? '' })),
       }))
@@ -64,7 +65,7 @@ export function applyRows(rows: Rows) {
 }
 
 export async function loadContent() {
-  const db = supabase
+  const db = await supabaseReady
   if (!db) return
   try {
     const results = await Promise.all(

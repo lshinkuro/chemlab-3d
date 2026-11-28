@@ -41,6 +41,7 @@ export type Reaction = {
   simplified?: boolean
   noBalance?: boolean
   rarity: string
+  source?: string // where the equation / ΔH comes from
 }
 
 export type Container = { contents: Record<string, number>; volumeMl: number; tempC: number }

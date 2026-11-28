@@ -11,7 +11,7 @@ function PracticumList() {
   const done = useProgress((s) => s.practicums)
   return (
     <div className="page">
-      <a href="#/lab" className="back">← Semua stasiun lab</a>
+      <a href="/lab" className="back">← Semua stasiun lab</a>
       <div className="page-head">
         <div>
           <h1>Praktikum Terpandu</h1>
@@ -22,7 +22,7 @@ function PracticumList() {
       <ul className="chapters">
         {practicums.map((p) => (
           <li key={p.id}>
-            <a href={`#/praktikum/${p.id}`} className="chapter">
+            <a href={`/praktikum/${p.id}`} className="chapter">
               <span className="chapter-emoji" aria-hidden>{p.icon}</span>
               <span className="chapter-no">Kelas {p.kelas}</span>
               <b>{p.title} {done.includes(p.id) && '✅'}</b>
@@ -38,7 +38,7 @@ function PracticumList() {
 function Briefing({ p, start }: { p: Practicum; start: () => void }) {
   return (
     <div className="page briefing">
-      <a href="#/praktikum" className="back">← Daftar praktikum</a>
+      <a href="/praktikum" className="back">← Daftar praktikum</a>
       <header className="lesson-head">
         <span className="lesson-emoji" aria-hidden>{p.icon}</span>
         <div>
@@ -125,7 +125,7 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
           <p><b>Skor analisis: {score}/{questions.length}</b> · +150 XP</p>
           <div className="report-actions">
             <button className="btn-orange" onClick={() => window.print()}>🖨️ Cetak / simpan PDF</button>
-            <a className="btn" href="#/praktikum">Praktikum lain</a>
+            <a className="btn" href="/praktikum">Praktikum lain</a>
           </div>
         </section>
       )}
@@ -139,7 +139,7 @@ function Run({ p }: { p: Practicum }) {
   if (analysing) return <Analysis p={p} events={guide.events} />
   return (
     <>
-      <a href="#/praktikum" className="back back-bar">← Daftar praktikum</a>
+      <a href="/praktikum" className="back back-bar">← Daftar praktikum</a>
       <LabBench
         allowed={p.allowed}
         highlight={guide.target}

@@ -22,7 +22,7 @@ export default function MateriPage() {
               .filter((l) => l.kelas === k)
               .map((l) => (
                 <li key={l.slug}>
-                  <a href={`#/materi/${l.slug}`} className="chapter">
+                  <a href={`/materi/${l.slug}`} className="chapter">
                     <span className="chapter-emoji" aria-hidden>{l.emoji}</span>
                     <span className="chapter-no">Bab {l.no}</span>
                     <b>{l.title}</b>

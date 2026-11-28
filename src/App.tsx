@@ -1,36 +1,42 @@
-import { useEffect, useState } from 'react'
-import AtomBuilder from './components/AtomBuilder'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import HomePage from './components/HomePage'
-import LabHub from './components/LabHub'
-import LessonView from './components/LessonView'
-import MateriPage from './components/MateriPage'
-import PeriodicPage from './components/PeriodicPage'
-import PracticumPage from './components/PracticumPage'
-import ProfilePage from './components/ProfilePage'
+import SettingsPanel from './components/SettingsPanel'
+import { practicums } from './data/guides'
+import { lessons } from './data/lessons'
 import { loadContent, useContent } from './lib/content'
+import { ErrorBoundary } from './lib/errors'
+import { useMeta } from './lib/meta'
+import { usePath } from './lib/router'
+import { sfx } from './lib/sound'
 import { levelOf, useProgress } from './stores/progressStore'
 
+// Each page is its own chunk so the first visit downloads only what it shows.
+const AtomBuilder = lazy(() => import('./components/AtomBuilder'))
+const LabHub = lazy(() => import('./components/LabHub'))
+const LessonView = lazy(() => import('./components/LessonView'))
+const MateriPage = lazy(() => import('./components/MateriPage'))
+const PeriodicPage = lazy(() => import('./components/PeriodicPage'))
+const PracticumPage = lazy(() => import('./components/PracticumPage'))
+const ProfilePage = lazy(() => import('./components/ProfilePage'))
+const AboutPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.AboutPage })))
+const PrivacyPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.PrivacyPage })))
+const TeacherPage = lazy(() => import('./components/TeacherPage'))
+const EditorPage = lazy(() => import('./components/EditorPage'))
+const TermsPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.TermsPage })))
+
 const NAV = [
-  { href: '#/', label: 'Beranda', icon: '🏠' },
-  { href: '#/materi', label: 'Materi', icon: '📚' },
-  { href: '#/lab', label: 'Lab 3D', icon: '🧪' },
-  { href: '#/praktikum', label: 'Praktikum', icon: '🥼' },
-  { href: '#/tabel', label: 'Tabel Periodik', icon: '🗂️' },
-  { href: '#/atom', label: 'Atom Builder', icon: '⚛️' },
+  { href: '/', label: 'Beranda', icon: '🏠' },
+  { href: '/materi', label: 'Materi', icon: '📚' },
+  { href: '/lab', label: 'Lab 3D', icon: '🧪' },
+  { href: '/praktikum', label: 'Praktikum', icon: '🥼' },
+  { href: '/tabel', label: 'Tabel Periodik', icon: '🗂️' },
+  { href: '/atom', label: 'Atom Builder', icon: '⚛️' },
 ]
 
-// shortcut: hash routing instead of react-router, enough for static hosting; swap when nested layouts are needed.
 function useRoute() {
-  const [hash, setHash] = useState(location.hash || '#/')
-  useEffect(() => {
-    const on = () => {
-      setHash(location.hash || '#/')
-      window.scrollTo(0, 0)
-    }
-    window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
-  }, [])
-  return hash.slice(2).split('/') // '#/materi/atom-unsur' -> ['materi', 'atom-unsur']
+  return usePath().slice(1).split('/') // '/materi/atom-unsur' -> ['materi', 'atom-unsur']
 }
 
 function Toast() {
@@ -38,6 +44,7 @@ function Toast() {
   const [shown, setShown] = useState<number | null>(null)
   useEffect(() => {
     if (!toast) return
+    sfx.ding()
     setShown(toast.id)
     const t = window.setTimeout(() => setShown(null), 3000)
     return () => window.clearTimeout(t)
@@ -49,7 +56,7 @@ function XpPill() {
   const xp = useProgress((s) => s.xp)
   const { level, title, progress } = levelOf(xp)
   return (
-    <a href="#/profil" className="xp-pill" aria-label={`Level ${level} ${title}, ${xp} XP. Buka profil`}>
+    <a href="/profil" className="xp-pill" aria-label={`Level ${level} ${title}, ${xp} XP. Buka profil`}>
       <b>Lv {level}</b>
       <span className="xp-bar"><span style={{ width: `${progress}%` }} /></span>
       <small>{xp} XP</small>
@@ -57,17 +64,56 @@ function XpPill() {
   )
 }
 
+const STATION_TITLES: Record<string, string> = {
+  campur: 'Meja Campur', nyala: 'Uji Nyala', baja: 'Tanur Baja', koin: 'Alkimia Koin', karbon: 'Ikatan Karbon', elektrolisis: 'Elektrolisis Air',
+}
+
+function metaFor(page: string, param?: string): [string, string] {
+  const lesson = page === 'materi' && param ? lessons.find((l) => l.slug === param) : undefined
+  const prac = page === 'praktikum' && param ? practicums.find((p) => p.id === param) : undefined
+  if (lesson) return [`Bab ${lesson.no}: ${lesson.title}`, lesson.hook]
+  if (prac) return [`Praktikum ${prac.title}`, prac.tujuan]
+  switch (page) {
+    case 'materi': return ['Materi Kimia SMA Kelas 10–12', '26 bab kimia SMA (Kurikulum Merdeka) dengan simulasi 3D, tokoh ilmuwan, dan kuis acak.']
+    case 'lab': return [param ? `Lab 3D: ${STATION_TITLES[param] ?? 'Stasiun'}` : 'Lab Kimia 3D', 'Laboratorium kimia virtual 3D: campur bahan, uji nyala, tanur baja, ikatan karbon, dan elektrolisis. Aman untuk bereksperimen.']
+    case 'praktikum': return ['Praktikum Terpandu', 'Praktikum kimia virtual langkah demi langkah, lengkap dengan analisis dan laporan yang bisa dicetak.']
+    case 'tabel': return ['Tabel Periodik Interaktif', '118 unsur lengkap dengan konfigurasi elektron, sifat, dan data PubChem.']
+    case 'atom': return ['Atom Builder', 'Rakit atom dari proton, neutron, dan elektron. Pelajari isotop dan ion secara interaktif.']
+    case 'profil': return ['Profil & Buku Reaksi', 'XP, badge, dan koleksi reaksi yang sudah kamu temukan.']
+    case 'guru': return ['Mode Guru', 'Buat kelas, bagikan kode, dan pantau XP, kuis, praktikum, serta kenaikan skor siswa.']
+    case 'editor': return ['Editor Konten', 'Kelola reaksi, soal kuis, dan status review materi.']
+    case 'tentang': return ['Tentang & Metodologi', 'Sumber data, status review materi, dan batasan simulasi ChemLab 3D.']
+    case 'privasi': return ['Kebijakan Privasi', 'Data apa yang dikumpulkan ChemLab 3D dan bagaimana kamu bisa mengunduh atau menghapusnya.']
+    case 'syarat': return ['Syarat Layanan', 'Syarat penggunaan ChemLab 3D.']
+    default: return ['ChemLab 3D', 'Belajar kimia SMA lewat lab virtual 3D: campur bahan, rakit atom, jelajahi 118 unsur, dan ikuti praktikum terpandu.']
+  }
+}
+
 export default function App() {
-  const [page, param, sub] = useRoute()
+  const [page = '', param, sub] = useRoute()
+  useMeta(...metaFor(page, param))
+  // Move focus to the page heading after navigation so screen readers announce the new page.
+  const mainRef = useRef<HTMLElement>(null)
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) return void (first.current = false)
+    const t = window.setTimeout(() => {
+      const target = mainRef.current?.querySelector('h1') ?? mainRef.current
+      target?.setAttribute('tabindex', '-1') // headings are not focusable by default
+      target?.focus({ preventScroll: true })
+    }, 50)
+    return () => window.clearTimeout(t)
+  }, [page, param, sub])
   const contentVersion = useContent((s) => s.version)
   useEffect(() => void loadContent(), [])
-  const active = '#/' + (page ?? '')
+  const active = '/' + (page ?? '')
   const [menuOpen, setMenuOpen] = useState(false)
   useEffect(() => setMenuOpen(false), [page, param, sub]) // close the phone menu after navigating
   return (
     <div className="app">
+      <a className="skip-link" href="#konten" onClick={(e) => (e.preventDefault(), mainRef.current?.focus())}>Lewati ke konten</a>
       <header className={`topbar ${menuOpen ? 'open' : ''}`}>
-        <a className="brand" href="#/">
+        <a className="brand" href="/">
           <span className="brand-flask">⚗️</span> ChemLab
         </a>
         <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>
@@ -81,8 +127,11 @@ export default function App() {
           ))}
         </nav>
         <XpPill />
+        <SettingsPanel />
       </header>
-      <main key={contentVersion /* re-render pages once Supabase content arrives */}>
+      <main id="konten" ref={mainRef} tabIndex={-1} key={contentVersion /* re-render pages once Supabase content arrives */}>
+        <ErrorBoundary key={page + (param ?? '')}>
+        <Suspense fallback={<p className="page loading-page">Memuat…</p>}>
         {page === 'materi' && param ? (
           <LessonView slug={param} />
         ) : page === 'materi' ? (
@@ -97,12 +146,35 @@ export default function App() {
           <PeriodicPage />
         ) : page === 'atom' ? (
           <AtomBuilder />
+        ) : page === 'guru' ? (
+          <TeacherPage />
+        ) : page === 'editor' ? (
+          <EditorPage />
+        ) : page === 'tentang' ? (
+          <AboutPage />
+        ) : page === 'privasi' ? (
+          <PrivacyPage />
+        ) : page === 'syarat' ? (
+          <TermsPage />
         ) : (
           <HomePage />
         )}
+        </Suspense>
+        </ErrorBoundary>
       </main>
       <Toast />
-      <footer className="disclaimer">⚠️ Simulasi ini untuk pembelajaran. Jangan mencoba reaksi berbahaya di rumah.</footer>
+      <footer className="site-footer">
+        <p>⚠️ Simulasi ini untuk pembelajaran. Jangan mencoba reaksi berbahaya di rumah.</p>
+        <nav aria-label="Tautan bawah">
+          <a href="/guru">Mode Guru</a>
+          <a href="/tentang">Tentang & metodologi</a>
+          <a href="/privasi">Privasi</a>
+          <a href="/syarat">Syarat</a>
+          <a href="https://github.com/lshinkuro/chemlab-3d/issues/new" target="_blank" rel="noreferrer">Laporkan kesalahan</a>
+        </nav>
+      </footer>
+      <Analytics />
+      <SpeedInsights />
     </div>
   )
 }

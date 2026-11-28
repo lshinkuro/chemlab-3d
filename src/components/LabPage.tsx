@@ -1,5 +1,7 @@
-import { lazy, Suspense, useState, type ReactNode } from 'react'
-import { chemicals, pH, solids } from '../engine/reactionEngine'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { colorName } from '../engine/colorName'
+import { chemicals, liquidColor, pH, solids } from '../engine/reactionEngine'
+import { sfx } from '../lib/sound'
 import { useLab } from '../stores/labStore'
 import Equation from './Equation'
 import Mascot from './Mascot'
@@ -18,7 +20,18 @@ const REACTION_TYPE: Record<string, string> = { netralisasi: 'Netralisasi', peng
 
 // Reused by guided practicums: `allowed` limits the shelf, `guide` replaces the mascot panel top.
 export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; guide?: ReactNode; highlight?: string }) {
-  const { container, lastReactions, effects, pour, heat, reset } = useLab()
+  const { container, lastReactions, effects, effectTick, pour, heat, reset } = useLab()
+  const heardTick = useRef(effectTick) // don't replay the last sound when the bench mounts
+  useEffect(() => {
+    if (effectTick === heardTick.current) return
+    heardTick.current = effectTick
+    const has = (t: string) => effects.some((e) => e.type === t)
+    if (has('explosion')) sfx.boom()
+    else if (has('foam') || has('smoke')) sfx.fizz()
+    else if (has('bubbles')) sfx.bubbles()
+    else sfx.pour()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one sound per lab action
+  }, [effectTick])
   const [drop, setDrop] = useState(false)
   const p = pH(container)
   const solid = solids(container)
@@ -97,6 +110,12 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
           <dd>{p === null ? '–' : p.toFixed(2)}</dd>
           <dt>Suhu</dt>
           <dd>{container.tempC.toFixed(1)} °C</dd>
+          {container.volumeMl > 0 && (
+            <>
+              <dt>Warna</dt>
+              <dd><span className="swatch" style={{ background: liquidColor(container) }} /> {colorName(liquidColor(container))}</dd>
+            </>
+          )}
           <dt>Isi</dt>
           <dd>
             {ids.length === 0
@@ -110,7 +129,7 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
           {solid.mol > 0 && (
             <>
               <dt>Padatan</dt>
-              <dd><span className="swatch" style={{ background: solid.color }} /> ada</dd>
+              <dd><span className="swatch" style={{ background: solid.color }} /> {colorName(solid.color)}</dd>
             </>
           )}
         </dl>
@@ -127,6 +146,7 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
               {r.deltaH !== null && `, ΔH = ${r.deltaH} kJ`}
               {r.simplified && ' (disederhanakan)'}
             </small>
+            {r.source && <small className="source">📚 Sumber: {r.source}</small>}
           </div>
         ))}
         {ids.length > 1 && lastReactions.length === 0 && <p className="hint">Tidak terjadi reaksi yang terlihat.</p>}

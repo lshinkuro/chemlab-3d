@@ -20,7 +20,7 @@ export default function LabHub({ station, sub }: { station?: string; sub?: strin
     const Page = s.page as ComponentType<{ sub?: string }> // only the mixing bench uses `sub`
     return (
       <Suspense fallback={<p className="page">Menyiapkan stasiun…</p>}>
-        {station !== 'campur' && <a href="#/lab" className="back back-bar">← Semua stasiun lab</a>}
+        {station !== 'campur' && <a href="/lab" className="back back-bar">← Semua stasiun lab</a>}
         <Page sub={sub} />
       </Suspense>
     )
@@ -36,13 +36,13 @@ export default function LabHub({ station, sub }: { station?: string; sub?: strin
       </div>
       <div className="stations">
         {Object.entries(STATIONS).map(([id, st]) => (
-          <a key={id} href={`#/lab/${id}`} className={`feature tone-${st.tone}`}>
+          <a key={id} href={`/lab/${id}`} className={`feature tone-${st.tone}`}>
             <span className="feature-icon" aria-hidden>{st.icon}</span>
             <h2>{st.title}</h2>
             <p>{st.text}</p>
           </a>
         ))}
-        <a href="#/praktikum" className="feature tone-white">
+        <a href="/praktikum" className="feature tone-white">
           <span className="feature-icon" aria-hidden>🥼</span>
           <h2>Praktikum Terpandu</h2>
           <p>Langkah demi langkah seperti praktikum di sekolah, lengkap dengan laporan yang bisa dicetak.</p>

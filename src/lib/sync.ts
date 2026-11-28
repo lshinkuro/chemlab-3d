@@ -1,7 +1,7 @@
 import type { Session } from '@supabase/supabase-js'
 import { create } from 'zustand'
 import { useProgress, type ProgressData } from '../stores/progressStore'
-import { supabase } from './supabase'
+import { supabase, supabaseReady } from './supabase'
 
 // Mirrors local progress to Supabase while signed in. XP itself is always computed server-side
 // (award / submit_quiz RPCs), the client only reports what the student did.
@@ -9,7 +9,7 @@ import { supabase } from './supabase'
 export const useAuth = create<{ session: Session | null; syncing: boolean }>(() => ({ session: null, syncing: false }))
 
 const KINDS = ['flames', 'stations', 'molecules', 'atomChallenges', 'practicums'] as const
-const EMPTY: ProgressData = { xp: 0, discovered: [], quizBest: {}, flames: [], practicums: [], stations: [], atomChallenges: [], molecules: [], badges: [] }
+const EMPTY: ProgressData = { xp: 0, discovered: [], quizBest: {}, pretest: {}, flames: [], practicums: [], stations: [], atomChallenges: [], molecules: [], badges: [] }
 let pulling = false
 
 const fresh = <T,>(cur: T[], prev: T[]) => cur.filter((x) => !prev.includes(x))
@@ -24,6 +24,9 @@ async function push(cur: ProgressData, prev: ProgressData) {
     for (const item of fresh<string | number>(cur[kind], prev[kind])) calls.push(db.rpc('award', { kind, item: String(item) }))
   for (const [lesson, best] of Object.entries(cur.quizBest))
     if (best > (prev.quizBest[lesson] ?? 0)) calls.push(db.rpc('submit_quiz', { lesson, correct: best }))
+  const pre = Object.entries(cur.pretest).filter(([slug]) => !prev.pretest[slug])
+  if (pre.length)
+    calls.push(db.from('pretest_results').upsert(pre.map(([lesson_slug, r]) => ({ user_id: user.id, lesson_slug, ...r })), { ignoreDuplicates: true }))
   const badges = fresh(cur.badges, prev.badges)
   if (badges.length) calls.push(db.from('badges').upsert(badges.map((badge_id) => ({ user_id: user.id, badge_id })), { ignoreDuplicates: true }))
   const results = await Promise.all(calls)
@@ -33,14 +36,15 @@ async function push(cur: ProgressData, prev: ProgressData) {
 // Server copy wins for XP; lists are the union (server already contains everything pushed above).
 async function pull() {
   const db = supabase!
-  const [profile, disc, quiz, ach, badges] = await Promise.all([
+  const [profile, disc, quiz, ach, badges, pre] = await Promise.all([
     db.from('profiles').select('xp').single(),
     db.from('discoveries').select('reaction_id'),
     db.from('quiz_results').select('lesson_slug, best'),
     db.from('achievements').select('kind, item'),
     db.from('badges').select('badge_id'),
+    db.from('pretest_results').select('lesson_slug, score, total'),
   ])
-  const err = [profile, disc, quiz, ach, badges].find((r) => r.error)?.error
+  const err = [profile, disc, quiz, ach, badges, pre].find((r) => r.error)?.error
   if (err) throw err
   const items = (kind: string) => (ach.data ?? []).filter((a) => a.kind === kind).map((a) => a.item as string)
   pulling = true
@@ -54,12 +58,13 @@ async function pull() {
     practicums: items('practicums'),
     atomChallenges: items('atomChallenges').map(Number),
     badges: (badges.data ?? []).map((b) => b.badge_id),
+    pretest: Object.fromEntries((pre.data ?? []).map((r) => [r.lesson_slug, { score: r.score, total: r.total }])),
   })
   pulling = false
 }
 
-export function startSync() {
-  const db = supabase
+export async function startSync() {
+  const db = await supabaseReady
   if (!db) return
   db.auth.onAuthStateChange((event, session) => {
     useAuth.setState({ session })
@@ -88,9 +93,33 @@ export async function saveReport(practicumId: string, score: number, report: [st
 }
 
 export async function signIn(email: string) {
-  if (!supabase) throw new Error('Supabase belum dikonfigurasi')
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } })
+  const db = await supabaseReady
+  if (!db) throw new Error('Supabase belum dikonfigurasi')
+  const { error } = await db.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } })
   if (error) throw error
 }
 
 export const signOut = () => supabase?.auth.signOut()
+
+// UU PDP: students can download everything we hold about them, and delete it.
+export async function exportMyData() {
+  const user = useAuth.getState().session?.user
+  const { toast: _t, discover: _d, quizDone: _q, pretestDone: _p, addTo: _a, atomChallenge: _c, reset: _r, ...local } = useProgress.getState()
+  const data: Record<string, unknown> = { exportedAt: new Date().toISOString(), deviceProgress: local }
+  if (supabase && user) {
+    const tables = ['profiles', 'discoveries', 'quiz_results', 'achievements', 'badges', 'practicum_results', 'pretest_results', 'class_members']
+    const rows = await Promise.all(tables.map((t) => supabase!.from(t).select('*').then(({ data }) => [t, data ?? []] as const)))
+    data.account = { email: user.email, ...Object.fromEntries(rows) }
+  }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
+  const a = Object.assign(document.createElement('a'), { href: url, download: 'chemlab-data-saya.json' })
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+export async function deleteMyAccount() {
+  if (!supabase) return
+  const { error } = await supabase.rpc('delete_my_account')
+  if (error) throw error
+  await supabase.auth.signOut() // SIGNED_OUT also clears local progress
+}

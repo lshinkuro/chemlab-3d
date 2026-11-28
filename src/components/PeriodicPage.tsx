@@ -77,7 +77,7 @@ function ElementCard({ el }: { el: PeriodicElement }) {
       <small className="source">Data numerik: PubChem Periodic Table</small>
       {el.fact && <p className="ec-fact">💡 {el.fact}</p>}
       {el.z <= 20 && (
-        <a className="btn btn-small" href="#/atom">⚛️ Rakit di Atom Builder</a>
+        <a className="btn btn-small" href="/atom">⚛️ Rakit di Atom Builder</a>
       )}
     </aside>
   )

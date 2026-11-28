@@ -8,7 +8,7 @@ function RecipeMenu() {
   const discovered = useProgress((s) => s.discovered)
   return (
     <div className="page">
-      <a href="#/lab" className="back">← Semua stasiun lab</a>
+      <a href="/lab" className="back">← Semua stasiun lab</a>
       <div className="page-head">
         <div>
           <h1>Mau bikin apa hari ini?</h1>
@@ -16,7 +16,7 @@ function RecipeMenu() {
         </div>
         <Mascot size={90} say="Tips: kartu berbintang ✅ sudah pernah kamu temukan. Coba yang berlabel epik!" />
       </div>
-      <a href="#/lab/campur/bebas" className="free-mode">
+      <a href="/lab/campur/bebas" className="free-mode">
         <span aria-hidden>🧪</span>
         <span><b>Mode bebas</b><small>Semua bahan tersedia, tanpa panduan. Temukan reaksi sendiri!</small></span>
       </a>
@@ -28,7 +28,7 @@ function RecipeMenu() {
               .filter((r) => r.category === cat)
               .map((r) => (
                 <li key={r.id}>
-                  <a href={`#/lab/campur/${r.id}`} className="chapter recipe">
+                  <a href={`/lab/campur/${r.id}`} className="chapter recipe">
                     <b>{r.title} {discovered.includes(r.id) && '✅'}</b>
                     {r.reaction && <span className={`rarity rarity-${r.reaction.rarity}`}>{r.reaction.rarity}</span>}
                     <small>{r.goal}</small>
@@ -49,7 +49,7 @@ function RecipeRun({ id }: { id: string }) {
   const allowed = [...new Set(recipe.steps.map((s) => s.target).filter((t): t is string => !!t && t !== 'heat' && t !== 'reset'))]
   return (
     <>
-      <a href="#/lab/campur" className="back back-bar">← Pilih percobaan lain</a>
+      <a href="/lab/campur" className="back back-bar">← Pilih percobaan lain</a>
       <LabBench
         key={id}
         allowed={allowed}
@@ -73,7 +73,7 @@ export default function MixingBench({ sub }: { sub?: string }) {
   if (sub === 'bebas')
     return (
       <>
-        <a href="#/lab/campur" className="back back-bar">← Menu percobaan</a>
+        <a href="/lab/campur" className="back back-bar">← Menu percobaan</a>
         <LabBench />
       </>
     )
