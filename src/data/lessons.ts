@@ -11,6 +11,8 @@ export type Lesson = {
   scientists?: string[]
   tryIn?: 'lab' | 'atom'
   quiz: Question[]
+  reviewedBy?: string // set in Supabase once a chemistry teacher has checked the chapter
+  reviewedAt?: string
 }
 
 import { EXTRA } from './lessons-extra'

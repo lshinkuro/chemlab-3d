@@ -3,6 +3,8 @@ import { OrbitControls } from '@react-three/drei'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { shells } from '../engine/atom'
+import { GRAPHICS, useSettings } from '../stores/settingsStore'
+import { SceneButtons, SceneMover } from './SceneControls'
 
 const NUCLEON_R = 0.16
 
@@ -77,8 +79,10 @@ function Shell({ index, count }: { index: number; count: number }) {
 }
 
 export default function AtomScene({ p, n, e, unstable }: { p: number; n: number; e: number; unstable: boolean }) {
+  const g = GRAPHICS[useSettings((s) => s.graphics)]
   return (
-    <Canvas camera={{ position: [0, 2, 7], fov: 45 }} dpr={[1, 2]}>
+    <>
+    <Canvas camera={{ position: [0, 2, 7], fov: 45 }} dpr={g.dpr}>
       <color attach="background" args={['#24206b']} />
       <ambientLight intensity={0.8} />
       <directionalLight position={[3, 5, 4]} intensity={1.5} />
@@ -86,7 +90,10 @@ export default function AtomScene({ p, n, e, unstable }: { p: number; n: number;
       {shells(e).map((count, i) => (
         <Shell key={i} index={i} count={count} />
       ))}
-      <OrbitControls enablePan={false} minDistance={3} maxDistance={14} />
+      <OrbitControls makeDefault enablePan={false} minDistance={3} maxDistance={14} />
+      <SceneMover />
     </Canvas>
+    <SceneButtons />
+    </>
   )
 }

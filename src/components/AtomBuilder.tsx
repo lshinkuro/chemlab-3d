@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useProgress } from '../stores/progressStore'
 import { chargeLabel, describeAtom, MAX_Z } from '../engine/atom'
 import Mascot from './Mascot'
+import { useT } from '../lib/i18n'
 
 const AtomScene = lazy(() => import('../three/AtomScene'))
 
@@ -15,6 +16,7 @@ const CHALLENGES = [
 const LIMITS = { p: MAX_Z, n: 30, e: 20 } // shell model in atom.ts holds 20 electrons max
 
 export default function AtomBuilder() {
+  const t = useT()
   const [count, setCount] = useState({ p: 6, n: 6, e: 6 })
   const { p, n, e } = count
   const atom = describeAtom(p, n, e)
@@ -34,7 +36,7 @@ export default function AtomBuilder() {
   return (
     <div className="lab">
       <aside className="panel shelf">
-        <h2>Partikel</h2>
+        <h2>{t('Partikel')}</h2>
         {rows.map(({ k, label, color }) => (
           <div key={k} className="counter">
             <span className="dot" style={{ background: color }} />
@@ -48,7 +50,7 @@ export default function AtomBuilder() {
             </button>
           </div>
         ))}
-        <h2>Tantangan</h2>
+        <h2>{t('Tantangan')}</h2>
         <ul className="challenges">
           {CHALLENGES.map((c) => (
             <li key={c.text}>
@@ -77,7 +79,7 @@ export default function AtomBuilder() {
                   : `Atom ${atom.element.name} netral dan stabil. Coba selesaikan tantangannya!`
           }
         />
-        <h2>{atom.element ? `${atom.element.name} (${atom.element.symbol})` : 'Belum ada unsur'}</h2>
+        <h2>{atom.element ? `${atom.element.name} (${atom.element.symbol})` : t('Belum ada unsur')}</h2>
         {atom.element && (
           <p className="notation">
             <span className="nuclide">
@@ -95,13 +97,13 @@ export default function AtomBuilder() {
           <dd>{n}</dd>
           <dt>Elektron</dt>
           <dd>{e}</dd>
-          <dt>Muatan</dt>
+          <dt>{t('Muatan')}</dt>
           <dd>
             {atom.charge === 0 ? '0 (netral)' : `${chargeLabel(atom.charge)} (${atom.charge > 0 ? 'kation' : 'anion'})`}
           </dd>
-          <dt>Stabil</dt>
+          <dt>{t('Stabil')}</dt>
           <dd>{atom.element ? (atom.stable ? '✅ Ya' : '☢️ Radioaktif') : '–'}</dd>
-          <dt>Konfigurasi</dt>
+          <dt>{t('Konfigurasi')}</dt>
           <dd>{atom.shells.join(', ') || '–'}</dd>
         </dl>
       </aside>

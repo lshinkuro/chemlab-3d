@@ -1,0 +1,84 @@
+import { EN } from '../data/en'
+import { useSettings, type Lang } from '../stores/settingsStore'
+
+// UI strings are written in Indonesian in the components; this maps them to English.
+// Missing keys fall back to Indonesian, so an untranslated string never breaks the page.
+const UI: Record<string, string> = {
+  // navigation & shell
+  Beranda: 'Home', Materi: 'Lessons', 'Lab 3D': '3D Lab', Praktikum: 'Practicals', 'Tabel Periodik': 'Periodic Table', 'Atom Builder': 'Atom Builder',
+  Menu: 'Menu', Pengaturan: 'Settings', 'Lewati ke konten': 'Skip to content', 'Memuat…': 'Loading…', 'Mode Guru': 'Teacher Mode',
+  'Tentang & metodologi': 'About & methodology', Privasi: 'Privacy', Syarat: 'Terms', 'Laporkan kesalahan': 'Report a mistake',
+  '⚠️ Simulasi ini untuk pembelajaran. Jangan mencoba reaksi berbahaya di rumah.': '⚠️ This simulation is for learning. Do not try dangerous reactions at home.',
+  'Isi bab ini belum tersedia dalam bahasa Inggris. Terjemahan menyusul setelah materi direview guru.': 'This content is not yet available in English. Translation follows once teachers have reviewed it.',
+  // home
+  'Kimia SMA yang bisa kamu coba sendiri.': 'High-school chemistry you can try yourself.',
+  'Campur bahan di lab virtual, rakit atom, jelajahi 118 unsur, dan pelajari 26 bab bareng Prof. Atom. Salah campur? Tenang, di sini tidak ada yang benar-benar meledak.':
+    'Mix chemicals in a virtual lab, build atoms, explore 118 elements and learn 26 chapters with Prof. Atom. Wrong mix? Relax, nothing really explodes here.',
+  'Mulai eksperimen': 'Start experimenting', 'Belajar dari atom': 'Start with atoms', 'Kenalan dengan para ilmuwan': 'Meet the scientists',
+  'Halo! Aku Prof. Atom. Mau bikin "hujan emas" hari ini?': 'Hi! I am Prof. Atom. Shall we make "golden rain" today?',
+  // lessons
+  'Materi Kimia SMA': 'High-School Chemistry Lessons', 'Kelas': 'Grade', 'Bab': 'Chapter', subbab: 'subchapters', 'bank soal': 'question bank',
+  '← Semua bab': '← All chapters', 'Tokoh di bab ini': 'Scientists in this chapter', Kuis: 'Quiz', '🔀 Soal baru': '🔀 New questions',
+  'Skor terbaik': 'Best score', Skor: 'Score', '📝 Cek pemahaman awal': '📝 Quick pre-check', 'Lewati pre-test': 'Skip pre-check',
+  '⏳ Belum direview guru': '⏳ Not yet teacher-reviewed', '🧪 Coba di Lab 3D': '🧪 Try it in the 3D Lab', '⚛️ Coba di Atom Builder': '⚛️ Try it in Atom Builder',
+  '26 bab dari kelas 10 sampai 12. Setiap bab berisi pembuka, konsep, persamaan, tokoh, dan kuis.': '26 chapters for grades 10–12, each with a hook, concepts, equations, scientists and a quiz.',
+  // lab
+  'Lab Kimia 3D': '3D Chemistry Lab', 'Pilih stasiun percobaan. Semua aman, tidak ada yang benar-benar meledak.': 'Pick an experiment station. Everything is safe, nothing really explodes.',
+  'Meja Campur': 'Mixing Bench', 'Uji Nyala': 'Flame Test', 'Tanur Baja': 'Steel Furnace', 'Alkimia Koin': 'Coin Alchemy', 'Ikatan Karbon': 'Carbon Bonds', 'Elektrolisis Air': 'Electrolysis of Water',
+  'Praktikum Terpandu': 'Guided Practicals', 'Mau bikin apa hari ini?': 'What shall we make today?', 'Mode bebas': 'Free mode',
+  'Semua bahan tersedia, tanpa panduan. Temukan reaksi sendiri!': 'All chemicals, no guide. Discover reactions yourself!',
+  '← Semua stasiun lab': '← All lab stations', '← Pilih percobaan lain': '← Choose another experiment', '← Menu percobaan': '← Experiment menu',
+  'Rak bahan': 'Chemical shelf', Tetes: 'Drop', '🔥 Panaskan': '🔥 Heat', '♻️ Reset': '♻️ Reset', 'Gelas kimia': 'Beaker',
+  Volume: 'Volume', Suhu: 'Temperature', Warna: 'Colour', Isi: 'Contents', kosong: 'empty', Padatan: 'Solid', langkah: 'steps',
+  Asam: 'Acids', Basa: 'Bases', Garam: 'Salts', Logam: 'Metals', Indikator: 'Indicators', 'Pelarut & lainnya': 'Solvents & others', 'Organik & biokimia': 'Organic & biochemistry',
+  'Endapan warna-warni': 'Colourful precipitates', 'Gas & busa': 'Gas & foam', 'Logam & redoks': 'Metals & redox', 'Asam & basa': 'Acids & bases',
+  'Panas & dingin': 'Hot & cold', 'Warna ajaib': 'Magic colours', 'Organik & uji makanan': 'Organic & food tests',
+  'Tidak terjadi reaksi yang terlihat.': 'No visible reaction.', 'Sumber:': 'Source:',
+  'Muncul gelembung gas.': 'Gas bubbles appear.', 'Terbentuk endapan atau padatan.': 'A precipitate or solid forms.', 'Busa menyembur keluar!': 'Foam erupts!',
+  'Keluar uap/asap.': 'Vapour/smoke is released.', 'Desis keras dan percikan api kecil!': 'Loud fizz and small sparks!',
+  'Berhasil! Baca penjelasan reaksinya di bawah, lalu coba percobaan lain.': 'Done! Read the explanation below, then try another experiment.',
+  // practicals
+  'Mulai praktikum': 'Start practical', '🎯 Tujuan': '🎯 Aim', '📘 Dasar teori': '📘 Theory', '🧰 Alat': '🧰 Apparatus', '🧪 Bahan': '🧪 Materials', '📋 Prosedur': '📋 Procedure',
+  '← Daftar praktikum': '← All practicals', '📝 Lanjut ke analisis & laporan': '📝 Continue to analysis & report', 'Pertanyaan analisis': 'Analysis questions',
+  Kesimpulan: 'Conclusion', 'Data pengamatan': 'Observations', '🖨️ Cetak / simpan PDF': '🖨️ Print / save PDF', '✅ Sudah dipakai': '✅ Done',
+  // periodic table & atom builder
+  'Klik unsur untuk melihat kartunya. Warna menunjukkan kelompok unsur.': 'Click an element to see its card. Colours show element groups.',
+  'Cari nama, simbol, atau nomor…': 'Search name, symbol or number…', Golongan: 'Group', Periode: 'Period', Blok: 'Block', Konfigurasi: 'Configuration',
+  'Kulit (K, L, M…)': 'Shells (K, L, M…)', 'Wujud (25 °C)': 'State (25 °C)', Keelektronegatifan: 'Electronegativity', 'Titik leleh': 'Melting point',
+  'Titik didih': 'Boiling point', 'Massa jenis': 'Density', 'Jari-jari atom': 'Atomic radius', 'Energi ionisasi': 'Ionisation energy', 'Biloks umum': 'Common oxidation states',
+  Ditemukan: 'Discovered', Partikel: 'Particles', Tantangan: 'Challenges', 'Belum ada unsur': 'No element yet', Muatan: 'Charge', Stabil: 'Stable',
+  // profile & settings
+  'Profil & Buku Reaksi': 'Profile & Reaction Book', Badge: 'Badges', '📖 Buku Reaksi': '📖 Reaction Book', 'XP total': 'Total XP', 'Reaksi ditemukan': 'Reactions found',
+  'Kuis sempurna': 'Perfect quizzes', 'Hapus progres': 'Delete progress', Bahasa: 'Language', 'Kualitas grafis 3D': '3D graphics quality', 'Ukuran teks': 'Text size',
+  Rendah: 'Low', Sedang: 'Medium', Tinggi: 'High', Normal: 'Normal', Besar: 'Large', 'Sangat besar': 'Extra large', Selesai: 'Done',
+  'Kurangi gerakan (matikan animasi & guncangan kamera)': 'Reduce motion (turn off animations & camera shake)', 'Efek suara': 'Sound effects',
+  'Tampilkan tutorial lagi': 'Show the tutorial again', 'Pilih "Rendah" jika lab terasa patah-patah di HP atau laptop sekolah.': 'Choose "Low" if the lab stutters on a phone or school laptop.',
+  Lewati: 'Skip', Lanjut: 'Next',
+}
+
+export const useLang = () => useSettings((s) => s.lang)
+
+export function translate(lang: Lang, text: string): string {
+  return lang === 'en' ? (UI[text] ?? text) : text
+}
+
+// Hook: const t = useT(); t('Beranda')
+export function useT() {
+  const lang = useLang()
+  return (text: string) => translate(lang, text)
+}
+
+// Names of data-driven content in the current language.
+export function useNames() {
+  const lang = useLang()
+  const pick = <K extends keyof typeof EN>(kind: K, key: string | number, fallback: string) =>
+    lang === 'en' ? ((EN[kind] as Record<string | number, string>)[key] ?? fallback) : fallback
+  return {
+    lang,
+    element: (z: number, fallback: string) => pick('elements', z - 1, fallback),
+    chemical: (id: string, fallback: string) => pick('chemicals', id, fallback),
+    reaction: (id: string, fallback: string) => pick('reactions', id, fallback),
+    lesson: (slug: string, fallback: string) => pick('lessons', slug, fallback),
+    practicum: (id: string, fallback: string) => pick('practicums', id, fallback),
+  }
+}

@@ -6,15 +6,18 @@ import { useProgress } from '../stores/progressStore'
 import GuidePanel, { useGuide } from './GuidePanel'
 import { LabBench } from './LabPage'
 import Mascot from './Mascot'
+import { useNames, useT } from '../lib/i18n'
 
 function PracticumList() {
+  const t = useT()
+  const names = useNames()
   const done = useProgress((s) => s.practicums)
   return (
     <div className="page">
-      <a href="#/lab" className="back">← Semua stasiun lab</a>
+      <a href="/lab" className="back">← Semua stasiun lab</a>
       <div className="page-head">
         <div>
-          <h1>Praktikum Terpandu</h1>
+          <h1>{t('Praktikum Terpandu')}</h1>
           <p>Seperti praktikum di sekolah: baca tujuan, siapkan alat & bahan, ikuti langkahnya, jawab pertanyaan analisis, lalu cetak laporanmu.</p>
         </div>
         <Mascot size={90} say="Setiap praktikum yang selesai memberi 150 XP!" />
@@ -22,10 +25,10 @@ function PracticumList() {
       <ul className="chapters">
         {practicums.map((p) => (
           <li key={p.id}>
-            <a href={`#/praktikum/${p.id}`} className="chapter">
+            <a href={`/praktikum/${p.id}`} className="chapter">
               <span className="chapter-emoji" aria-hidden>{p.icon}</span>
-              <span className="chapter-no">Kelas {p.kelas}</span>
-              <b>{p.title} {done.includes(p.id) && '✅'}</b>
+              <span className="chapter-no">{t('Kelas')} {p.kelas}</span>
+              <b>{names.practicum(p.id, p.title)} {done.includes(p.id) && '✅'}</b>
               <small>{p.tujuan}</small>
             </a>
           </li>
@@ -36,40 +39,43 @@ function PracticumList() {
 }
 
 function Briefing({ p, start }: { p: Practicum; start: () => void }) {
+  const t = useT()
+  const names = useNames()
   return (
     <div className="page briefing">
-      <a href="#/praktikum" className="back">← Daftar praktikum</a>
+      <a href="/praktikum" className="back">{t('← Daftar praktikum')}</a>
       <header className="lesson-head">
         <span className="lesson-emoji" aria-hidden>{p.icon}</span>
         <div>
           <span className="chapter-no">Praktikum · Kelas {p.kelas}</span>
-          <h1>{p.title}</h1>
+          <h1>{names.practicum(p.id, p.title)}</h1>
         </div>
       </header>
       <div className="brief-grid">
         <section className="concept">
-          <h2>🎯 Tujuan</h2>
+          <h2>{t('🎯 Tujuan')}</h2>
           <p>{p.tujuan}</p>
-          <h2>📘 Dasar teori</h2>
+          <h2>{t('📘 Dasar teori')}</h2>
           <p>{p.teori}</p>
         </section>
         <section className="concept">
-          <h2>🧰 Alat</h2>
+          <h2>{t('🧰 Alat')}</h2>
           <ul>{p.alat.map((a) => <li key={a}>{a}</li>)}</ul>
-          <h2>🧪 Bahan</h2>
+          <h2>{t('🧪 Bahan')}</h2>
           <ul>{p.bahan.map((a) => <li key={a}>{a}</li>)}</ul>
         </section>
         <section className="concept">
-          <h2>📋 Prosedur</h2>
+          <h2>{t('📋 Prosedur')}</h2>
           <ol>{p.steps.map((s, i) => <li key={i}>{s.text}</li>)}</ol>
         </section>
       </div>
-      <button className="btn btn-orange start" onClick={start}>Mulai praktikum</button>
+      <button className="btn btn-orange start" onClick={start}>{t('Mulai praktikum')}</button>
     </div>
   )
 }
 
 function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['report']>[0] }) {
+  const t = useT()
   const [picked, setPicked] = useState<Record<number, number>>({})
   const [questions] = useState(() => drawQuiz(p.questions, p.questions.length)) // all questions, options shuffled
   const addTo = useProgress((s) => s.addTo)
@@ -92,7 +98,7 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
       <section className="concept">
         <h2>Tujuan</h2>
         <p>{p.tujuan}</p>
-        <h2>Data pengamatan</h2>
+        <h2>{t('Data pengamatan')}</h2>
         <table className="obs">
           <tbody>
             {rows.map(([k, v]) => (
@@ -102,7 +108,7 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
         </table>
       </section>
       <section className="quiz">
-        <h2>Pertanyaan analisis</h2>
+        <h2>{t('Pertanyaan analisis')}</h2>
         {questions.map((q, i) => (
           <fieldset key={q.q} className="question">
             <legend>{i + 1}. {q.q}</legend>
@@ -120,12 +126,12 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
       </section>
       {answered && (
         <section className="concept">
-          <h2>Kesimpulan</h2>
+          <h2>{t('Kesimpulan')}</h2>
           <p>{p.kesimpulan}</p>
           <p><b>Skor analisis: {score}/{questions.length}</b> · +150 XP</p>
           <div className="report-actions">
             <button className="btn-orange" onClick={() => window.print()}>🖨️ Cetak / simpan PDF</button>
-            <a className="btn" href="#/praktikum">Praktikum lain</a>
+            <a className="btn" href="/praktikum">Praktikum lain</a>
           </div>
         </section>
       )}
@@ -134,26 +140,28 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
 }
 
 function Run({ p }: { p: Practicum }) {
+  const t = useT()
+  const names = useNames()
   const guide = useGuide(p.steps)
   const [analysing, setAnalysing] = useState(false)
   if (analysing) return <Analysis p={p} events={guide.events} />
   return (
     <>
-      <a href="#/praktikum" className="back back-bar">← Daftar praktikum</a>
+      <a href="/praktikum" className="back back-bar">{t('← Daftar praktikum')}</a>
       <LabBench
         allowed={p.allowed}
         highlight={guide.target}
         guide={
           <>
             <GuidePanel
-              title={`${p.icon} ${p.title}`}
+              title={`${p.icon} ${names.practicum(p.id, p.title)}`}
               steps={p.steps}
               current={guide.current}
               finished={guide.finished}
               completeManual={guide.completeManual}
               doneText="Semua langkah selesai!"
             />
-            {guide.finished && <button className="btn-orange" onClick={() => setAnalysing(true)}>📝 Lanjut ke analisis & laporan</button>}
+            {guide.finished && <button className="btn-orange" onClick={() => setAnalysing(true)}>{t('📝 Lanjut ke analisis & laporan')}</button>}
           </>
         }
       />

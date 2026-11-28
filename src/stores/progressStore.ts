@@ -7,6 +7,7 @@ export type ProgressData = {
   xp: number
   discovered: string[]
   quizBest: Record<string, number>
+  pretest: Record<string, { score: number; total: number }> // first attempt only
   flames: string[]
   practicums: string[]
   stations: string[]
@@ -40,12 +41,13 @@ type ProgressState = ProgressData & {
   toast: { id: number; text: string } | null
   discover: (ids: string[]) => void
   quizDone: (slug: string, correct: number, total: number) => void
+  pretestDone: (slug: string, score: number, total: number) => void
   addTo: (key: 'flames' | 'practicums' | 'stations' | 'molecules', id: string, xp: number) => void
   atomChallenge: (i: number) => void
   reset: () => void
 }
 
-const empty: ProgressData = { xp: 0, discovered: [], quizBest: {}, flames: [], practicums: [], stations: [], atomChallenges: [], molecules: [], badges: [] }
+const empty: ProgressData = { xp: 0, discovered: [], quizBest: {}, pretest: {}, flames: [], practicums: [], stations: [], atomChallenges: [], molecules: [], badges: [] }
 
 export const useProgress = create<ProgressState>()(
   persist(
@@ -75,6 +77,10 @@ export const useProgress = create<ProgressState>()(
           const xp = (correct - best) * 10 + (correct === total ? 50 : 0)
           update({ quizBest: { ...get().quizBest, [slug]: correct } }, xp, `🧠 Kuis selesai! +${xp} XP`)
         },
+        pretestDone: (slug, score, total) => {
+          if (get().pretest[slug]) return
+          update({ pretest: { ...get().pretest, [slug]: { score, total } } }, 10, '📝 Pre-test selesai! +10 XP')
+        },
         addTo: (key, id, xp) => {
           if (get()[key].includes(id)) return
           update({ [key]: [...get()[key], id] }, xp, xp ? `⭐ +${xp} XP` : undefined)
@@ -90,7 +96,7 @@ export const useProgress = create<ProgressState>()(
       name: 'chemlab-progress',
       // Falls back to memory-only when storage is blocked (private mode).
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ toast: _t, discover: _d, quizDone: _q, addTo: _a, atomChallenge: _c, reset: _r, ...data }) => data,
+      partialize: ({ toast: _t, discover: _d, quizDone: _q, pretestDone: _p, addTo: _a, atomChallenge: _c, reset: _r, ...data }) => data,
     },
   ),
 )

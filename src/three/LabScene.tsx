@@ -5,11 +5,12 @@ import * as THREE from 'three'
 import { chemicals, liquidColor, solids } from '../engine/reactionEngine'
 import { useLab } from '../stores/labStore'
 import LabProps from './LabProps'
+import { GRAPHICS, useSettings } from '../stores/settingsStore'
+import { SceneButtons, SceneMover } from './SceneControls'
 
 const BEAKER_R = 0.9
 const BEAKER_H = 2
 const MAX_ML = 100
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Beaker() {
   return (
@@ -115,7 +116,7 @@ function PourAndExplosion() {
     stream.current.visible = now < pourUntil.current
     const boom = Math.max(0, (boomUntil.current - now) / 700)
     flash.current.intensity = boom * 60
-    if (boom > 0 && !reduceMotion) {
+    if (boom > 0 && !useSettings.getState().reduceMotion) {
       base.current ??= camera.position.clone()
       camera.position.set(
         base.current.x + (Math.random() - 0.5) * boom * 0.3,
@@ -229,7 +230,7 @@ function HotPlate() {
       </mesh>
       <mesh position={[0, 0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[BEAKER_R + 0.1, BEAKER_R + 0.25, 48]} />
-        <meshStandardMaterial color="#5c1a1a" emissive="#ff3b1f" emissiveIntensity={heat * 2.5} />
+        <meshStandardMaterial color={heat > 0 ? '#5c1a1a' : '#495057'} emissive="#ff3b1f" emissiveIntensity={heat * 2.5} />
       </mesh>
       {heat > 0 && <pointLight position={[0, 0.3, 0]} color="#ff6b3d" intensity={heat * 6} distance={3} />}
     </group>
@@ -237,8 +238,10 @@ function HotPlate() {
 }
 
 export default function LabScene() {
+  const g = GRAPHICS[useSettings((s) => s.graphics)]
   return (
-    <Canvas camera={{ position: [0, 3.2, 6.5], fov: 42 }} shadows dpr={[1, 2]}>
+    <>
+    <Canvas camera={{ position: [0, 3.2, 6.5], fov: 42 }} shadows={g.shadows} dpr={g.dpr}>
       <color attach="background" args={['#c9d4ff']} />
       <ambientLight intensity={0.7} />
       <directionalLight position={[4, 7, 4]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} />
@@ -266,7 +269,10 @@ export default function LabScene() {
       <Foam />
       <Smoke />
       <HotPlate />
-      <OrbitControls target={[0, 1, 0]} minDistance={3} maxDistance={10} maxPolarAngle={Math.PI / 2.15} enablePan={false} />
+      <OrbitControls makeDefault target={[0, 1, 0]} minDistance={3} maxDistance={10} maxPolarAngle={Math.PI / 2.15} enablePan={false} />
+      <SceneMover />
     </Canvas>
+    <SceneButtons />
+    </>
   )
 }

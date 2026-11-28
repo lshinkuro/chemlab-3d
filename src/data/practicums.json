@@ -1,149 +1,1410 @@
 [
   {
-    "id": "titrasi", "title": "Titrasi Asam-Basa", "icon": "🎯", "kelas": 11,
+    "id": "titrasi",
+    "title": "Titrasi Asam-Basa",
+    "icon": "🎯",
+    "kelas": 11,
     "tujuan": "Menentukan konsentrasi larutan HCl dengan larutan standar NaOH 1 M.",
-    "alat": ["Gelas kimia / erlenmeyer", "Buret (mode Tetes = 1 mL)", "Pipet tetes"],
-    "bahan": ["HCl (konsentrasi dicari)", "NaOH 1 M", "Indikator fenolftalein"],
+    "alat": [
+      "Gelas kimia / erlenmeyer",
+      "Buret (mode Tetes = 1 mL)",
+      "Pipet tetes"
+    ],
+    "bahan": [
+      "HCl (konsentrasi dicari)",
+      "NaOH 1 M",
+      "Indikator fenolftalein"
+    ],
     "teori": "Pada titik ekuivalen, mol H⁺ = mol OH⁻, sehingga Ma·Va = Mb·Vb. Fenolftalein tak berwarna di asam dan berubah merah muda saat pH > 8,2, tepat sesudah titik ekuivalen. Itulah titik akhir titrasi.",
-    "allowed": ["HCl", "NaOH", "PP"],
+    "allowed": [
+      "HCl",
+      "NaOH",
+      "PP"
+    ],
     "steps": [
-      { "safety": true },
-      { "reset": true },
-      { "text": "Tuang HCl dua kali (total 20 mL) dengan takaran 10 mL", "target": "HCl", "check": { "totalMl": ["HCl", 19.9] } },
-      { "pour": "PP", "note": " sebagai indikator" },
-      { "text": "Pilih takaran \"Tetes\", lalu tambahkan NaOH sedikit demi sedikit sampai larutan merah muda", "target": "NaOH", "hint": "Mendekati 20 mL, teteskan satu per satu!", "check": { "color": "#ff4fa3" } }
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "text": "Tuang HCl dua kali (total 20 mL) dengan takaran 10 mL",
+        "target": "HCl",
+        "check": {
+          "totalMl": [
+            "HCl",
+            19.9
+          ]
+        }
+      },
+      {
+        "pour": "PP",
+        "note": " sebagai indikator"
+      },
+      {
+        "text": "Pilih takaran \"Tetes\", lalu tambahkan NaOH sedikit demi sedikit sampai larutan merah muda",
+        "target": "NaOH",
+        "hint": "Mendekati 20 mL, teteskan satu per satu!",
+        "check": {
+          "color": "#ff4fa3"
+        }
+      }
     ],
     "report": [
-      ["Volume HCl", "{totalMl:HCl} mL"],
-      ["Volume NaOH sampai titik akhir", "{totalMl:NaOH} mL"],
-      ["Konsentrasi HCl = (1 M × V NaOH) / V HCl", "{ratio:NaOH:HCl} M"]
+      [
+        "Volume HCl",
+        "{totalMl:HCl} mL"
+      ],
+      [
+        "Volume NaOH sampai titik akhir",
+        "{totalMl:NaOH} mL"
+      ],
+      [
+        "Konsentrasi HCl = (1 M × V NaOH) / V HCl",
+        "{ratio:NaOH:HCl} M"
+      ]
     ],
     "questions": [
-      { "q": "Rumus untuk menghitung konsentrasi HCl adalah…", "options": ["Ma·Va = Mb·Vb", "pH = −log[OH⁻]", "q = m·c·ΔT", "PV = nRT"], "answer": 0, "why": "Pada titik ekuivalen, mol asam = mol basa (untuk asam dan basa bervalensi 1)." },
-      { "q": "Mengapa larutan berubah merah muda?", "options": ["HCl habis bereaksi dan NaOH berlebih sedikit (pH > 8,2)", "Suhu naik", "Terbentuk endapan", "NaCl berwarna merah muda"], "answer": 0, "why": "Fenolftalein berubah warna di pH 8,2–10." },
-      { "q": "Kenapa NaOH ditambahkan tetes demi tetes mendekati titik akhir?", "options": ["Agar tidak melewati titik ekuivalen terlalu jauh", "Agar larutan tidak panas", "Agar indikator tidak rusak", "Agar gas tidak keluar"], "answer": 0, "why": "Satu tetes berlebih saja sudah mengubah warna, jadi titrasi harus teliti." }
+      {
+        "q": "Rumus untuk menghitung konsentrasi HCl adalah…",
+        "options": [
+          "Ma·Va = Mb·Vb",
+          "pH = −log[OH⁻]",
+          "q = m·c·ΔT",
+          "PV = nRT"
+        ],
+        "answer": 0,
+        "why": "Pada titik ekuivalen, mol asam = mol basa (untuk asam dan basa bervalensi 1)."
+      },
+      {
+        "q": "Mengapa larutan berubah merah muda?",
+        "options": [
+          "HCl habis bereaksi dan NaOH berlebih sedikit (pH > 8,2)",
+          "Suhu naik",
+          "Terbentuk endapan",
+          "NaCl berwarna merah muda"
+        ],
+        "answer": 0,
+        "why": "Fenolftalein berubah warna di pH 8,2–10."
+      },
+      {
+        "q": "Kenapa NaOH ditambahkan tetes demi tetes mendekati titik akhir?",
+        "options": [
+          "Agar tidak melewati titik ekuivalen terlalu jauh",
+          "Agar larutan tidak panas",
+          "Agar indikator tidak rusak",
+          "Agar gas tidak keluar"
+        ],
+        "answer": 0,
+        "why": "Satu tetes berlebih saja sudah mengubah warna, jadi titrasi harus teliti."
+      }
     ],
     "kesimpulan": "Konsentrasi asam dapat ditentukan dari volume basa standar yang tepat menetralkannya. Indikator menandai titik akhir titrasi."
   },
   {
-    "id": "pengendapan", "title": "Reaksi Pengendapan", "icon": "🌧️", "kelas": 11,
+    "id": "pengendapan",
+    "title": "Reaksi Pengendapan",
+    "icon": "🌧️",
+    "kelas": 11,
     "tujuan": "Mengamati pembentukan endapan dari dua larutan bening dan mengenali warnanya.",
-    "alat": ["Gelas kimia", "Pipet"],
-    "bahan": ["AgNO₃", "NaCl", "Pb(NO₃)₂", "KI", "CuSO₄", "NaOH"],
-    "teori": "Endapan terbentuk jika hasil kali konsentrasi ion (Qsp) melebihi Ksp. Garam yang sukar larut seperti AgCl, PbI₂, dan Cu(OH)₂ langsung mengendap.",
-    "allowed": ["AgNO3", "NaCl", "PbNO32", "KI", "CuSO4", "NaOH"],
-    "steps": [
-      { "safety": true }, { "reset": true },
-      { "pour": "AgNO3" }, { "pour": "NaCl", "note": " → amati endapannya", "check": { "reacted": "precipitation-agno3-nacl" } },
-      { "reset": true },
-      { "pour": "PbNO32" }, { "pour": "KI", "note": " → amati endapannya", "check": { "reacted": "precipitation-pbno32-ki" } },
-      { "reset": true },
-      { "pour": "CuSO4" }, { "pour": "NaOH", "note": " → amati endapannya", "check": { "reacted": "precipitation-cuso4-naoh" } }
+    "alat": [
+      "Gelas kimia",
+      "Pipet"
     ],
-    "report": [["AgNO₃ + NaCl", "Endapan putih AgCl"], ["Pb(NO₃)₂ + KI", "Endapan kuning PbI₂"], ["CuSO₄ + NaOH", "Endapan biru muda Cu(OH)₂"]],
+    "bahan": [
+      "AgNO₃",
+      "NaCl",
+      "Pb(NO₃)₂",
+      "KI",
+      "CuSO₄",
+      "NaOH"
+    ],
+    "teori": "Endapan terbentuk jika hasil kali konsentrasi ion (Qsp) melebihi Ksp. Garam yang sukar larut seperti AgCl, PbI₂, dan Cu(OH)₂ langsung mengendap.",
+    "allowed": [
+      "AgNO3",
+      "NaCl",
+      "PbNO32",
+      "KI",
+      "CuSO4",
+      "NaOH"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "AgNO3"
+      },
+      {
+        "pour": "NaCl",
+        "note": " → amati endapannya",
+        "check": {
+          "reacted": "precipitation-agno3-nacl"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "PbNO32"
+      },
+      {
+        "pour": "KI",
+        "note": " → amati endapannya",
+        "check": {
+          "reacted": "precipitation-pbno32-ki"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "CuSO4"
+      },
+      {
+        "pour": "NaOH",
+        "note": " → amati endapannya",
+        "check": {
+          "reacted": "precipitation-cuso4-naoh"
+        }
+      }
+    ],
+    "report": [
+      [
+        "AgNO₃ + NaCl",
+        "Endapan putih AgCl"
+      ],
+      [
+        "Pb(NO₃)₂ + KI",
+        "Endapan kuning PbI₂"
+      ],
+      [
+        "CuSO₄ + NaOH",
+        "Endapan biru muda Cu(OH)₂"
+      ]
+    ],
     "questions": [
-      { "q": "Endapan terbentuk jika…", "options": ["Qsp < Ksp", "Qsp = 0", "Qsp > Ksp", "Ksp sangat besar"], "answer": 2, "why": "Larutan menjadi lewat jenuh." },
-      { "q": "Warna endapan PbI₂ adalah…", "options": ["Putih", "Kuning", "Biru", "Hitam"], "answer": 1, "why": "Inilah reaksi \"hujan emas\"." },
-      { "q": "Ion yang tidak ikut mengendap dalam AgNO₃ + NaCl disebut…", "options": ["Ion penonton (Na⁺ dan NO₃⁻)", "Ion kompleks", "Katalis", "Indikator"], "answer": 0, "why": "Na⁺ dan NO₃⁻ tetap larut. Persamaan ion bersihnya: Ag⁺ + Cl⁻ → AgCl." }
+      {
+        "q": "Endapan terbentuk jika…",
+        "options": [
+          "Qsp < Ksp",
+          "Qsp = 0",
+          "Qsp > Ksp",
+          "Ksp sangat besar"
+        ],
+        "answer": 2,
+        "why": "Larutan menjadi lewat jenuh."
+      },
+      {
+        "q": "Warna endapan PbI₂ adalah…",
+        "options": [
+          "Putih",
+          "Kuning",
+          "Biru",
+          "Hitam"
+        ],
+        "answer": 1,
+        "why": "Inilah reaksi \"hujan emas\"."
+      },
+      {
+        "q": "Ion yang tidak ikut mengendap dalam AgNO₃ + NaCl disebut…",
+        "options": [
+          "Ion penonton (Na⁺ dan NO₃⁻)",
+          "Ion kompleks",
+          "Katalis",
+          "Indikator"
+        ],
+        "answer": 0,
+        "why": "Na⁺ dan NO₃⁻ tetap larut. Persamaan ion bersihnya: Ag⁺ + Cl⁻ → AgCl."
+      }
     ],
     "kesimpulan": "Pencampuran dua larutan elektrolit dapat menghasilkan endapan jika terbentuk garam sukar larut. Warna endapan khas dan bisa dipakai mengidentifikasi ion."
   },
   {
-    "id": "termokimia", "title": "Reaksi Eksoterm & Endoterm", "icon": "🌡️", "kelas": 11,
+    "id": "termokimia",
+    "title": "Reaksi Eksoterm & Endoterm",
+    "icon": "🌡️",
+    "kelas": 11,
     "tujuan": "Membedakan proses eksoterm dan endoterm dari perubahan suhu.",
-    "alat": ["Gelas kimia", "Termometer (lihat 🌡️ di layar)"],
-    "bahan": ["Air", "Pelet NaOH", "Amonium klorida (NH₄Cl)"],
+    "alat": [
+      "Gelas kimia",
+      "Termometer (lihat 🌡️ di layar)"
+    ],
+    "bahan": [
+      "Air",
+      "Pelet NaOH",
+      "Amonium klorida (NH₄Cl)"
+    ],
     "teori": "Eksoterm melepas kalor ke lingkungan sehingga suhu naik (ΔH < 0). Endoterm menyerap kalor dari lingkungan sehingga suhu turun (ΔH > 0).",
-    "allowed": ["H2O", "NaOHs", "NH4Cl"],
+    "allowed": [
+      "H2O",
+      "NaOHs",
+      "NH4Cl"
+    ],
     "steps": [
-      { "safety": true }, { "reset": true },
-      { "text": "Tuang air dua kali (20 mL)", "target": "H2O", "check": { "totalMl": ["H2O", 19.9] } },
-      { "pour": "NaOHs", "note": " → catat suhunya", "check": { "reacted": "dissolve-naoh" } },
-      { "reset": true },
-      { "text": "Tuang air dua kali (20 mL)", "target": "H2O", "check": { "totalMl": ["H2O", 19.9] } },
-      { "pour": "NH4Cl", "note": " → catat suhunya", "check": { "reacted": "dissolve-nh4cl" } }
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "text": "Tuang air dua kali (20 mL)",
+        "target": "H2O",
+        "check": {
+          "totalMl": [
+            "H2O",
+            19.9
+          ]
+        }
+      },
+      {
+        "pour": "NaOHs",
+        "note": " → catat suhunya",
+        "check": {
+          "reacted": "dissolve-naoh"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "text": "Tuang air dua kali (20 mL)",
+        "target": "H2O",
+        "check": {
+          "totalMl": [
+            "H2O",
+            19.9
+          ]
+        }
+      },
+      {
+        "pour": "NH4Cl",
+        "note": " → catat suhunya",
+        "check": {
+          "reacted": "dissolve-nh4cl"
+        }
+      }
     ],
     "report": [
-      ["Suhu awal air", "25,0 °C"],
-      ["Setelah pelet NaOH larut", "{tempAfter:dissolve-naoh}"],
-      ["Setelah NH₄Cl larut", "{tempAfter:dissolve-nh4cl}"],
-      ["Suhu tertinggi / terendah", "{highestTemp} / {lowestTemp}"]
+      [
+        "Suhu awal air",
+        "25,0 °C"
+      ],
+      [
+        "Setelah pelet NaOH larut",
+        "{tempAfter:dissolve-naoh}"
+      ],
+      [
+        "Setelah NH₄Cl larut",
+        "{tempAfter:dissolve-nh4cl}"
+      ],
+      [
+        "Suhu tertinggi / terendah",
+        "{highestTemp} / {lowestTemp}"
+      ]
     ],
     "questions": [
-      { "q": "Pelarutan NaOH termasuk proses…", "options": ["Eksoterm", "Endoterm", "Tidak ada perubahan kalor", "Netralisasi"], "answer": 0, "why": "Suhu larutan naik, berarti kalor dilepas." },
-      { "q": "Tanda ΔH untuk pelarutan NH₄Cl adalah…", "options": ["Negatif", "Positif", "Nol", "Tidak bisa ditentukan"], "answer": 1, "why": "Endoterm: sistem menyerap kalor, ΔH > 0." },
-      { "q": "Contoh pemanfaatan reaksi endoterm adalah…", "options": ["Kompres dingin instan", "Penghangat tangan", "Kompor gas", "Kembang api"], "answer": 0, "why": "Kompres dingin berisi garam amonium dan air." }
+      {
+        "q": "Pelarutan NaOH termasuk proses…",
+        "options": [
+          "Eksoterm",
+          "Endoterm",
+          "Tidak ada perubahan kalor",
+          "Netralisasi"
+        ],
+        "answer": 0,
+        "why": "Suhu larutan naik, berarti kalor dilepas."
+      },
+      {
+        "q": "Tanda ΔH untuk pelarutan NH₄Cl adalah…",
+        "options": [
+          "Negatif",
+          "Positif",
+          "Nol",
+          "Tidak bisa ditentukan"
+        ],
+        "answer": 1,
+        "why": "Endoterm: sistem menyerap kalor, ΔH > 0."
+      },
+      {
+        "q": "Contoh pemanfaatan reaksi endoterm adalah…",
+        "options": [
+          "Kompres dingin instan",
+          "Penghangat tangan",
+          "Kompor gas",
+          "Kembang api"
+        ],
+        "answer": 0,
+        "why": "Kompres dingin berisi garam amonium dan air."
+      }
     ],
     "kesimpulan": "Pelarutan NaOH bersifat eksoterm (suhu naik) dan pelarutan NH₄Cl bersifat endoterm (suhu turun)."
   },
   {
-    "id": "kubis", "title": "Indikator Alami Kubis Ungu", "icon": "🥬", "kelas": 11,
+    "id": "kubis",
+    "title": "Indikator Alami Kubis Ungu",
+    "icon": "🥬",
+    "kelas": 11,
     "tujuan": "Menguji sifat asam, netral, dan basa larutan dengan indikator alami.",
-    "alat": ["Gelas kimia", "Pipet tetes"],
-    "bahan": ["HCl", "Air", "NaOH", "Ekstrak kubis ungu"],
-    "teori": "Kubis ungu mengandung antosianin yang warnanya berubah sesuai pH: merah di asam kuat, ungu di netral, hijau sampai kuning di basa.",
-    "allowed": ["HCl", "H2O", "NaOH", "Kubis"],
-    "steps": [
-      { "safety": true }, { "reset": true },
-      { "pour": "HCl" }, { "pour": "Kubis", "note": " → amati warnanya", "check": { "has": "Kubis", "pH": [0, 3] } },
-      { "reset": true },
-      { "pour": "H2O" }, { "pour": "Kubis", "note": " → amati warnanya", "check": { "has": "Kubis", "pH": [6.5, 7.5] } },
-      { "reset": true },
-      { "pour": "NaOH" }, { "pour": "Kubis", "note": " → amati warnanya", "check": { "has": "Kubis", "pH": [11, 14] } }
+    "alat": [
+      "Gelas kimia",
+      "Pipet tetes"
     ],
-    "report": [["HCl (pH ±1)", "Merah"], ["Air (pH 7)", "Ungu kebiruan"], ["NaOH (pH ±13)", "Kuning kehijauan"]],
+    "bahan": [
+      "HCl",
+      "Air",
+      "NaOH",
+      "Ekstrak kubis ungu"
+    ],
+    "teori": "Kubis ungu mengandung antosianin yang warnanya berubah sesuai pH: merah di asam kuat, ungu di netral, hijau sampai kuning di basa.",
+    "allowed": [
+      "HCl",
+      "H2O",
+      "NaOH",
+      "Kubis"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "HCl"
+      },
+      {
+        "pour": "Kubis",
+        "note": " → amati warnanya",
+        "check": {
+          "has": "Kubis",
+          "pH": [
+            0,
+            3
+          ]
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "H2O"
+      },
+      {
+        "pour": "Kubis",
+        "note": " → amati warnanya",
+        "check": {
+          "has": "Kubis",
+          "pH": [
+            6.5,
+            7.5
+          ]
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "NaOH"
+      },
+      {
+        "pour": "Kubis",
+        "note": " → amati warnanya",
+        "check": {
+          "has": "Kubis",
+          "pH": [
+            11,
+            14
+          ]
+        }
+      }
+    ],
+    "report": [
+      [
+        "HCl (pH ±1)",
+        "Merah"
+      ],
+      [
+        "Air (pH 7)",
+        "Ungu kebiruan"
+      ],
+      [
+        "NaOH (pH ±13)",
+        "Kuning kehijauan"
+      ]
+    ],
     "questions": [
-      { "q": "Zat warna dalam kubis ungu yang berfungsi sebagai indikator adalah…", "options": ["Klorofil", "Antosianin", "Karoten", "Fenolftalein"], "answer": 1, "why": "Antosianin juga ada di bunga telang dan buah naga." },
-      { "q": "Dalam larutan basa kuat, ekstrak kubis ungu berwarna…", "options": ["Merah", "Ungu", "Hijau-kuning", "Tak berwarna"], "answer": 2, "why": "Struktur antosianin berubah di pH tinggi." },
-      { "q": "Keunggulan indikator kubis dibanding lakmus adalah…", "options": ["Bisa membedakan tingkat pH lebih banyak", "Lebih awet", "Tidak berwarna", "Hanya bekerja di asam"], "answer": 0, "why": "Ada banyak warna untuk rentang pH berbeda." }
+      {
+        "q": "Zat warna dalam kubis ungu yang berfungsi sebagai indikator adalah…",
+        "options": [
+          "Klorofil",
+          "Antosianin",
+          "Karoten",
+          "Fenolftalein"
+        ],
+        "answer": 1,
+        "why": "Antosianin juga ada di bunga telang dan buah naga."
+      },
+      {
+        "q": "Dalam larutan basa kuat, ekstrak kubis ungu berwarna…",
+        "options": [
+          "Merah",
+          "Ungu",
+          "Hijau-kuning",
+          "Tak berwarna"
+        ],
+        "answer": 2,
+        "why": "Struktur antosianin berubah di pH tinggi."
+      },
+      {
+        "q": "Keunggulan indikator kubis dibanding lakmus adalah…",
+        "options": [
+          "Bisa membedakan tingkat pH lebih banyak",
+          "Lebih awet",
+          "Tidak berwarna",
+          "Hanya bekerja di asam"
+        ],
+        "answer": 0,
+        "why": "Ada banyak warna untuk rentang pH berbeda."
+      }
     ],
     "kesimpulan": "Ekstrak kubis ungu adalah indikator alami: merah dalam asam, ungu dalam netral, dan hijau-kuning dalam basa."
   },
   {
-    "id": "gajah", "title": "Pasta Gigi Gajah (Katalis)", "icon": "🐘", "kelas": 11,
+    "id": "gajah",
+    "title": "Pasta Gigi Gajah (Katalis)",
+    "icon": "🐘",
+    "kelas": 11,
     "tujuan": "Mengamati pengaruh katalis terhadap laju penguraian hidrogen peroksida.",
-    "alat": ["Gelas kimia", "Pipet"],
-    "bahan": ["H₂O₂ + sabun cair", "KI (katalis)"],
-    "teori": "H₂O₂ terurai sangat lambat menjadi air dan O₂. Katalis KI menurunkan energi aktivasi sehingga reaksi berlangsung sangat cepat, dan sabun memerangkap gas O₂ menjadi busa.",
-    "allowed": ["H2O2", "KI"],
-    "steps": [
-      { "safety": true }, { "reset": true },
-      { "pour": "H2O2", "note": " → tunggu sebentar. Apakah ada reaksi?" },
-      { "pour": "KI", "note": " (katalis) → amati busanya!", "check": { "reacted": "elephant-toothpaste" } }
+    "alat": [
+      "Gelas kimia",
+      "Pipet"
     ],
-    "report": [["Tanpa KI", "Tidak terlihat reaksi"], ["Dengan KI", "Busa menyembur, gelas hangat"], ["Suhu tertinggi", "{highestTemp}"]],
+    "bahan": [
+      "H₂O₂ + sabun cair",
+      "KI (katalis)"
+    ],
+    "teori": "H₂O₂ terurai sangat lambat menjadi air dan O₂. Katalis KI menurunkan energi aktivasi sehingga reaksi berlangsung sangat cepat, dan sabun memerangkap gas O₂ menjadi busa.",
+    "allowed": [
+      "H2O2",
+      "KI"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "H2O2",
+        "note": " → tunggu sebentar. Apakah ada reaksi?"
+      },
+      {
+        "pour": "KI",
+        "note": " (katalis) → amati busanya!",
+        "check": {
+          "reacted": "elephant-toothpaste"
+        }
+      }
+    ],
+    "report": [
+      [
+        "Tanpa KI",
+        "Tidak terlihat reaksi"
+      ],
+      [
+        "Dengan KI",
+        "Busa menyembur, gelas hangat"
+      ],
+      [
+        "Suhu tertinggi",
+        "{highestTemp}"
+      ]
+    ],
     "questions": [
-      { "q": "Peran KI dalam percobaan ini adalah…", "options": ["Pereaksi pembatas", "Katalis", "Indikator", "Pelarut"], "answer": 1, "why": "KI mempercepat reaksi tanpa ikut habis." },
-      { "q": "Gas yang terperangkap dalam busa adalah…", "options": ["H₂", "CO₂", "O₂", "Cl₂"], "answer": 2, "why": "2H₂O₂ → 2H₂O + O₂." },
-      { "q": "Cara membuktikan gas tersebut adalah…", "options": ["Didekatkan bara api, dan bara menyala", "Diteteskan PP", "Dicium baunya", "Dicampur air kapur"], "answer": 0, "why": "Oksigen membantu pembakaran." }
+      {
+        "q": "Peran KI dalam percobaan ini adalah…",
+        "options": [
+          "Pereaksi pembatas",
+          "Katalis",
+          "Indikator",
+          "Pelarut"
+        ],
+        "answer": 1,
+        "why": "KI mempercepat reaksi tanpa ikut habis."
+      },
+      {
+        "q": "Gas yang terperangkap dalam busa adalah…",
+        "options": [
+          "H₂",
+          "CO₂",
+          "O₂",
+          "Cl₂"
+        ],
+        "answer": 2,
+        "why": "2H₂O₂ → 2H₂O + O₂."
+      },
+      {
+        "q": "Cara membuktikan gas tersebut adalah…",
+        "options": [
+          "Didekatkan bara api, dan bara menyala",
+          "Diteteskan PP",
+          "Dicium baunya",
+          "Dicampur air kapur"
+        ],
+        "answer": 0,
+        "why": "Oksigen membantu pembakaran."
+      }
     ],
     "kesimpulan": "Katalis mempercepat reaksi dengan menurunkan energi aktivasi tanpa ikut habis bereaksi."
   },
   {
-    "id": "logam-asam", "title": "Kereaktifan Logam", "icon": "🔩", "kelas": 12,
+    "id": "logam-asam",
+    "title": "Kereaktifan Logam",
+    "icon": "🔩",
+    "kelas": 12,
     "tujuan": "Membandingkan kereaktifan Mg, Zn, dan Cu terhadap asam klorida.",
-    "alat": ["Gelas kimia"],
-    "bahan": ["HCl 1 M", "Pita Mg", "Butiran Zn", "Kawat Cu"],
+    "alat": [
+      "Gelas kimia"
+    ],
+    "bahan": [
+      "HCl 1 M",
+      "Pita Mg",
+      "Butiran Zn",
+      "Kawat Cu"
+    ],
     "teori": "Logam di sebelah kiri H dalam deret volta (Mg, Zn) dapat mendesak H⁺ menjadi gas H₂. Logam di sebelah kanan H (Cu) tidak bereaksi dengan HCl.",
-    "allowed": ["HCl", "Mg", "Zn", "Cu"],
+    "allowed": [
+      "HCl",
+      "Mg",
+      "Zn",
+      "Cu"
+    ],
     "steps": [
-      { "safety": true }, { "reset": true },
-      { "pour": "HCl", "note": " 2×" }, { "pour": "Mg", "note": " → amati gelembungnya", "check": { "reacted": "gas-mg-hcl" } },
-      { "reset": true },
-      { "pour": "HCl", "note": " 2×" }, { "pour": "Zn", "note": " → amati gelembungnya", "check": { "reacted": "gas-zn-hcl" } },
-      { "reset": true },
-      { "pour": "HCl", "note": " 2×" }, { "pour": "Cu", "note": " → adakah gelembung?", "check": { "poured": "Cu", "has": "HCl" } }
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "HCl",
+        "note": " 2×"
+      },
+      {
+        "pour": "Mg",
+        "note": " → amati gelembungnya",
+        "check": {
+          "reacted": "gas-mg-hcl"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "HCl",
+        "note": " 2×"
+      },
+      {
+        "pour": "Zn",
+        "note": " → amati gelembungnya",
+        "check": {
+          "reacted": "gas-zn-hcl"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "HCl",
+        "note": " 2×"
+      },
+      {
+        "pour": "Cu",
+        "note": " → adakah gelembung?",
+        "check": {
+          "poured": "Cu",
+          "has": "HCl"
+        }
+      }
     ],
     "report": [
-      ["Mg + HCl", "Banyak gelembung H₂, suhu {tempAfter:gas-mg-hcl}"],
-      ["Zn + HCl", "Gelembung H₂, suhu {tempAfter:gas-zn-hcl}"],
-      ["Cu + HCl", "Tidak bereaksi"]
+      [
+        "Mg + HCl",
+        "Banyak gelembung H₂, suhu {tempAfter:gas-mg-hcl}"
+      ],
+      [
+        "Zn + HCl",
+        "Gelembung H₂, suhu {tempAfter:gas-zn-hcl}"
+      ],
+      [
+        "Cu + HCl",
+        "Tidak bereaksi"
+      ]
     ],
     "questions": [
-      { "q": "Urutan kereaktifan logam dari yang paling reaktif adalah…", "options": ["Cu > Zn > Mg", "Mg > Zn > Cu", "Zn > Mg > Cu", "Semua sama"], "answer": 1, "why": "Sesuai urutan deret volta: Mg … Zn … (H) … Cu." },
-      { "q": "Cu tidak bereaksi dengan HCl karena…", "options": ["Cu terletak di kanan H dalam deret volta", "Cu terlalu berat", "HCl terlalu encer", "Cu bermuatan positif"], "answer": 0, "why": "Cu lebih sukar teroksidasi daripada H₂." },
-      { "q": "Gas yang dihasilkan Mg + HCl adalah…", "options": ["O₂", "Cl₂", "H₂", "CO₂"], "answer": 2, "why": "Mg + 2HCl → MgCl₂ + H₂." }
+      {
+        "q": "Urutan kereaktifan logam dari yang paling reaktif adalah…",
+        "options": [
+          "Cu > Zn > Mg",
+          "Mg > Zn > Cu",
+          "Zn > Mg > Cu",
+          "Semua sama"
+        ],
+        "answer": 1,
+        "why": "Sesuai urutan deret volta: Mg … Zn … (H) … Cu."
+      },
+      {
+        "q": "Cu tidak bereaksi dengan HCl karena…",
+        "options": [
+          "Cu terletak di kanan H dalam deret volta",
+          "Cu terlalu berat",
+          "HCl terlalu encer",
+          "Cu bermuatan positif"
+        ],
+        "answer": 0,
+        "why": "Cu lebih sukar teroksidasi daripada H₂."
+      },
+      {
+        "q": "Gas yang dihasilkan Mg + HCl adalah…",
+        "options": [
+          "O₂",
+          "Cl₂",
+          "H₂",
+          "CO₂"
+        ],
+        "answer": 2,
+        "why": "Mg + 2HCl → MgCl₂ + H₂."
+      }
     ],
     "kesimpulan": "Makin ke kiri letak logam dalam deret volta, makin mudah logam itu teroksidasi dan makin cepat bereaksi dengan asam."
+  },
+  {
+    "id": "kalorimeter",
+    "title": "Kalorimeter: ΔH Netralisasi",
+    "icon": "🔥",
+    "kelas": 11,
+    "tujuan": "Menentukan perubahan entalpi netralisasi HCl dan NaOH dengan kalorimeter sederhana.",
+    "alat": [
+      "Kalorimeter (gelas kimia terisolasi)",
+      "Termometer (🌡️ di layar)",
+      "Gelas ukur"
+    ],
+    "bahan": [
+      "HCl 1 M",
+      "NaOH 1 M"
+    ],
+    "teori": "Kalor yang dilepas reaksi diserap larutan: q = m·c·ΔT (massa larutan ≈ volume, c = 4,18 J/g·°C). ΔH = −q / mol air yang terbentuk.",
+    "allowed": [
+      "HCl",
+      "NaOH"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "text": "Tuang HCl dua kali (20 mL, 0,02 mol). Catat suhu awal 25 °C",
+        "target": "HCl",
+        "check": {
+          "totalMl": [
+            "HCl",
+            19.9
+          ]
+        }
+      },
+      {
+        "text": "Tuang NaOH dua kali (20 mL, 0,02 mol), lalu catat suhu tertinggi",
+        "target": "NaOH",
+        "check": {
+          "totalMl": [
+            "NaOH",
+            19.9
+          ]
+        }
+      }
+    ],
+    "report": [
+      [
+        "Volume larutan",
+        "{finalVolume} mL"
+      ],
+      [
+        "Suhu awal → akhir",
+        "25,0 °C → {finalTemp}"
+      ],
+      [
+        "ΔT",
+        "{deltaT} °C"
+      ],
+      [
+        "q = m·c·ΔT",
+        "{qJ} J"
+      ],
+      [
+        "ΔH netralisasi = −q / n",
+        "{dHkJ:NaOH} kJ/mol"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "Tanda ΔH netralisasi yang didapat adalah…",
+        "options": [
+          "Negatif (eksoterm)",
+          "Positif (endoterm)",
+          "Nol",
+          "Tidak bisa ditentukan"
+        ],
+        "answer": 0,
+        "why": "Suhu naik berarti kalor dilepas."
+      },
+      {
+        "q": "Mengapa massa larutan dianggap sama dengan volumenya?",
+        "options": [
+          "Massa jenis larutan encer ≈ 1 g/mL",
+          "Karena gas keluar",
+          "Karena suhunya 25 °C",
+          "Karena HCl ringan"
+        ],
+        "answer": 0,
+        "why": "Larutan encer sifatnya mendekati air."
+      },
+      {
+        "q": "Hasil percobaan nyata biasanya sedikit lebih kecil dari −57,3 kJ/mol karena…",
+        "options": [
+          "Sebagian kalor hilang ke wadah dan udara",
+          "Reaksinya tidak terjadi",
+          "NaOH berlebih",
+          "Termometer terlalu panas"
+        ],
+        "answer": 0,
+        "why": "Kalorimeter sederhana tidak kedap panas sempurna."
+      }
+    ],
+    "kesimpulan": "Netralisasi asam kuat dengan basa kuat melepas kalor sekitar 57 kJ per mol air yang terbentuk (eksoterm)."
+  },
+  {
+    "id": "alkali-air",
+    "title": "Logam Alkali + Air",
+    "icon": "💥",
+    "kelas": 12,
+    "tujuan": "Membandingkan kereaktifan litium, natrium, dan kalium terhadap air.",
+    "alat": [
+      "Gelas kimia",
+      "Pinset (virtual)",
+      "Pelindung wajah"
+    ],
+    "bahan": [
+      "Air",
+      "Fenolftalein",
+      "Litium",
+      "Natrium",
+      "Kalium"
+    ],
+    "teori": "Logam alkali melepas elektron valensinya ke air menghasilkan basa (MOH) dan gas H₂. Makin ke bawah golongan, jari-jari makin besar dan elektron makin mudah lepas, sehingga reaksinya makin hebat.",
+    "allowed": [
+      "H2O",
+      "PP",
+      "Li",
+      "Na",
+      "K"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "H2O"
+      },
+      {
+        "pour": "PP"
+      },
+      {
+        "pour": "Li",
+        "note": " → amati gelembung & warna",
+        "check": {
+          "reacted": "alkali-li-h2o"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "H2O"
+      },
+      {
+        "pour": "PP"
+      },
+      {
+        "pour": "Na",
+        "note": " → amati!",
+        "check": {
+          "reacted": "alkali-na-h2o"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "H2O"
+      },
+      {
+        "pour": "PP"
+      },
+      {
+        "pour": "K",
+        "note": " → amati dari jauh!",
+        "check": {
+          "reacted": "alkali-k-h2o"
+        }
+      }
+    ],
+    "report": [
+      [
+        "Li + air",
+        "Berdesis tenang, larutan merah muda, suhu {tempAfter:alkali-li-h2o}"
+      ],
+      [
+        "Na + air",
+        "Desis keras dan percikan, suhu {tempAfter:alkali-na-h2o}"
+      ],
+      [
+        "K + air",
+        "Terbakar ungu/meledak kecil, suhu {tempAfter:alkali-k-h2o}"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "Urutan kereaktifan terhadap air dari yang paling lemah adalah…",
+        "options": [
+          "Li < Na < K",
+          "K < Na < Li",
+          "Na < Li < K",
+          "Semua sama"
+        ],
+        "answer": 0,
+        "why": "Makin ke bawah golongan IA, makin reaktif."
+      },
+      {
+        "q": "Larutan berubah merah muda dengan fenolftalein karena terbentuk…",
+        "options": [
+          "Basa (MOH)",
+          "Asam",
+          "Garam netral",
+          "Gas H₂"
+        ],
+        "answer": 0,
+        "why": "Contohnya NaOH."
+      },
+      {
+        "q": "Gas yang dihasilkan adalah…",
+        "options": [
+          "H₂",
+          "O₂",
+          "CO₂",
+          "Cl₂"
+        ],
+        "answer": 0,
+        "why": "2M + 2H₂O → 2MOH + H₂."
+      }
+    ],
+    "kesimpulan": "Kereaktifan logam alkali terhadap air meningkat dari atas ke bawah (Li < Na < K), karena energi ionisasinya makin kecil."
+  },
+  {
+    "id": "uji-makanan",
+    "title": "Uji Karbohidrat & Protein",
+    "icon": "🍞",
+    "kelas": 12,
+    "tujuan": "Mengidentifikasi amilum, gula pereduksi, dan protein dengan pereaksi khas.",
+    "alat": [
+      "Tabung reaksi",
+      "Penangas air"
+    ],
+    "bahan": [
+      "Larutan kanji",
+      "Iodin",
+      "Glukosa",
+      "Fehling",
+      "NaOH",
+      "Putih telur",
+      "Biuret"
+    ],
+    "teori": "Iodin + amilum menghasilkan warna biru-hitam. Gula pereduksi + Fehling yang dipanaskan menghasilkan endapan merah bata Cu₂O. Protein + biuret menghasilkan warna ungu (ikatan peptida).",
+    "allowed": [
+      "Amilum",
+      "I2",
+      "Glukosa",
+      "FehlingA",
+      "NaOH",
+      "Albumin",
+      "Biuret"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "Amilum"
+      },
+      {
+        "pour": "I2",
+        "note": " → warna?",
+        "check": {
+          "reacted": "starch-iodine"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "Glukosa"
+      },
+      {
+        "pour": "FehlingA"
+      },
+      {
+        "pour": "NaOH"
+      },
+      {
+        "text": "Panaskan 🔥 sampai ≥ 70 °C",
+        "target": "heat",
+        "check": {
+          "reacted": "fehling"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "Albumin"
+      },
+      {
+        "pour": "Biuret",
+        "note": " → warna?",
+        "check": {
+          "reacted": "biuret"
+        }
+      }
+    ],
+    "report": [
+      [
+        "Kanji + iodin",
+        "Biru-hitam: positif amilum"
+      ],
+      [
+        "Glukosa + Fehling (dipanaskan)",
+        "Endapan merah bata: positif gula pereduksi"
+      ],
+      [
+        "Putih telur + biuret",
+        "Ungu: positif protein"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "Endapan merah bata pada uji Fehling adalah…",
+        "options": [
+          "Cu₂O",
+          "CuO",
+          "Cu(OH)₂",
+          "CuSO₄"
+        ],
+        "answer": 0,
+        "why": "Cu²⁺ tereduksi menjadi Cu⁺."
+      },
+      {
+        "q": "Uji biuret mendeteksi adanya…",
+        "options": [
+          "Ikatan peptida (protein)",
+          "Amilum",
+          "Lemak",
+          "Glukosa"
+        ],
+        "answer": 0,
+        "why": "Minimal dua ikatan peptida."
+      },
+      {
+        "q": "Nasi yang ditetesi iodin berubah biru-hitam karena mengandung…",
+        "options": [
+          "Amilum",
+          "Protein",
+          "Lemak",
+          "Vitamin C"
+        ],
+        "answer": 0,
+        "why": "Nasi kaya pati."
+      }
+    ],
+    "kesimpulan": "Iodin, Fehling, dan biuret dapat membedakan amilum, gula pereduksi, dan protein dalam bahan makanan."
+  },
+  {
+    "id": "uji-ion",
+    "title": "Analisis Kualitatif Anion",
+    "icon": "🔎",
+    "kelas": 11,
+    "tujuan": "Mengidentifikasi ion Cl⁻, Br⁻, I⁻, dan SO₄²⁻ dari warna endapannya.",
+    "alat": [
+      "Tabung reaksi",
+      "Pipet"
+    ],
+    "bahan": [
+      "AgNO₃",
+      "NaCl",
+      "NaBr",
+      "KI",
+      "Na₂SO₄",
+      "BaCl₂"
+    ],
+    "teori": "Ion halida membentuk endapan perak dengan warna khas: AgCl putih, AgBr krem, AgI kuning. Ion sulfat membentuk BaSO₄ putih yang tidak larut dalam asam.",
+    "allowed": [
+      "AgNO3",
+      "NaCl",
+      "NaBr",
+      "KI",
+      "Na2SO4",
+      "BaCl2"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "NaCl"
+      },
+      {
+        "pour": "AgNO3",
+        "note": " → warna endapan?",
+        "check": {
+          "reacted": "precipitation-agno3-nacl"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "NaBr"
+      },
+      {
+        "pour": "AgNO3",
+        "note": " → warna endapan?",
+        "check": {
+          "reacted": "precipitation-agno3-nabr"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "KI"
+      },
+      {
+        "pour": "AgNO3",
+        "note": " → warna endapan?",
+        "check": {
+          "reacted": "precipitation-agno3-ki"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "Na2SO4"
+      },
+      {
+        "pour": "BaCl2",
+        "note": " → warna endapan?",
+        "check": {
+          "reacted": "precipitation-bacl2-na2so4"
+        }
+      }
+    ],
+    "report": [
+      [
+        "Cl⁻ + Ag⁺",
+        "Endapan putih (AgCl)"
+      ],
+      [
+        "Br⁻ + Ag⁺",
+        "Endapan krem (AgBr)"
+      ],
+      [
+        "I⁻ + Ag⁺",
+        "Endapan kuning (AgI)"
+      ],
+      [
+        "SO₄²⁻ + Ba²⁺",
+        "Endapan putih (BaSO₄)"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "Endapan kuning dengan AgNO₃ menunjukkan adanya ion…",
+        "options": [
+          "I⁻",
+          "Cl⁻",
+          "Br⁻",
+          "SO₄²⁻"
+        ],
+        "answer": 0,
+        "why": "AgI berwarna kuning."
+      },
+      {
+        "q": "Pereaksi untuk mendeteksi ion sulfat adalah…",
+        "options": [
+          "BaCl₂",
+          "AgNO₃",
+          "NaOH",
+          "KI"
+        ],
+        "answer": 0,
+        "why": "Terbentuk BaSO₄ putih."
+      },
+      {
+        "q": "Urutan kelarutan perak halida dari yang paling sukar larut adalah…",
+        "options": [
+          "AgI < AgBr < AgCl",
+          "AgCl < AgBr < AgI",
+          "AgBr < AgCl < AgI",
+          "Semua sama"
+        ],
+        "answer": 0,
+        "why": "Ksp AgI paling kecil."
+      }
+    ],
+    "kesimpulan": "Anion dalam larutan dapat dikenali dari warna endapan yang terbentuk dengan pereaksi tertentu."
+  },
+  {
+    "id": "amfoter",
+    "title": "Sifat Amfoter Aluminium Hidroksida",
+    "icon": "⚖️",
+    "kelas": 12,
+    "tujuan": "Membuktikan bahwa Al(OH)₃ dapat bereaksi dengan basa kuat (bersifat amfoter).",
+    "alat": [
+      "Tabung reaksi",
+      "Pipet tetes"
+    ],
+    "bahan": [
+      "AlCl₃ 0,1 M",
+      "NaOH 1 M"
+    ],
+    "teori": "Zat amfoter bereaksi dengan asam maupun basa. Al(OH)₃ mengendap saat NaOH sedikit, lalu larut membentuk ion aluminat [Al(OH)₄]⁻ saat NaOH berlebih.",
+    "allowed": [
+      "AlCl3",
+      "NaOH"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "AlCl3"
+      },
+      {
+        "text": "Pilih \"Tetes\", lalu teteskan NaOH sampai muncul endapan putih",
+        "target": "NaOH",
+        "check": {
+          "reacted": "precipitation-alcl3-naoh"
+        }
+      },
+      {
+        "text": "Terus teteskan NaOH sampai endapan larut kembali",
+        "target": "NaOH",
+        "hint": "Dibutuhkan sekitar 8 tetes NaOH secara total.",
+        "check": {
+          "has": "NaAlOH4"
+        }
+      }
+    ],
+    "report": [
+      [
+        "Sedikit NaOH",
+        "Endapan putih Al(OH)₃"
+      ],
+      [
+        "NaOH berlebih",
+        "Endapan larut, larutan jernih (Na[Al(OH)₄])"
+      ],
+      [
+        "Total NaOH",
+        "{totalMl:NaOH} mL"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "Sifat zat yang dapat bereaksi dengan asam maupun basa disebut…",
+        "options": [
+          "Amfoter",
+          "Amorf",
+          "Alotrop",
+          "Isomer"
+        ],
+        "answer": 0,
+        "why": "Contohnya Al(OH)₃, Zn(OH)₂, dan Al₂O₃."
+      },
+      {
+        "q": "Ion yang terbentuk saat Al(OH)₃ larut dalam NaOH berlebih adalah…",
+        "options": [
+          "[Al(OH)₄]⁻",
+          "Al³⁺",
+          "AlO₃³⁻",
+          "Al(OH)²⁺"
+        ],
+        "answer": 0,
+        "why": "Ion aluminat."
+      },
+      {
+        "q": "Unsur periode 3 yang oksidanya amfoter adalah…",
+        "options": [
+          "Al",
+          "Na",
+          "S",
+          "Cl"
+        ],
+        "answer": 0,
+        "why": "Al₂O₃ amfoter."
+      }
+    ],
+    "kesimpulan": "Al(OH)₃ bersifat amfoter: mengendap pada penambahan sedikit basa dan larut kembali dalam basa kuat berlebih."
+  },
+  {
+    "id": "deret-volta",
+    "title": "Deret Volta: Logam Pendesak",
+    "icon": "🔋",
+    "kelas": 12,
+    "tujuan": "Menentukan urutan kereaktifan Mg, Zn, dan Cu dari reaksi pendesakan logam.",
+    "alat": [
+      "Gelas kimia",
+      "Termometer"
+    ],
+    "bahan": [
+      "CuSO₄",
+      "AgNO₃",
+      "Seng",
+      "Magnesium",
+      "Tembaga"
+    ],
+    "teori": "Logam yang lebih kiri dalam deret volta mampu mendesak (mereduksi) ion logam yang lebih kanan. Makin jauh jaraknya, makin besar energi yang dilepas.",
+    "allowed": [
+      "CuSO4",
+      "AgNO3",
+      "Zn",
+      "Mg",
+      "Cu"
+    ],
+    "steps": [
+      {
+        "safety": true
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "CuSO4"
+      },
+      {
+        "pour": "Zn",
+        "note": " → catat suhu & warna",
+        "check": {
+          "reacted": "redox-zn-cuso4"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "CuSO4"
+      },
+      {
+        "pour": "Mg",
+        "note": " → catat suhu & warna",
+        "check": {
+          "reacted": "redox-mg-cuso4"
+        }
+      },
+      {
+        "reset": true
+      },
+      {
+        "pour": "AgNO3"
+      },
+      {
+        "pour": "Cu",
+        "note": " → amati kristal perak",
+        "check": {
+          "reacted": "redox-cu-agno3"
+        }
+      }
+    ],
+    "report": [
+      [
+        "Zn + CuSO₄",
+        "Endapan Cu merah, suhu {tempAfter:redox-zn-cuso4}"
+      ],
+      [
+        "Mg + CuSO₄",
+        "Endapan Cu merah, suhu {tempAfter:redox-mg-cuso4}"
+      ],
+      [
+        "Cu + AgNO₃",
+        "Kristal Ag, larutan biru, suhu {tempAfter:redox-cu-agno3}"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "Mg + CuSO₄ lebih panas daripada Zn + CuSO₄ karena…",
+        "options": [
+          "Mg lebih jauh dari Cu dalam deret volta",
+          "Mg lebih berat",
+          "Zn tidak bereaksi",
+          "CuSO₄ habis"
+        ],
+        "answer": 0,
+        "why": "Selisih potensialnya lebih besar."
+      },
+      {
+        "q": "Cu dapat mendesak Ag⁺ karena…",
+        "options": [
+          "Cu terletak di kiri Ag dalam deret volta",
+          "Cu lebih berat dari Ag",
+          "Ag tidak bermuatan",
+          "Cu adalah gas"
+        ],
+        "answer": 0,
+        "why": "Cu lebih mudah teroksidasi daripada Ag."
+      },
+      {
+        "q": "Urutan kemudahan teroksidasi dari yang paling mudah adalah…",
+        "options": [
+          "Mg > Zn > Cu > Ag",
+          "Ag > Cu > Zn > Mg",
+          "Zn > Mg > Ag > Cu",
+          "Cu > Ag > Mg > Zn"
+        ],
+        "answer": 0,
+        "why": "Sesuai deret volta."
+      }
+    ],
+    "kesimpulan": "Logam yang lebih kiri dalam deret volta dapat mendesak ion logam yang lebih kanan. Urutan kereaktifannya Mg > Zn > Cu > Ag."
   }
 ]

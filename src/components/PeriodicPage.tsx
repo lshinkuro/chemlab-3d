@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CATEGORY_LABEL, electronConfig, periodic, shellsOf, type Category, type PeriodicElement } from '../data/periodic'
+import { useNames, useT } from '../lib/i18n'
 
 const COLORS: Record<Category, string> = {
   alkali: '#ff6b6b', 'alkali-tanah': '#ffa94d', transisi: '#ffe066', 'pasca-transisi': '#a9e34b', metaloid: '#38d9a9',
@@ -33,6 +34,8 @@ const fmt = (v: number | null, unit = '', scale = 1) =>
   v === null ? '–' : `${(v * scale).toLocaleString('id-ID', { maximumFractionDigits: 2 })}${unit}`
 
 function ElementCard({ el }: { el: PeriodicElement }) {
+  const t = useT()
+  const names = useNames()
   const shells = shellsOf(el.z)
   return (
     <aside className="element-card" style={{ ['--cat' as string]: COLORS[el.category] }} aria-live="polite">
@@ -41,68 +44,70 @@ function ElementCard({ el }: { el: PeriodicElement }) {
         <span>{el.mass}</span>
       </div>
       <div className="ec-symbol">{el.symbol}</div>
-      <h2>{el.name}</h2>
+      <h2>{names.element(el.z, el.name)}</h2>
       <span className="ec-cat">{CATEGORY_LABEL[el.category]}</span>
       <BohrMini z={el.z} />
       <dl>
-        <dt>Golongan</dt>
+        <dt>{t('Golongan')}</dt>
         <dd>{el.group ?? (el.category === 'lantanida' || el.category === 'aktinida' ? '3 (blok f)' : '–')}</dd>
-        <dt>Periode</dt>
+        <dt>{t('Periode')}</dt>
         <dd>{el.period}</dd>
-        <dt>Blok</dt>
+        <dt>{t('Blok')}</dt>
         <dd>{el.block}</dd>
-        <dt>Konfigurasi</dt>
+        <dt>{t('Konfigurasi')}</dt>
         <dd>{electronConfig(el.z).short}</dd>
-        <dt>Kulit (K, L, M…)</dt>
+        <dt>{t('Kulit (K, L, M…)')}</dt>
         <dd>{shells.join(', ')}</dd>
-        <dt>Wujud (25 °C)</dt>
+        <dt>{t('Wujud (25 °C)')}</dt>
         <dd>{el.state ? { padat: '🧱 padat', cair: '💧 cair', gas: '💨 gas' }[el.state] : '–'}</dd>
-        <dt>Keelektronegatifan</dt>
+        <dt>{t('Keelektronegatifan')}</dt>
         <dd>{fmt(el.en)}</dd>
-        <dt>Titik leleh</dt>
+        <dt>{t('Titik leleh')}</dt>
         <dd>{fmt(el.mp, ' °C')}</dd>
-        <dt>Titik didih</dt>
+        <dt>{t('Titik didih')}</dt>
         <dd>{fmt(el.bp, ' °C')}</dd>
-        <dt>Massa jenis</dt>
+        <dt>{t('Massa jenis')}</dt>
         <dd>{fmt(el.density, el.state === 'gas' ? ' g/L' : ' g/cm³', el.state === 'gas' ? 1000 : 1)}</dd>
-        <dt>Jari-jari atom</dt>
+        <dt>{t('Jari-jari atom')}</dt>
         <dd>{fmt(el.radius, ' pm')}</dd>
-        <dt>Energi ionisasi</dt>
+        <dt>{t('Energi ionisasi')}</dt>
         <dd>{el.ie ? `${Math.round(el.ie * 96.485)} kJ/mol` : '–'}</dd>
-        <dt>Biloks umum</dt>
+        <dt>{t('Biloks umum')}</dt>
         <dd>{el.ox ?? '–'}</dd>
-        <dt>Ditemukan</dt>
+        <dt>{t('Ditemukan')}</dt>
         <dd>{el.year ?? '–'}</dd>
       </dl>
       <small className="source">Data numerik: PubChem Periodic Table</small>
       {el.fact && <p className="ec-fact">💡 {el.fact}</p>}
       {el.z <= 20 && (
-        <a className="btn btn-small" href="#/atom">⚛️ Rakit di Atom Builder</a>
+        <a className="btn btn-small" href="/atom">⚛️ Rakit di Atom Builder</a>
       )}
     </aside>
   )
 }
 
 export default function PeriodicPage() {
+  const t = useT()
+  const names = useNames()
   const [selected, setSelected] = useState(26)
   const [filter, setFilter] = useState<Category | null>(null)
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
   const matches = (e: PeriodicElement) =>
     (!filter || e.category === filter) &&
-    (!q || e.name.toLowerCase().includes(q) || e.symbol.toLowerCase() === q || String(e.z) === q)
+    (!q || e.name.toLowerCase().includes(q) || names.element(e.z, e.name).toLowerCase().includes(q) || e.symbol.toLowerCase() === q || String(e.z) === q)
 
   return (
     <div className="page periodic">
       <div className="page-head">
         <div>
-          <h1>Tabel Periodik</h1>
-          <p>Klik unsur untuk melihat kartunya. Warna menunjukkan kelompok unsur.</p>
+          <h1>{t('Tabel Periodik')}</h1>
+          <p>{t('Klik unsur untuk melihat kartunya. Warna menunjukkan kelompok unsur.')}</p>
         </div>
         <input
           className="search"
           type="search"
-          placeholder="Cari nama, simbol, atau nomor…"
+          placeholder={t('Cari nama, simbol, atau nomor…')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Cari unsur"
@@ -134,10 +139,10 @@ export default function PeriodicPage() {
                 className={`pcell ${selected === e.z ? 'selected' : ''} ${matches(e) ? '' : 'dim'}`}
                 style={{ gridRow: e.row + 1, gridColumn: e.col + 1, ['--cat' as string]: COLORS[e.category] }}
                 onClick={() => setSelected(e.z)}
-                aria-label={`${e.z} ${e.name}`}
               >
                 <small>{e.z}</small>
                 <b>{e.symbol}</b>
+                <span className="sr-only">{names.element(e.z, e.name)}</span>
               </button>
             ))}
           </div>

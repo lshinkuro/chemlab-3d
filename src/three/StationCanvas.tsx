@@ -1,6 +1,8 @@
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import type { ReactNode } from 'react'
+import { GRAPHICS, useSettings } from '../stores/settingsStore'
+import { SceneButtons, SceneMover } from './SceneControls'
 
 // Shared stage for lab stations: colourful backdrop, white bench, offline lighting, limited orbit.
 export default function StationCanvas({
@@ -16,8 +18,10 @@ export default function StationCanvas({
   bg?: string
   bench?: boolean
 }) {
+  const g = GRAPHICS[useSettings((s) => s.graphics)]
   return (
-    <Canvas camera={{ position: camera, fov: 42 }} shadows dpr={[1, 2]}>
+    <>
+    <Canvas camera={{ position: camera, fov: 42 }} shadows={g.shadows} dpr={g.dpr}>
       <color attach="background" args={[bg]} />
       <ambientLight intensity={0.7} />
       <directionalLight position={[4, 7, 4]} intensity={1.4} castShadow />
@@ -40,7 +44,10 @@ export default function StationCanvas({
         </>
       )}
       {children}
-      <OrbitControls target={target} minDistance={2.5} maxDistance={12} maxPolarAngle={Math.PI / 2.1} enablePan={false} />
+      <OrbitControls makeDefault target={target} minDistance={2.5} maxDistance={12} maxPolarAngle={Math.PI / 2.1} enablePan={false} />
+      <SceneMover />
     </Canvas>
+    <SceneButtons />
+    </>
   )
 }

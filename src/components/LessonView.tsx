@@ -1,15 +1,90 @@
 import { useEffect, useState } from 'react'
-import { drawQuiz } from '../lib/quiz'
+import { drawQuiz, quizSize } from '../lib/quiz'
 import { useProgress } from '../stores/progressStore'
+import { CURRICULUM, fase, IGCSE_TOPICS } from '../data/curriculum'
 import { lessons, type Question } from '../data/lessons'
 import { scientists } from '../data/scientists'
 import Equation from './Equation'
 import Mascot from './Mascot'
 import Scientist from './Scientist'
+import { useNames, useT } from '../lib/i18n'
+
+type Picked = Record<number, number>
+
+function QuestionList({ questions, picked, pick, explain = true }: { questions: Question[]; picked: Picked; pick: (p: Picked) => void; explain?: boolean }) {
+  return (
+    <>
+      {questions.map((q, i) => (
+        <fieldset key={q.q} className="question">
+          <legend>
+            {i + 1}. {q.q}
+          </legend>
+          <div className="options">
+            {q.options.map((o, j) => {
+              const state = picked[i] === undefined ? '' : j === q.answer ? 'right' : picked[i] === j ? 'wrong' : ''
+              return (
+                <button key={o} className={`option ${state}`} disabled={picked[i] !== undefined} onClick={() => pick({ ...picked, [i]: j })}>
+                  {o}
+                </button>
+              )
+            })}
+          </div>
+          {explain && picked[i] !== undefined && (
+            <p className={`why ${picked[i] === q.answer ? 'right' : 'wrong'}`}>
+              {picked[i] === q.answer ? '✅ Benar! ' : '❌ Belum tepat. '}
+              {q.why}
+            </p>
+          )}
+        </fieldset>
+      ))}
+    </>
+  )
+}
+
+const PRETEST_SIZE = 3
+
+// A short check before reading; the first attempt is kept to measure learning gain against the quiz.
+function Pretest({ slug, bank }: { slug: string; bank: Question[] }) {
+  const t = useT()
+  const result = useProgress((s) => s.pretest[slug])
+  const best = useProgress((s) => s.quizBest[slug])
+  const pretestDone = useProgress((s) => s.pretestDone)
+  const [open, setOpen] = useState(!result)
+  const [questions] = useState(() => drawQuiz(bank, PRETEST_SIZE))
+  const [picked, setPicked] = useState<Picked>({})
+  const answered = Object.keys(picked).length === questions.length
+  useEffect(() => {
+    if (answered) pretestDone(slug, questions.filter((q, i) => picked[i] === q.answer).length, questions.length)
+  }, [answered, picked, questions, pretestDone, slug])
+
+  if (result && !open)
+    return (
+      <p className="pretest-summary">
+        📝 Pre-test: <b>{Math.round((100 * result.score) / result.total)}%</b>
+        {best !== undefined && <> → kuis terbaik: <b>{Math.round((100 * best) / quizSize(bank))}%</b></>}
+      </p>
+    )
+  return (
+    <section className="pretest" aria-labelledby="pretest-title">
+      <h2 id="pretest-title">{t('📝 Cek pemahaman awal')}</h2>
+      <p>{PRETEST_SIZE} soal singkat sebelum membaca. Tidak apa-apa kalau salah: skornya hanya untuk melihat seberapa banyak kamu belajar dari bab ini.</p>
+      <QuestionList questions={questions} picked={picked} pick={setPicked} explain={false} />
+      {answered ? (
+        <p className="observe">
+          Skor awalmu: {questions.filter((q, i) => picked[i] === q.answer).length}/{questions.length}. Sekarang baca materinya, lalu kerjakan kuis di bawah.{' '}
+          <button onClick={() => setOpen(false)}>Tutup</button>
+        </p>
+      ) : (
+        <button onClick={() => setOpen(false)}>{t('Lewati pre-test')}</button>
+      )}
+    </section>
+  )
+}
 
 function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
+  const t = useT()
   const [questions, setQuestions] = useState(() => drawQuiz(bank))
-  const [picked, setPicked] = useState<Record<number, number>>({})
+  const [picked, setPicked] = useState<Picked>({})
   const quizDone = useProgress((s) => s.quizDone)
   const best = useProgress((s) => s.quizBest[slug])
   const done = Object.keys(picked).length
@@ -19,36 +94,13 @@ function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
   }, [done, correct, questions.length, quizDone, slug])
   return (
     <section className="quiz" aria-labelledby="quiz-title">
-      <h2 id="quiz-title">Kuis {best !== undefined && <small className="best">Skor terbaik: {best}/{questions.length}</small>}</h2>
+      <h2 id="quiz-title">{t('Kuis')} {best !== undefined && <small className="best">{t('Skor terbaik')}: {best}/{questions.length}</small>}</h2>
       <p className="quiz-note">{questions.length} soal diacak dari bank {bank.length} soal. Setiap kali diulang, soal dan urutan jawabannya berbeda.</p>
-      {questions.map((q, i) => (
-        <fieldset key={q.q} className="question">
-          <legend>
-            {i + 1}. {q.q}
-          </legend>
-          <div className="options">
-            {q.options.map((o, j) => {
-              const chosen = picked[i] === j
-              const state = picked[i] === undefined ? '' : j === q.answer ? 'right' : chosen ? 'wrong' : ''
-              return (
-                <button key={o} className={`option ${state}`} disabled={picked[i] !== undefined} onClick={() => setPicked({ ...picked, [i]: j })}>
-                  {o}
-                </button>
-              )
-            })}
-          </div>
-          {picked[i] !== undefined && (
-            <p className={`why ${picked[i] === q.answer ? 'right' : 'wrong'}`}>
-              {picked[i] === q.answer ? '✅ Benar! ' : '❌ Belum tepat. '}
-              {q.why}
-            </p>
-          )}
-        </fieldset>
-      ))}
+      <QuestionList questions={questions} picked={picked} pick={setPicked} />
       {done === questions.length && (
         <div className="score">
           <b>
-            Skor: {correct}/{questions.length}
+            {t('Skor')}: {correct}/{questions.length}
           </b>
           <button
             onClick={() => {
@@ -56,7 +108,7 @@ function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
               setPicked({})
             }}
           >
-            🔀 Soal baru
+            {t('🔀 Soal baru')}
           </button>
         </div>
       )}
@@ -65,26 +117,40 @@ function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
 }
 
 export default function LessonView({ slug }: { slug: string }) {
+  const t = useT()
+  const names = useNames()
   const i = lessons.findIndex((l) => l.slug === slug)
   const lesson = lessons[i]
-  if (!lesson) return <p className="page">Bab tidak ditemukan. <a href="#/materi">Kembali ke daftar materi</a>.</p>
+  if (!lesson) return <p className="page">Bab tidak ditemukan. <a href="/materi">Kembali ke daftar materi</a>.</p>
   const prev = lessons[i - 1]
   const next = lessons[i + 1]
 
   return (
     <article className="page lesson" key={slug}>
-      <a href="#/materi" className="back">← Semua bab</a>
+      <a href="/materi" className="back">{t('← Semua bab')}</a>
       <header className="lesson-head">
         <span className="lesson-emoji" aria-hidden>{lesson.emoji}</span>
         <div>
-          <span className="chapter-no">Bab {lesson.no} · Kelas {lesson.kelas}</span>
-          <h1>{lesson.title}</h1>
+          <span className="chapter-no">{t('Bab')} {lesson.no} · {t('Kelas')} {lesson.kelas}</span>
+          <h1>{names.lesson(slug, lesson.title)}</h1>
         </div>
       </header>
+      <ul className="curriculum" aria-label="Pemetaan kurikulum">
+        <li title="Kurikulum Merdeka">🇮🇩 Kurikulum Merdeka {fase(lesson.kelas)}</li>
+        {CURRICULUM[slug]?.igcse.map((t) => (
+          <li key={t} title="Cambridge IGCSE Chemistry 0620">{t === 'A' ? '🎓 Setara A Level' : `🇬🇧 IGCSE 0620 · ${t}. ${IGCSE_TOPICS[t]}`}</li>
+        ))}
+        {CURRICULUM[slug]?.ngss.map((c) => <li key={c} title="Next Generation Science Standards">🇺🇸 NGSS {c}</li>)}
+        <li className={lesson.reviewedBy ? 'reviewed' : 'unreviewed'}>
+          {lesson.reviewedBy ? `✅ ${names.lang === 'en' ? 'Reviewed by' : 'Direview'} ${lesson.reviewedBy}${lesson.reviewedAt ? `, ${lesson.reviewedAt}` : ''}` : t('⏳ Belum direview guru')}
+        </li>
+      </ul>
       <Mascot say={lesson.hook} />
 
       <div className="lesson-body">
         <div className="sections">
+          {names.lang === 'en' && <p className="observe" lang="en">🌐 {t('Isi bab ini belum tersedia dalam bahasa Inggris. Terjemahan menyusul setelah materi direview guru.')}</p>}
+          <Pretest key={slug} slug={slug} bank={lesson.quiz} />
           {lesson.sections.map((s) => (
             <section key={s.title} className="concept">
               <h2>{s.title}</h2>
@@ -99,8 +165,8 @@ export default function LessonView({ slug }: { slug: string }) {
             </section>
           ))}
           {lesson.tryIn && (
-            <a className="btn btn-orange try" href={lesson.tryIn === 'lab' ? '#/lab' : '#/atom'}>
-              {lesson.tryIn === 'lab' ? '🧪 Coba di Lab 3D' : '⚛️ Coba di Atom Builder'}
+            <a className="btn btn-orange try" href={lesson.tryIn === 'lab' ? '/lab' : '/atom'}>
+              {t(lesson.tryIn === 'lab' ? '🧪 Coba di Lab 3D' : '⚛️ Coba di Atom Builder')}
             </a>
           )}
           <Quiz key={slug} slug={slug} bank={lesson.quiz} />
@@ -108,7 +174,7 @@ export default function LessonView({ slug }: { slug: string }) {
 
         {lesson.scientists && (
           <aside className="tokoh">
-            <h2>Tokoh di bab ini</h2>
+            <h2>{t('Tokoh di bab ini')}</h2>
             {lesson.scientists.map((id) => {
               const s = scientists[id]
               return (
@@ -127,8 +193,8 @@ export default function LessonView({ slug }: { slug: string }) {
       </div>
 
       <nav className="lesson-nav" aria-label="Bab lain">
-        {prev ? <a className="btn" href={`#/materi/${prev.slug}`}>← Bab {prev.no}: {prev.title}</a> : <span />}
-        {next && <a className="btn" href={`#/materi/${next.slug}`}>Bab {next.no}: {next.title} →</a>}
+        {prev ? <a className="btn" href={`/materi/${prev.slug}`}>← {t('Bab')} {prev.no}: {names.lesson(prev.slug, prev.title)}</a> : <span />}
+        {next && <a className="btn" href={`/materi/${next.slug}`}>{t('Bab')} {next.no}: {names.lesson(next.slug, next.title)} →</a>}
       </nav>
     </article>
   )

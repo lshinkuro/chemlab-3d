@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { chemicals, emptyContainer, heat, liquidColor, pH, pour, reactions, solids, type Container } from './reactionEngine'
+import { isBalanced } from './formula'
+import { emptyContainer, heat, liquidColor, pH, pour, reactions, solids, type Container } from './reactionEngine'
 
 const pourAll = (...ids: string[]) => {
   let c: Container = emptyContainer()
@@ -97,39 +98,6 @@ describe('reactionEngine', () => {
 
   // Data validation: every reaction must balance atom-for-atom.
   it.each(reactions.filter((r) => !r.noBalance).map((r) => [r.id, r] as const))('%s is balanced', (_, r) => {
-    const count = (side: Record<string, number>) => {
-      const atoms: Record<string, number> = {}
-      for (const [id, coef] of Object.entries(side)) {
-        for (const [el, n] of Object.entries(parseFormula(chemicals[id].formula))) {
-          atoms[el] = (atoms[el] ?? 0) + n * coef
-        }
-      }
-      return atoms
-    }
-    expect(count(r.products)).toEqual(count(r.reactants))
+    expect(isBalanced(r)).toBe(true)
   })
 })
-
-// Handles groups like (NO3)2 and [Fe(SCN)]Cl2, and hydrates like CuSO4*5H2O.
-function parseFormula(f: string): Record<string, number> {
-  const total: Record<string, number> = {}
-  for (const part of f.split('*')) {
-    const [, k, rest] = part.match(/^(\d*)(.*)$/)!
-    for (const [el, n] of Object.entries(parseGroup(rest))) total[el] = (total[el] ?? 0) + n * (k ? Number(k) : 1)
-  }
-  return total
-}
-
-function parseGroup(f: string): Record<string, number> {
-  const stack: Record<string, number>[] = [{}]
-  const re = /([A-Z][a-z]?|[([]|[)\]])(\d*)/g
-  for (const [, tok, num] of f.matchAll(re)) {
-    const n = num ? Number(num) : 1
-    if (tok === '(' || tok === '[') stack.push({})
-    else if (tok === ')' || tok === ']') {
-      const group = stack.pop()!
-      for (const [el, k] of Object.entries(group)) stack.at(-1)![el] = (stack.at(-1)![el] ?? 0) + k * n
-    } else stack.at(-1)![tok] = (stack.at(-1)![tok] ?? 0) + n
-  }
-  return stack[0]
-}
