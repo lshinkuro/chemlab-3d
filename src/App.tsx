@@ -71,7 +71,7 @@ function XpPill() {
 }
 
 const STATION_TITLES: Record<string, string> = {
-  campur: 'Meja Campur', nyala: 'Uji Nyala', baja: 'Tanur Baja', koin: 'Alkimia Koin', karbon: 'Ikatan Karbon', elektrolisis: 'Elektrolisis Air',
+  campur: 'Meja Campur', nyala: 'Uji Nyala', baja: 'Tanur Baja', koin: 'Alkimia Koin', karbon: 'Ikatan Karbon', elektrolisis: 'Elektrolisis Air', minyak: 'Kilang Minyak', air: 'Penjernihan Air', volta: 'Baterai Buah',
 }
 
 function metaFor(page: string, param?: string): [string, string] {
@@ -81,7 +81,7 @@ function metaFor(page: string, param?: string): [string, string] {
   if (prac) return [`Praktikum ${prac.title}`, prac.tujuan]
   switch (page) {
     case 'materi': return ['Materi Kimia SMA Kelas 10–12', '26 bab kimia SMA (Kurikulum Merdeka) dengan simulasi 3D, tokoh ilmuwan, dan kuis acak.']
-    case 'lab': return [param ? `Lab 3D: ${STATION_TITLES[param] ?? 'Stasiun'}` : 'Lab Kimia 3D', 'Laboratorium kimia virtual 3D: campur bahan, uji nyala, tanur baja, ikatan karbon, dan elektrolisis. Aman untuk bereksperimen.']
+    case 'lab': return [param ? `Lab 3D: ${STATION_TITLES[param] ?? 'Stasiun'}` : 'Lab Kimia 3D', 'Laboratorium kimia virtual 3D: campur bahan, uji nyala, tanur baja, kilang minyak, penjernihan air, baterai buah, ikatan karbon, dan elektrolisis. Aman untuk bereksperimen.']
     case 'praktikum': return ['Praktikum Terpandu', 'Praktikum kimia virtual langkah demi langkah, lengkap dengan analisis dan laporan yang bisa dicetak.']
     case 'tabel': return ['Tabel Periodik Interaktif', '118 unsur lengkap dengan konfigurasi elektron, sifat, dan data PubChem.']
     case 'atom': return ['Atom Builder', 'Rakit atom dari proton, neutron, dan elektron. Pelajari isotop dan ion secara interaktif.']
