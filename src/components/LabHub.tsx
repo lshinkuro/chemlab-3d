@@ -12,6 +12,9 @@ const STATIONS = {
   koin: { icon: '🪙', title: 'Alkimia Koin', text: 'Ubah koin tembaga jadi "perak" lalu "emas". Benarkah emas?', tone: 'lemon', page: lazy(() => import('./stations/CoinStation')) },
   karbon: { icon: '💎', title: 'Ikatan Karbon', text: 'Rakit rantai karbon, gugus fungsi, intan, grafit, dan fulerena 3D.', tone: 'grape', page: lazy(() => import('./stations/CarbonStation')) },
   elektrolisis: { icon: '⚡', title: 'Elektrolisis Air', text: 'Pecah air menjadi H₂ dan O₂, lalu uji gasnya.', tone: 'sky', page: lazy(() => import('./stations/ElectrolysisStation')) },
+  minyak: { icon: '🛢️', title: 'Kilang Minyak', text: 'Pisahkan minyak mentah jadi LPG, bensin, solar, sampai aspal, lalu lakukan cracking.', tone: 'orange', page: lazy(() => import('./stations/RefineryStation')) },
+  air: { icon: '💧', title: 'Penjernihan Air', text: 'Ubah air sungai keruh jadi air bersih seperti PDAM: tawas, saringan, kaporit.', tone: 'sky', page: lazy(() => import('./stations/WaterStation')) },
+  volta: { icon: '🍋', title: 'Baterai Buah', text: 'Nyalakan LED dengan lemon atau kentang. Logam mana yang paling kuat?', tone: 'lemon', page: lazy(() => import('./stations/FruitBattery')) },
 } as const
 
 export default function LabHub({ station, sub }: { station?: string; sub?: string }) {
@@ -22,7 +25,12 @@ export default function LabHub({ station, sub }: { station?: string; sub?: strin
     const Page = s.page as ComponentType<{ sub?: string }> // only the mixing bench uses `sub`
     return (
       <Suspense fallback={<p className="page">Menyiapkan stasiun…</p>}>
-        {station !== 'campur' && <a href="/lab" className="back back-bar">{t('← Semua stasiun lab')}</a>}
+        {station !== 'campur' && (
+          <>
+            <a href="/lab" className="back back-bar">{t('← Semua stasiun lab')}</a>
+            <h1 className="sr-only">{t(s.title)}</h1>
+          </>
+        )}
         <Page sub={sub} />
       </Suspense>
     )

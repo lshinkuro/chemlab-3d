@@ -111,3 +111,26 @@ test('balancing water earns XP, starts a streak and counts toward the daily chal
   await page.goto('/')
   await expect(page.getByRole('heading', { name: '1 hari beruntun' })).toBeVisible()
 })
+
+test('refinery: heating separates every fraction, then cracking makes more petrol', async ({ page }) => {
+  await page.goto('/lab/minyak')
+  await page.getByRole('button', { name: /Panaskan minyak mentah/ }).click()
+  await expect(page.getByText('7/7 fraksi')).toBeVisible({ timeout: 15_000 })
+  await page.getByRole('button', { name: /Pecah solar jadi bensin/ }).click()
+  await expect(page.getByRole('heading', { name: 'Cracking (perengkahan)' })).toBeVisible()
+})
+
+test('water treatment: steps unlock in order and end with drinkable readings', async ({ page }) => {
+  await page.goto('/lab/air')
+  await expect(page.getByRole('button', { name: /kaporit/ })).toBeDisabled()
+  for (const step of [/tawas/, /Diamkan/, /saringan/, /kapur/, /kaporit/]) await page.getByRole('button', { name: step }).click()
+  await expect(page.getByText('1 NTU (layak')).toBeVisible()
+})
+
+test('fruit battery: two zinc-copper lemons are not enough for the LED, three are', async ({ page }) => {
+  await page.goto('/lab/volta')
+  await page.getByRole('button', { name: '2', exact: true }).click()
+  await expect(page.getByText('⚫ LED padam')).toBeVisible()
+  await page.getByRole('button', { name: '3', exact: true }).click()
+  await expect(page.getByText('💡 LED menyala')).toBeVisible()
+})

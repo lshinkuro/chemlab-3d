@@ -7,7 +7,7 @@ import { SITE_URL } from '../src/lib/meta'
 const paths = [
   '/', '/materi', '/lab', '/praktikum', '/tabel', '/atom', '/serba-serbi', '/setarakan', '/tentang', '/privasi', '/syarat',
   ...lessons.map((l) => `/materi/${l.slug}`),
-  ...['campur', 'nyala', 'baja', 'koin', 'karbon', 'elektrolisis'].map((s) => `/lab/${s}`),
+  ...['campur', 'nyala', 'baja', 'koin', 'karbon', 'elektrolisis', 'minyak', 'air', 'volta'].map((s) => `/lab/${s}`),
   ...practicums.map((p) => `/praktikum/${p.id}`),
 ]
 const today = new Date().toISOString().slice(0, 10)
