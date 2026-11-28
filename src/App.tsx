@@ -56,7 +56,7 @@ function XpPill() {
   const xp = useProgress((s) => s.xp)
   const { level, title, progress } = levelOf(xp)
   return (
-    <a href="/profil" className="xp-pill" aria-label={`Level ${level} ${title}, ${xp} XP. Buka profil`}>
+    <a href="/profil" className="xp-pill" title={`${title}: buka profil`}>
       <b>Lv {level}</b>
       <span className="xp-bar"><span style={{ width: `${progress}%` }} /></span>
       <small>{xp} XP</small>
@@ -104,6 +104,8 @@ export default function App() {
     }, 50)
     return () => window.clearTimeout(t)
   }, [page, param, sub])
+  // Subscribing re-renders the pages with Supabase content once it arrives, without remounting them
+  // (a remount would wipe a quiz the student is in the middle of).
   const contentVersion = useContent((s) => s.version)
   useEffect(() => void loadContent(), [])
   const active = '/' + (page ?? '')
@@ -129,7 +131,7 @@ export default function App() {
         <XpPill />
         <SettingsPanel />
       </header>
-      <main id="konten" ref={mainRef} tabIndex={-1} key={contentVersion /* re-render pages once Supabase content arrives */}>
+      <main id="konten" ref={mainRef} tabIndex={-1} data-content={contentVersion}>
         <ErrorBoundary key={page + (param ?? '')}>
         <Suspense fallback={<p className="page loading-page">Memuat…</p>}>
         {page === 'materi' && param ? (

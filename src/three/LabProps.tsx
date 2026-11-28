@@ -297,7 +297,7 @@ export default function LabProps() {
       <Erlenmeyer position={[-1.5, 0, -0.6]} color="#38d9a9" />
       <TestTubeRack position={[1.9, 0, -0.9]} />
       <Burner position={[1.5, 0, 1]} />
-      <Professor position={[2.8, 1.08, 0.5]} /> {/* scaled 0.8 so feet rest on the table top */}
+      <Professor position={[2.3, 1.08, 1.1]} /> {/* scaled 0.8 so feet rest on the table top */}
     </>
   )
 }

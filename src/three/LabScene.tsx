@@ -230,7 +230,7 @@ function HotPlate() {
       </mesh>
       <mesh position={[0, 0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[BEAKER_R + 0.1, BEAKER_R + 0.25, 48]} />
-        <meshStandardMaterial color="#5c1a1a" emissive="#ff3b1f" emissiveIntensity={heat * 2.5} />
+        <meshStandardMaterial color={heat > 0 ? '#5c1a1a' : '#495057'} emissive="#ff3b1f" emissiveIntensity={heat * 2.5} />
       </mesh>
       {heat > 0 && <pointLight position={[0, 0.3, 0]} color="#ff6b3d" intensity={heat * 6} distance={3} />}
     </group>

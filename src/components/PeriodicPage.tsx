@@ -134,10 +134,10 @@ export default function PeriodicPage() {
                 className={`pcell ${selected === e.z ? 'selected' : ''} ${matches(e) ? '' : 'dim'}`}
                 style={{ gridRow: e.row + 1, gridColumn: e.col + 1, ['--cat' as string]: COLORS[e.category] }}
                 onClick={() => setSelected(e.z)}
-                aria-label={`${e.z} ${e.name}`}
               >
                 <small>{e.z}</small>
                 <b>{e.symbol}</b>
+                <span className="sr-only">{e.name}</span>
               </button>
             ))}
           </div>

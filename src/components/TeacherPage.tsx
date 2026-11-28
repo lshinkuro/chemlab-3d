@@ -60,7 +60,13 @@ export default function TeacherPage() {
   }, [session])
   useEffect(load, [load])
 
-  if (!hasSupabase) return <p className="page">Mode Guru membutuhkan koneksi ke server.</p>
+  if (!hasSupabase)
+    return (
+      <div className="page">
+        <h1>Mode Guru</h1>
+        <p>Mode Guru membutuhkan koneksi ke server. Coba lagi saat terhubung ke internet.</p>
+      </div>
+    )
   if (!session)
     return (
       <div className="page">
