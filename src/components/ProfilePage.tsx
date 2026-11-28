@@ -1,6 +1,7 @@
 import { lessons } from '../data/lessons'
 import { reactions } from '../engine/reactionEngine'
 import { BADGES, levelOf, useProgress } from '../stores/progressStore'
+import AccountBox from './AccountBox'
 import Equation from './Equation'
 import Mascot from './Mascot'
 
@@ -13,7 +14,7 @@ export default function ProfilePage() {
       <div className="page-head">
         <div>
           <h1>Profil & Buku Reaksi</h1>
-          <p>Progresmu tersimpan otomatis di browser ini.</p>
+          <AccountBox />
         </div>
         <Mascot size={90} say={`Level ${level}, gelar ${title}. ${100 - progress} XP lagi menuju level berikutnya!`} />
       </div>

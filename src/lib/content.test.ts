@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest'
+import { practicums, recipes } from '../data/guides'
+import { lessons } from '../data/lessons'
+import { chemicals, reactions } from '../engine/reactionEngine'
+import { applyRows } from './content'
+import { contentRows } from './contentRows'
+
+// Functions cannot be compared, so practicums/recipes are compared by their visible text.
+const snapshot = () =>
+  JSON.parse(
+    JSON.stringify({
+      chemicals,
+      reactions,
+      lessons,
+      practicums: practicums.map((p) => ({ ...p, steps: p.steps.map((s) => s.text), report: p.report([]) })),
+      recipes: recipes.map((r) => [r.id, r.steps.map((s) => s.text)]),
+    }),
+  )
+
+describe('Supabase round trip', () => {
+  it('reads back exactly the bundled content', () => {
+    const before = snapshot()
+    applyRows(Object.fromEntries(contentRows().map((t) => [t.table, t.rows])))
+    expect(snapshot()).toEqual(before)
+  })
+})

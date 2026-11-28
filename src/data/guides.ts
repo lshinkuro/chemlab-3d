@@ -127,10 +127,10 @@ function goalOf(r: Reaction) {
   return parts.length ? `Kamu akan melihat: ${parts.join(', ')}.` : 'Perhatikan perubahan warnanya.'
 }
 
-const generated: Recipe[] = reactions.map((r) => {
+const fromReaction = (r: Reaction): Recipe => {
   const category = categoryOf(r)
   return { id: r.id, title: r.name, icon: CATEGORY_ICON[category], category, goal: goalOf(r), steps: stepsFor(r).map(toStep), done: (ev, c) => evaluate({ reacted: r.id }, ev, c), reaction: r }
-})
+}
 
 const PINK = '#ff4fa3'
 const custom: Recipe[] = [
@@ -151,7 +151,12 @@ const custom: Recipe[] = [
   },
 ]
 
-export const recipes: Recipe[] = [...generated, ...custom]
+export const recipes: Recipe[] = [...reactions.map(fromReaction), ...custom]
+
+// Content can be replaced at runtime (Supabase); keep the same array object so importers see the update.
+export function rebuildRecipes() {
+  recipes.splice(0, recipes.length, ...reactions.map(fromReaction), ...custom)
+}
 export const RECIPE_CATEGORIES = Object.keys(CATEGORY_ICON)
 
 // ---------- guided practicums ----------

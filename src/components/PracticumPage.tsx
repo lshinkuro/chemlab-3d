@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { practicums, type Practicum } from '../data/guides'
+import { saveReport } from '../lib/sync'
 import { useProgress } from '../stores/progressStore'
 import GuidePanel, { useGuide } from './GuidePanel'
 import { LabBench } from './LabPage'
@@ -72,10 +73,13 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
   const addTo = useProgress((s) => s.addTo)
   const answered = Object.keys(picked).length === p.questions.length
   const score = p.questions.filter((q, i) => picked[i] === q.answer).length
-  useEffect(() => {
-    if (answered) addTo('practicums', p.id, 150)
-  }, [answered, addTo, p.id])
   const rows = p.report(events)
+  useEffect(() => {
+    if (!answered) return
+    addTo('practicums', p.id, 150)
+    void saveReport(p.id, score, rows)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- save once, when the last question is answered
+  }, [answered])
 
   return (
     <div className="page report">

@@ -17,8 +17,8 @@ Setelah migrasi:
 | Data | Lokasi | Jumlah | Catatan migrasi |
 |---|---|---|---|
 | Bab materi + subbab + kuis | `src/data/lessons.ts` | 26 bab, ±90 subbab, ±80 soal | Dipecah ke 3 tabel |
-| Bahan kimia | `src/data/chemicals.json` | 58 | Langsung 1 tabel |
-| Reaksi | `src/data/reactions.json` | 28 | Kolom `jsonb` untuk reaktan, produk, kondisi, efek |
+| Bahan kimia | `src/data/chemicals.json` | 57 | Langsung 1 tabel |
+| Reaksi | `src/data/reactions.json` | 27 | Kolom `jsonb` untuk reaktan, produk, kondisi, efek |
 | Unsur | `src/data/periodic.ts` + `pubchem-elements.json` | 118 | Posisi dan konfigurasi tetap dihitung di kode, data mentah ke tabel |
 | Unsur untuk Atom Builder | `src/data/elements.json` | 20 (isotop stabil) | Digabung ke tabel `elements` (kolom `stable_neutrons`) |
 | Tokoh ilmuwan | `src/data/scientists.ts` | 22 | Kolom `look` berupa `jsonb` |
@@ -157,30 +157,30 @@ Jenis check yang dibutuhkan (cukup untuk 6 praktikum yang ada): `poured`, `total
 - `progressStore` menulis ke Supabase (optimistic) dan tetap menyimpan salinan lokal.
 
 ### 4.4 Env vars (Vite)
-Integrasi Supabase lewat Vercel membuat env var bergaya Next.js (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`). Di `vite.config.ts` diset `envPrefix: ['VITE_', 'NEXT_PUBLIC_SUPABASE_']`. Service role key **tidak pernah** masuk ke kode browser dan hanya dipakai skrip seed.
+Browser memakai `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY` (atau `VITE_SUPABASE_ANON_KEY`). Skrip migrasi/seed memakai `SUPABASE_DB_URL` (connection string Postgres, **tanpa** awalan `VITE_` supaya tidak pernah masuk bundle browser). Untuk deploy di Vercel, kedua variabel `VITE_` juga harus ditambahkan di Project Settings → Environment Variables.
 
 ## 5. Tahapan
 
 ### Fase 1: Persiapan (tanpa mengubah perilaku aplikasi)
-- [ ] `git init` dan commit kondisi sekarang (titik rollback)
+- [x] `git init` dan commit kondisi sekarang (titik rollback `2b7300c`). Migrasi dikerjakan di branch `supabase-migration`.
 - [x] Ubah langkah & laporan praktikum menjadi deklaratif (§4.1): sekarang di `src/data/practicums.json`, ditafsirkan oleh `evaluate()` / `fillTemplate()` di `src/data/guides.ts`. Test `guides.test.ts` tetap hijau.
 
 ### Fase 2: Provisioning
-- [ ] `vercel link` (buat project Vercel `chemlab-3d`)
-- [ ] `vercel integration add supabase` (paket gratis)
-- [ ] `vercel env pull --yes` → `.env.local`
-- [ ] Pasang Supabase CLI, jalankan migrasi skema §3 + RLS
+- [x] `vercel link` (project `lshinkuros-projects/chemlab-3d`)
+- [x] ~~`vercel integration add supabase`~~ → diganti project Supabase milik sendiri. Env `VITE_SUPABASE_URL` + `VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY` di `.env` (di-ignore git). Koneksi teruji.
+- [x] Buat tabel: `npm run db:migrate` (butuh `SUPABASE_DB_URL`) **atau** tempel `supabase/migrations/0001_init.sql` di SQL Editor. Sudah diuji di Postgres lokal (PGlite), dan file ini aman dijalankan ulang. Skema + RLS siap di `supabase/migrations/0001_init.sql` (dijalankan lewat `scripts/db.ts`, tanpa perlu Supabase CLI)
 
 ### Fase 3: Seed konten
-- [ ] Skrip `scripts/seed.ts`: membaca data TS/JSON sekarang lalu `upsert` ke Supabase (service role key, hanya di lokal)
-- [ ] Test validasi berjalan terhadap data dari DB: setiap reaksi setara, setiap jawaban kuis valid, setiap persamaan bisa dirender
-- [ ] Bandingkan jumlah baris DB dengan data lokal (26 / 58 / 28 / 118 / 22 / 6)
+- [x] Isi data: `npm run db:seed` **atau** tempel `supabase/seed.sql` (hasil `npm run db:sql`) di SQL Editor. Sudah diuji, dan aman dijalankan ulang. Ia membaca data TS/JSON sekarang lalu `upsert` lewat koneksi Postgres langsung (hanya di lokal).
+- [x] Test round trip `src/lib/content.test.ts`: data → baris DB → dibaca aplikasi = persis sama dengan data bawaan
+- [x] Bandingkan jumlah baris DB dengan data lokal (26 / 57 / 27 / 118 / 22 / 6): semua cocok. RLS teruji: anon tidak bisa menulis konten, membaca profil, atau memanggil `award()`.
 
 ### Fase 4: Aplikasi membaca dari Supabase
-- [ ] Mesin reaksi menerima data lewat `setContent()`, dan resep Meja Campur dihitung ulang setelah konten dimuat
-- [ ] `contentStore` + fallback offline
-- [ ] Login + halaman profil tersinkron + penggabungan progres lokal
-- [ ] Laporan praktikum tersimpan di `practicum_results`
+- [x] `src/lib/content.ts`: memuat 8 tabel dari Supabase, mengganti data bawaan, dan menghitung ulang resep Meja Campur. Reaksi yang merujuk bahan tak dikenal dilewati.
+- [x] Fallback: data bawaan, lalu salinan terakhir di `localStorage` kalau Supabase tidak terjangkau
+- [x] Login magic link + sinkron progres (`src/lib/sync.ts`, `AccountBox`): progres lokal dikirim saat login, total XP diambil dari server, progres lokal dihapus saat keluar (laptop bersama)
+- [x] Laporan praktikum tersimpan di `practicum_results` (jika login)
+- [ ] Supabase → Authentication → URL Configuration: tambahkan `http://localhost:5173` dan domain Vercel ke Redirect URLs
 - [ ] Deploy preview ke Vercel, uji di HP dan laptop
 
 ### Fase 5: Materi lebih lengkap (setelah DB jalan)
