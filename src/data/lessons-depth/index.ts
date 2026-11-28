@@ -1,0 +1,13 @@
+import type { Lesson, Question, Section } from '../lessons'
+import { KELAS_10_A } from './kelas10a'
+import { KELAS_10_B } from './kelas10b'
+import { KELAS_10_C } from './kelas10c'
+import { NEW_KELAS_10 } from './kelas10-baru'
+
+export type Depth = Record<string, { sections?: Section[]; quiz: Question[] }>
+
+// Deeper material per chapter (concepts, worked examples, summary, glossary, more questions), one file per batch.
+export const DEPTH: Depth = { ...KELAS_10_A, ...KELAS_10_B, ...KELAS_10_C }
+
+// Chapters added for Kurikulum Merdeka topics that the original 26 did not cover.
+export const NEW_CHAPTERS: Lesson[] = NEW_KELAS_10

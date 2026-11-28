@@ -54,6 +54,7 @@ const UI: Record<string, string> = {
   'Kurangi gerakan (matikan animasi & guncangan kamera)': 'Reduce motion (turn off animations & camera shake)', 'Efek suara': 'Sound effects',
   'Tampilkan tutorial lagi': 'Show the tutorial again', 'Pilih "Rendah" jika lab terasa patah-patah di HP atau laptop sekolah.': 'Choose "Low" if the lab stutters on a phone or school laptop.',
   Lewati: 'Skip', Lanjut: 'Next',
+  'Lihat pembahasan': 'Show solution', Rangkuman: 'Summary', Glosarium: 'Glossary',
   Foto: 'Photo', 'Foto sampel': 'Sample of', 'Gambar ilustrasi': 'Illustration',
   'Unsur sintetis: hanya beberapa atom yang pernah dibuat, jadi tidak ada fotonya.': 'Synthetic element: only a few atoms have ever been made, so there is no photo.',
   'Belum ada foto berlisensi bebas untuk unsur ini.': 'No freely licensed photo of this element yet.',

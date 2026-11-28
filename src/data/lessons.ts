@@ -1,4 +1,7 @@
-export type Section = { title: string; text: string[]; ce?: string[] }
+// kind: 'contoh' = worked example (text[0] is the problem, the rest are solution steps, hidden until opened),
+// 'rangkuman' = summary bullets, 'glosarium' = "Term: definition" lines. Default is a concept section.
+export type SectionKind = 'contoh' | 'rangkuman' | 'glosarium'
+export type Section = { title: string; text: string[]; ce?: string[]; kind?: SectionKind }
 export type Question = { q: string; options: string[]; answer: number; why: string }
 export type Lesson = {
   slug: string
@@ -15,6 +18,7 @@ export type Lesson = {
   reviewedAt?: string
 }
 
+import { DEPTH, NEW_CHAPTERS } from './lessons-depth'
 import { EXTRA } from './lessons-extra'
 
 const base: Lesson[] = [
@@ -726,9 +730,13 @@ const base: Lesson[] = [
   },
 ]
 
-// Chapters plus the extra subchapters and question bank from lessons-extra.ts.
-export const lessons: Lesson[] = base.map((l) => ({
+const KIND_ORDER = { undefined: 0, contoh: 1, rangkuman: 2, glosarium: 3 } as Record<string, number>
+const byKind = (a: Section, b: Section) => KIND_ORDER[String(a.kind)] - KIND_ORDER[String(b.kind)]
+
+// Chapters plus extra subchapters, worked examples and question bank from lessons-extra.ts and lessons-depth/*.
+// Concept sections come first, then worked examples, summary and glossary.
+export const lessons: Lesson[] = [...base, ...NEW_CHAPTERS].map((l) => ({
   ...l,
-  sections: [...l.sections, ...(EXTRA[l.slug]?.sections ?? [])],
-  quiz: [...l.quiz, ...(EXTRA[l.slug]?.quiz ?? [])],
+  sections: [...l.sections, ...(EXTRA[l.slug]?.sections ?? []), ...(DEPTH[l.slug]?.sections ?? [])].sort(byKind),
+  quiz: [...l.quiz, ...(EXTRA[l.slug]?.quiz ?? []), ...(DEPTH[l.slug]?.quiz ?? [])],
 }))

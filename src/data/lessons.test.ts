@@ -7,13 +7,25 @@ import { scientists } from './scientists'
 
 describe('lesson content', () => {
   it('has 26 chapters with a question bank of at least 10, valid answers and known scientists', () => {
-    expect(lessons.map((l) => l.no)).toEqual(Array.from({ length: 26 }, (_, i) => i + 1))
+    expect(lessons.map((l) => l.no)).toEqual(Array.from({ length: lessons.length }, (_, i) => i + 1))
+    expect(lessons.length).toBeGreaterThanOrEqual(29)
     for (const l of lessons) {
       expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(10)
       expect(new Set(l.quiz.map((q) => q.q)).size, `${l.slug} duplicate question`).toBe(l.quiz.length)
       for (const q of l.quiz) expect(new Set(q.options).size, q.q).toBe(q.options.length)
       for (const q of l.quiz) expect(q.options[q.answer]).toBeDefined()
       for (const id of l.scientists ?? []) expect(scientists[id]).toBeDefined()
+    }
+  })
+
+  it('kelas 10 chapters are complete: 20+ questions, worked examples, summary, glossary', () => {
+    for (const l of lessons.filter((x) => x.kelas === 10)) {
+      expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(20)
+      expect(l.sections.filter((s) => s.kind === 'contoh').length, `${l.slug} worked examples`).toBeGreaterThanOrEqual(2)
+      expect(l.sections.some((s) => s.kind === 'rangkuman'), `${l.slug} summary`).toBe(true)
+      expect(l.sections.some((s) => s.kind === 'glosarium'), `${l.slug} glossary`).toBe(true)
+      for (const s of l.sections.filter((x) => x.kind === 'glosarium')) for (const line of s.text) expect(line, l.slug).toMatch(/^[^:]+: .+/)
+      for (const s of l.sections.filter((x) => x.kind === 'contoh')) expect(s.text.length, s.title).toBeGreaterThanOrEqual(2)
     }
   })
 
