@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CATEGORY_LABEL, electronConfig, periodic, shellsOf, type Category, type PeriodicElement } from '../data/periodic'
 import { useNames, useT } from '../lib/i18n'
+import Photo, { elementPhoto } from './Photo'
 
 const COLORS: Record<Category, string> = {
   alkali: '#ff6b6b', 'alkali-tanah': '#ffa94d', transisi: '#ffe066', 'pasca-transisi': '#a9e34b', metaloid: '#38d9a9',
@@ -46,6 +47,11 @@ function ElementCard({ el }: { el: PeriodicElement }) {
       <div className="ec-symbol">{el.symbol}</div>
       <h2>{names.element(el.z, el.name)}</h2>
       <span className="ec-cat">{CATEGORY_LABEL[el.category]}</span>
+      {elementPhoto(el.z) ? (
+        <Photo photo={elementPhoto(el.z)!} alt={`${t('Foto sampel')} ${names.element(el.z, el.name)}`} className="ec-photo" />
+      ) : (
+        <p className="hint">{t(el.z >= 95 ? 'Unsur sintetis: hanya beberapa atom yang pernah dibuat, jadi tidak ada fotonya.' : 'Belum ada foto berlisensi bebas untuk unsur ini.')}</p>
+      )}
       <BohrMini z={el.z} />
       <dl>
         <dt>{t('Golongan')}</dt>

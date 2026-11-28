@@ -13,7 +13,8 @@
     "db:seed": "tsx --env-file=.env scripts/db.ts seed",
     "db:sql": "tsx scripts/db.ts sql",
     "test:e2e": "playwright test",
-    "prebuild": "tsx scripts/sitemap.ts"
+    "prebuild": "tsx scripts/sitemap.ts",
+    "photos": "tsx scripts/fetch-photos.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

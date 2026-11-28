@@ -89,3 +89,12 @@ test('no page-level horizontal scroll on key pages', async ({ page }) => {
     expect(overflow, path).toBeLessThanOrEqual(1)
   }
 })
+
+test('element cards and chapters show attributed photos', async ({ page }) => {
+  await page.goto('/tabel')
+  const card = page.locator('.element-card')
+  await expect(card.locator('img')).toHaveAttribute('src', /wikimedia\.org/)
+  await expect(card.locator('figcaption')).toContainText('Wikimedia Commons')
+  await page.goto('/materi/koloid')
+  await expect(page.locator('.lesson-photo figcaption a').first()).toHaveAttribute('href', /wikimedia|wikipedia/)
+})
