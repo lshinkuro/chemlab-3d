@@ -25,6 +25,7 @@ const AboutPage = lazy(() => import('./components/InfoPages').then((m) => ({ def
 const PrivacyPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.PrivacyPage })))
 const TeacherPage = lazy(() => import('./components/TeacherPage'))
 const EditorPage = lazy(() => import('./components/EditorPage'))
+const DetectivePage = lazy(() => import('./components/DetectivePage'))
 const BalanceGame = lazy(() => import('./components/BalanceGame'))
 const TriviaPage = lazy(() => import('./components/TriviaPage'))
 const TermsPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.TermsPage })))
@@ -85,6 +86,7 @@ function metaFor(page: string, param?: string): [string, string] {
     case 'praktikum': return ['Praktikum Terpandu', 'Praktikum kimia virtual langkah demi langkah, lengkap dengan analisis dan laporan yang bisa dicetak.']
     case 'tabel': return ['Tabel Periodik Interaktif', '118 unsur lengkap dengan konfigurasi elektron, sifat, dan data PubChem.']
     case 'atom': return ['Atom Builder', 'Rakit atom dari proton, neutron, dan elektron. Pelajari isotop dan ion secara interaktif.']
+    case 'detektif': return ['Detektif Kimia', 'Pecahkan misteri sehari-hari dengan uji kimia: tahu berformalin, madu oplosan, ikan mati di sungai, dan emas palsu.']
     case 'setarakan': return ['Game Setarakan Reaksi', 'Latihan menyetarakan persamaan reaksi kimia: atur koefisien sampai jumlah atom kiri dan kanan sama.']
     case 'serba-serbi': return ['Serba-serbi Kimia', 'Sejarah kimia, fakta unik, campuran seru, trik sehari-hari, dan ide usaha dari bahan kimia sederhana.']
     case 'profil': return ['Profil & Buku Reaksi', 'XP, badge, dan koleksi reaksi yang sudah kamu temukan.']
@@ -157,6 +159,8 @@ export default function App() {
           <ProfilePage />
         ) : page === 'tabel' ? (
           <PeriodicPage />
+        ) : page === 'detektif' ? (
+          <DetectivePage id={param} />
         ) : page === 'setarakan' ? (
           <BalanceGame />
         ) : page === 'serba-serbi' ? (

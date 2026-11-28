@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const PAGES = ['/', '/materi', '/materi/atom-unsur', '/lab', '/lab/campur', '/lab/nyala', '/lab/minyak', '/lab/air', '/lab/volta', '/praktikum', '/praktikum/titrasi', '/tabel', '/serba-serbi', '/setarakan', '/profil', '/tentang', '/privasi', '/guru']
+const PAGES = ['/', '/materi', '/materi/atom-unsur', '/lab', '/lab/campur', '/lab/nyala', '/lab/minyak', '/lab/air', '/lab/volta', '/praktikum', '/praktikum/titrasi', '/tabel', '/serba-serbi', '/setarakan', '/detektif', '/detektif/tahu', '/profil', '/tentang', '/privasi', '/guru']
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('chemlab-settings', JSON.stringify({ state: { tutorialSeen: true, sound: false }, version: 0 })))

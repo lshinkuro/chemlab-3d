@@ -15,6 +15,7 @@ export const CHALLENGES: { text: string; href: string; done: (today: Activity[])
   { text: 'Selesaikan satu tantangan Atom Builder', href: '/atom', done: (d) => d.includes('atom') },
   { text: 'Selesaikan dua kuis bab', href: '/materi', done: (d) => count(d, 'quiz') >= 2 },
   { text: 'Selesaikan satu praktikum terpandu', href: '/praktikum', done: (d) => d.includes('practicums') },
+  { text: 'Pecahkan satu kasus Detektif Kimia', href: '/detektif', done: (d) => d.includes('case') },
 ]
 
 export const dayNumber = (date: string) => Math.floor(Date.parse(date + 'T00:00:00Z') / 86_400_000)

@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { lessons } from '../data/lessons'
 import { quizSize } from '../lib/quiz'
+import { CASES } from '../data/cases'
 import { challengeFor, DAILY_XP } from '../data/daily'
 
 export type ProgressData = {
@@ -21,7 +22,7 @@ export type ProgressData = {
 }
 
 // Today's actions (kinds, repeated), only kept for the current day: drives the daily challenge.
-export type Activity = 'reaction' | 'quiz' | 'balance' | 'flames' | 'stations' | 'molecules' | 'practicums' | 'atom'
+export type Activity = 'reaction' | 'quiz' | 'balance' | 'flames' | 'stations' | 'molecules' | 'practicums' | 'atom' | 'case'
 export const today = () => new Date().toLocaleDateString('sv') // local YYYY-MM-DD
 
 export function streakOf(days: string[], now = today()) {
@@ -47,6 +48,7 @@ export const BADGES: { id: string; icon: string; name: string; how: string; earn
   { id: 'arsitek-atom', icon: '⚛️', name: 'Arsitek Atom', how: 'Selesaikan semua tantangan Atom Builder', earned: (p) => p.atomChallenges.length >= 4 },
   { id: 'penyeimbang', icon: '⚖️', name: 'Ahli Setara', how: 'Setarakan 10 persamaan reaksi', earned: (p) => p.balanced.length >= 10 },
   { id: 'rajin', icon: '🔥', name: 'Rajin Banget', how: 'Belajar 7 hari berturut-turut', earned: (p) => streakOf(p.days) >= 7 },
+  { id: 'detektif', icon: '🕵️', name: 'Detektif Ulung', how: 'Pecahkan semua kasus Detektif Kimia', earned: (p) => CASES.every((c) => p.stations.includes(`kasus-${c.id}`)) },
   { id: 'kutu-buku', icon: '🧠', name: 'Kutu Buku', how: 'Dapat nilai sempurna di 5 kuis bab', earned: (p) => lessons.filter((l) => p.quizBest[l.slug] === quizSize(l.quiz)).length >= 5 },
 ]
 
