@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useLab } from '../stores/labStore'
+import { useVoice } from '../lib/voice'
 
 // Decorative lab furniture. Low-poly primitives only, so no model downloads are needed.
 
@@ -186,11 +187,15 @@ function Burner({ position }: { position: [number, number, number] }) {
   )
 }
 
-// 3D Prof. Atom: wild white hair, round glasses, lab coat. Hops when something is poured, jumps higher on explosions.
+// 3D Prof. Atom: wild white hair, round glasses, lab coat. Hops when something is poured, jumps higher on explosions,
+// and while narrating moves his mouth and gestures towards the beaker.
 function Professor({ position }: { position: [number, number, number] }) {
   const { effectTick, effects } = useLab()
   const group = useRef<THREE.Group>(null!)
   const armL = useRef<THREE.Group>(null!)
+  const armR = useRef<THREE.Group>(null!)
+  const mouth = useRef<THREE.Mesh>(null!)
+  const head = useRef<THREE.Group>(null!)
   const hop = useRef({ start: -10, height: 0 })
 
   useEffect(() => {
@@ -204,6 +209,13 @@ function Professor({ position }: { position: [number, number, number] }) {
     group.current.position.y = position[1] + y
     group.current.rotation.y = -0.5 + Math.sin(clock.elapsedTime * 0.8) * 0.1
     armL.current.rotation.z = 2.4 + Math.sin(clock.elapsedTime * 3) * 0.25 // waving
+    const talk = useVoice.getState().speaking
+    const e = clock.elapsedTime
+    mouth.current.scale.y = talk ? 0.3 + Math.abs(Math.sin(e * 14) * Math.sin(e * 5.3)) * 1.4 : 0.3
+    head.current.rotation.x = talk ? Math.sin(e * 4) * 0.06 : 0
+    // right arm lifts forward, towards the beaker, while explaining
+    const goal = talk ? -1.2 + Math.sin(e * 2.5) * 0.2 : 0
+    armR.current.rotation.x += (goal - armR.current.rotation.x) * 0.1
   })
 
   const skin = '#f6c9a0'
@@ -244,14 +256,18 @@ function Professor({ position }: { position: [number, number, number] }) {
           <meshStandardMaterial color={skin} />
         </mesh>
       </group>
-      <group position={[0.38, 0.3, 0]} rotation={[0, 0, 0.3]}>
+      <group ref={armR} position={[0.38, 0.3, 0]} rotation={[0, 0, 0.3]}>
         <mesh position={[0, -0.3, 0]}>
           <capsuleGeometry args={[0.08, 0.45, 4, 8]} />
           <meshStandardMaterial color="#ffffff" />
         </mesh>
       </group>
       {/* head */}
-      <group position={[0, 0.75, 0]}>
+      <group ref={head} position={[0, 0.75, 0]}>
+        <mesh ref={mouth} position={[0, -0.18, 0.3]} scale={[1, 0.3, 0.5]}>
+          <sphereGeometry args={[0.07, 12, 12]} />
+          <meshStandardMaterial color="#7a2a2a" />
+        </mesh>
         <mesh castShadow>
           <sphereGeometry args={[0.33, 24, 24]} />
           <meshStandardMaterial color={skin} />

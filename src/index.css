@@ -435,3 +435,7 @@ dd { margin: 0; font-weight: 800; }
 .settings .check { margin-bottom: 0.6rem; }
 .scene-buttons { position: absolute; top: 0.7rem; right: 0.7rem; display: flex; gap: 0.3rem; z-index: 2; }
 .scene-buttons button { padding: 0.15rem 0.55rem; font-size: 1.05rem; line-height: 1.3; }
+.mascot.talking .scientist { animation: talk-bob 0.5s ease-in-out infinite alternate; }
+@keyframes talk-bob { to { transform: translateY(-3px) rotate(-2deg); } }
+.bubble .replay { all: unset; cursor: pointer; margin-left: 0.4rem; font-size: 1rem; vertical-align: middle; }
+.bubble .replay:focus-visible { outline: 3px solid var(--orange); border-radius: 6px; }

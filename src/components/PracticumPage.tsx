@@ -6,6 +6,7 @@ import { useProgress } from '../stores/progressStore'
 import GuidePanel, { useGuide } from './GuidePanel'
 import { LabBench } from './LabPage'
 import Mascot from './Mascot'
+import { canSpeak, speak } from '../lib/voice'
 import { useNames, useT } from '../lib/i18n'
 
 function PracticumList() {
@@ -69,7 +70,10 @@ function Briefing({ p, start }: { p: Practicum; start: () => void }) {
           <ol>{p.steps.map((s, i) => <li key={i}>{s.text}</li>)}</ol>
         </section>
       </div>
-      <button className="btn btn-orange start" onClick={start}>{t('Mulai praktikum')}</button>
+      <div className="report-actions">
+        {canSpeak && <button className="btn" onClick={() => speak(`${p.title}. Tujuan: ${p.tujuan} ${p.teori}`)}>{t('🔊 Dengarkan penjelasan')}</button>}
+        <button className="btn btn-orange start" onClick={start}>{t('Mulai praktikum')}</button>
+      </div>
     </div>
   )
 }

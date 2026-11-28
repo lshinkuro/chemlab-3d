@@ -97,7 +97,7 @@ export default function CoinStation() {
         </StationCanvas>
       </section>
       <aside className="panel info" aria-live="polite">
-        <Mascot size={80} say={stage === STAGES.length - 1 ? 'Ternyata bukan emas! Tapi kimianya nyata dan seru, kan?' : s.title} />
+        <Mascot size={80} speak say={stage === STAGES.length - 1 ? 'Ternyata bukan emas! Tapi kimianya nyata dan seru, kan?' : s.title} />
         <div className="reaction">
           <h3>{s.title}</h3>
           {s.ce && <Equation ce={s.ce} />}
