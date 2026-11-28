@@ -25,6 +25,7 @@ const AboutPage = lazy(() => import('./components/InfoPages').then((m) => ({ def
 const PrivacyPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.PrivacyPage })))
 const TeacherPage = lazy(() => import('./components/TeacherPage'))
 const EditorPage = lazy(() => import('./components/EditorPage'))
+const TriviaPage = lazy(() => import('./components/TriviaPage'))
 const TermsPage = lazy(() => import('./components/InfoPages').then((m) => ({ default: m.TermsPage })))
 
 const NAV = [
@@ -34,6 +35,7 @@ const NAV = [
   { href: '/praktikum', label: 'Praktikum', icon: '🥼' },
   { href: '/tabel', label: 'Tabel Periodik', icon: '🗂️' },
   { href: '/atom', label: 'Atom Builder', icon: '⚛️' },
+  { href: '/serba-serbi', label: 'Serba-serbi', icon: '🤯' },
 ]
 
 function useRoute() {
@@ -80,6 +82,7 @@ function metaFor(page: string, param?: string): [string, string] {
     case 'praktikum': return ['Praktikum Terpandu', 'Praktikum kimia virtual langkah demi langkah, lengkap dengan analisis dan laporan yang bisa dicetak.']
     case 'tabel': return ['Tabel Periodik Interaktif', '118 unsur lengkap dengan konfigurasi elektron, sifat, dan data PubChem.']
     case 'atom': return ['Atom Builder', 'Rakit atom dari proton, neutron, dan elektron. Pelajari isotop dan ion secara interaktif.']
+    case 'serba-serbi': return ['Serba-serbi Kimia', 'Sejarah kimia, fakta unik, campuran seru, trik sehari-hari, dan ide usaha dari bahan kimia sederhana.']
     case 'profil': return ['Profil & Buku Reaksi', 'XP, badge, dan koleksi reaksi yang sudah kamu temukan.']
     case 'guru': return ['Mode Guru', 'Buat kelas, bagikan kode, dan pantau XP, kuis, praktikum, serta kenaikan skor siswa.']
     case 'editor': return ['Editor Konten', 'Kelola reaksi, soal kuis, dan status review materi.']
@@ -150,6 +153,8 @@ export default function App() {
           <ProfilePage />
         ) : page === 'tabel' ? (
           <PeriodicPage />
+        ) : page === 'serba-serbi' ? (
+          <TriviaPage />
         ) : page === 'atom' ? (
           <AtomBuilder />
         ) : page === 'guru' ? (

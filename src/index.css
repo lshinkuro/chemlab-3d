@@ -68,9 +68,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .brand { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.6rem; text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
 .brand-flask { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--lemon); font-size: 1.2rem; }
-.topbar nav { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.topbar nav { display: flex; gap: 0.2rem; flex-wrap: wrap; }
 .topbar nav a {
-  text-decoration: none; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; border: 2px solid transparent; white-space: nowrap;
+  text-decoration: none; font-weight: 700; padding: 0.35rem 0.6rem; border-radius: 999px; border: 2px solid transparent; white-space: nowrap;
 }
 .topbar nav a:hover { border-color: rgba(255, 255, 255, 0.4); }
 .topbar nav a[aria-current='page'] { background: var(--mint); color: var(--ink); border-color: var(--mint); }
@@ -444,3 +444,22 @@ dd { margin: 0; font-weight: 800; }
   .reader-progress { flex-basis: 100%; }
   .reader-toc { flex: 1; max-width: none; }
 }
+
+/* ---------- serba-serbi ---------- */
+.trivia-bar { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.trivia-bar .seg button { min-height: 32px; }
+.trivia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+.trivia-card { --cat: var(--grape); background: var(--card); border: var(--line); border-top: 8px solid var(--cat); border-radius: 18px; padding: 0.9rem 1rem; box-shadow: var(--pop-sm); min-width: 0; }
+.trivia-card.cat-fakta { --cat: var(--sky); }
+.trivia-card.cat-campuran { --cat: var(--mint); }
+.trivia-card.cat-trik { --cat: var(--lemon); }
+.trivia-card.cat-bisnis { --cat: var(--orange); }
+.trivia-card header { display: flex; align-items: center; gap: 0.6rem; }
+.trivia-card h3 { flex: 1; margin: 0; font-size: 1.05rem; line-height: 1.25; }
+.trivia-card p { margin: 0.6rem 0 0; }
+.trivia-emoji { font-size: 1.8rem; }
+.trivia-card .replay { all: unset; cursor: pointer; font-size: 1.1rem; min-width: 32px; min-height: 32px; display: grid; place-items: center; border-radius: 8px; }
+.trivia-card .replay:focus-visible { outline: 3px solid var(--orange); }
+.trivia-ce { overflow-x: auto; }
+.trivia-safety { background: #fff1e6; border-left: 4px solid var(--orange); border-radius: 8px; padding: 0.4rem 0.6rem; font-size: 0.9rem; color: #7a3a00; }
+.trivia-card.featured { margin-bottom: 1.4rem; font-size: 1.05rem; background: #fff8d6; animation: slide-in 0.4s ease; }

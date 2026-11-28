@@ -82,7 +82,7 @@ test('English: language switch translates the interface and names', async ({ pag
 })
 
 test('no page-level horizontal scroll on key pages', async ({ page }) => {
-  for (const path of ['/', '/materi/atom-unsur', '/lab/campur', '/tabel', '/praktikum/titrasi', '/profil']) {
+  for (const path of ['/', '/materi/atom-unsur', '/lab/campur', '/tabel', '/serba-serbi', '/praktikum/titrasi', '/profil']) {
     await page.goto(path)
     await page.locator('main h1').first().waitFor()
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
