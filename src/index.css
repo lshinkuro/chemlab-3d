@@ -306,6 +306,11 @@ dd { margin: 0; font-weight: 800; }
 .rarity-card.rarity-epic:not(.locked) { background: #f8f0fc; }
 .rarity-card.locked { border-style: dashed; color: var(--muted); }
 .danger { background: #ffe3e3; }
+.account { display: flex; flex-direction: column; gap: 0.5rem; max-width: 560px; }
+.account > span { font-weight: 600; }
+.account-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.account .search { flex: 1; min-width: 0; }
+.account .why.wrong { background: #ffe3e3; color: var(--ink); }
 
 @media print {
   .topbar, .disclaimer, .report-actions, .toast, .back { display: none !important; }

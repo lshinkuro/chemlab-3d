@@ -7,6 +7,7 @@ import MateriPage from './components/MateriPage'
 import PeriodicPage from './components/PeriodicPage'
 import PracticumPage from './components/PracticumPage'
 import ProfilePage from './components/ProfilePage'
+import { loadContent, useContent } from './lib/content'
 import { levelOf, useProgress } from './stores/progressStore'
 
 const NAV = [
@@ -58,6 +59,8 @@ function XpPill() {
 
 export default function App() {
   const [page, param, sub] = useRoute()
+  const contentVersion = useContent((s) => s.version)
+  useEffect(() => void loadContent(), [])
   const active = '#/' + (page ?? '')
   return (
     <div className="app">
@@ -74,7 +77,7 @@ export default function App() {
         </nav>
         <XpPill />
       </header>
-      <main>
+      <main key={contentVersion /* re-render pages once Supabase content arrives */}>
         {page === 'materi' && param ? (
           <LessonView slug={param} />
         ) : page === 'materi' ? (
