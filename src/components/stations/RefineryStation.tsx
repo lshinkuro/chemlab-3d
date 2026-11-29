@@ -19,6 +19,7 @@ const FRACTIONS = [
 ] as const
 type Fraction = (typeof FRACTIONS)[number]
 
+const ROOM_T = 25 // heating always starts from room temperature (restart resets it)
 const MAX_T = 400
 const COL_H = 5
 const trayY = (i: number) => COL_H - 0.5 - i * ((COL_H - 0.9) / (FRACTIONS.length - 1))
@@ -132,7 +133,7 @@ function Refinery({ temp, heating, levels, picked }: { temp: number; heating: bo
 }
 
 export default function RefineryStation() {
-  const [temp, setTemp] = useState(25)
+  const [temp, setTemp] = useState(ROOM_T)
   const [lit, setLit] = useState(false)
   const [cracked, setCracked] = useState(false)
   const [picked, setPicked] = useState<Fraction | null>(null)
@@ -143,7 +144,9 @@ export default function RefineryStation() {
 
   useEffect(() => {
     if (!heating) return
-    const t = window.setInterval(() => setTemp((c) => Math.min(MAX_T, c + 15)), 220)
+    // temperature follows the clock (±68 °C/s), so slow devices that skip timer ticks still heat at the same pace
+    const start = performance.now()
+    const t = window.setInterval(() => setTemp(Math.min(MAX_T, Math.round(ROOM_T + ((performance.now() - start) / 1000) * 68))), 100)
     return () => window.clearInterval(t)
   }, [heating])
 
@@ -177,7 +180,7 @@ export default function RefineryStation() {
     addTo('stations', 'minyak', 50)
   }
   const restart = () => {
-    setTemp(25)
+    setTemp(ROOM_T)
     setLit(false)
     setCracked(false)
     setPicked(null)
@@ -196,7 +199,7 @@ export default function RefineryStation() {
       <aside className="panel shelf">
         <h2>1. Distilasi bertingkat</h2>
         <p className="hint">Suhu tungku: <b>{temp} °C</b></p>
-        <button className={`btn-orange ${temp === 25 ? 'glow' : ''}`} disabled={heating || done} onClick={heat}>🔥 Panaskan minyak mentah</button>
+        <button className={`btn-orange ${temp === ROOM_T ? 'glow' : ''}`} disabled={heating || done} onClick={heat}>🔥 Panaskan minyak mentah</button>
         <h3>Fraksi (klik untuk info)</h3>
         {FRACTIONS.map((f) => (
           <button key={f.id} className="reagent" aria-pressed={picked?.id === f.id} onClick={() => (sfx.click(), setPicked(f))}>
