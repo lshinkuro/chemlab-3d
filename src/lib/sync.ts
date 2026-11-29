@@ -6,7 +6,8 @@ import { supabase, supabaseReady } from './supabase'
 // Mirrors local progress to Supabase while signed in. XP itself is always computed server-side
 // (award / submit_quiz RPCs), the client only reports what the student did.
 
-export const useAuth = create<{ session: Session | null; syncing: boolean }>(() => ({ session: null, syncing: false }))
+// role: null while unknown or signed out; 'student' | 'teacher' | 'editor' once the profile is read.
+export const useAuth = create<{ session: Session | null; syncing: boolean; role: string | null }>(() => ({ session: null, syncing: false, role: null }))
 
 const KINDS = ['flames', 'stations', 'molecules', 'atomChallenges', 'practicums', 'balanced', 'days', 'dailyDone'] as const
 const EMPTY: ProgressData = { xp: 0, discovered: [], quizBest: {}, pretest: {}, flames: [], practicums: [], stations: [], atomChallenges: [], molecules: [], badges: [], balanced: [], days: [], dailyDone: [] }
@@ -72,6 +73,9 @@ export async function startSync() {
   if (!db) return
   db.auth.onAuthStateChange((event, session) => {
     useAuth.setState({ session })
+    if (!session) useAuth.setState({ role: null })
+    else if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')
+      void db.from('profiles').select('role').single().then(({ data }) => useAuth.setState({ role: (data?.role as string) ?? 'student' }))
     if (event === 'SIGNED_OUT') useProgress.getState().reset() // shared school laptops: don't leave progress behind
     if (session && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
       useAuth.setState({ syncing: true })
