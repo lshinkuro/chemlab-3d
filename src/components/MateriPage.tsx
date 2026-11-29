@@ -8,7 +8,7 @@ const LEVELS: Record<'sma' | 'kuliah', { label: string; groups: readonly number[
   kuliah: { label: 'Kuliah', groups: Object.keys(COURSES).map(Number) },
 }
 type Level = keyof typeof LEVELS
-const TONE: Record<number, string> = { 10: 'mint', 11: 'grape', 12: 'orange', 13: 'sky', 14: 'lemon' }
+const TONE: Record<number, string> = { 10: 'mint', 11: 'grape', 12: 'orange', 13: 'sky', 14: 'lemon', 15: 'mint' }
 
 export default function MateriPage() {
   const t = useT()
@@ -28,10 +28,10 @@ export default function MateriPage() {
           <p>
             {level === 'sma'
               ? `${count('sma')} ${t('bab dari kelas 10 sampai 12. Setiap bab berisi pembuka, konsep, contoh soal, rangkuman, glosarium, dan kuis.')}`
-              : `${count('kuliah')} ${t('bab tingkat kuliah: Kimia Dasar dan Kimia Organik.')}`}
+              : `${count('kuliah')} ${t('bab tingkat kuliah: Kimia Dasar, Kimia Organik, dan Kimia Analitik.')}`}
           </p>
         </div>
-        <Mascot say={level === 'sma' ? 'Mulai dari bab 3 kalau kamu baru kenal kimia. Semua hal dibangun dari atom!' : 'Mulai dari Kimia Dasar, lalu lanjut ke Kimia Organik. Kerjakan contoh soalnya dulu sebelum kuis!'} size={90} />
+        <Mascot say={level === 'sma' ? 'Mulai dari bab 3 kalau kamu baru kenal kimia. Semua hal dibangun dari atom!' : 'Mulai dari Kimia Dasar, lalu lanjut ke Kimia Organik atau Kimia Analitik. Kerjakan contoh soalnya dulu sebelum kuis!'} size={90} />
       </div>
       <div className="seg level-switch" role="group" aria-label={t('Jenjang')}>
         {(Object.keys(LEVELS) as Level[]).map((l) => (

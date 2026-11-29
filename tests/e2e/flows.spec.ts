@@ -190,3 +190,10 @@ test('university track: organic chemistry chapters are numbered KO', async ({ pa
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Stereokimia')
   await expect(page.getByText(/KO 4 · Kuliah: Kimia Organik/)).toBeVisible()
 })
+
+test('university track: analytical chemistry chapters are numbered KA', async ({ page }) => {
+  await page.goto('/materi?jenjang=kuliah')
+  await page.getByRole('link', { name: /KA 8/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Spektrofotometri UV-Vis')
+  await expect(page.getByText(/KA 8 · Kuliah: Kimia Analitik/)).toBeVisible()
+})
