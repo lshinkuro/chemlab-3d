@@ -161,3 +161,15 @@ test('particle simulation: products form over time and heat shifts the NO₂ equ
   await page.getByRole('button', { name: /Kesetimbangan/ }).click()
   await expect(page.getByText(/NO₂ \d+%/)).toBeVisible()
 })
+
+test('detective: gather evidence, a wrong accusation costs stars, the right one closes the case', async ({ page }) => {
+  await page.goto('/detektif/tahu')
+  await page.getByRole('button', { name: /Mulai menyelidiki/ }).click()
+  await page.getByRole('group', { name: 'Sampel' }).getByRole('button', { name: 'Tahu Bu Ani' }).click()
+  await page.getByRole('button', { name: /Pereaksi Schiff/ }).click()
+  await expect(page.getByText('positif aldehid').first()).toBeVisible()
+  await expect(page.getByText('Sisa jatah uji: 5')).toBeVisible()
+  await page.locator('.case-options').getByRole('button', { name: 'Tahu Pak Joko' }).click()
+  await page.locator('.case-options').getByRole('button', { name: 'Tahu Bu Ani' }).click()
+  await expect(page.getByRole('heading', { name: /⭐☆☆ Kasus ditutup!/ })).toBeVisible()
+})

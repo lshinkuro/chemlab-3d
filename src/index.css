@@ -509,3 +509,18 @@ dd { margin: 0; font-weight: 800; }
 .sim-graph svg { width: 100%; height: auto; display: block; }
 .sim-graph figcaption { font-size: 0.85rem; margin-top: 0.3rem; }
 .legend-line { display: inline-block; width: 16px; height: 4px; border-radius: 2px; vertical-align: middle; }
+
+/* ---------- detektif ---------- */
+.case-brief { max-width: 720px; }
+.case-brief h1 { margin: 0.2rem 0 1rem; }
+.case-place { color: var(--muted); font-weight: 700; margin: 1rem 0 0; }
+.case-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.case-meta span { background: var(--card); border: var(--line); border-radius: 999px; padding: 0.25rem 0.8rem; font-weight: 700; font-size: 0.9rem; }
+.case-samples { display: grid; width: 100%; }
+.case-samples button { min-height: 40px; font-size: 0.9rem; }
+.case-samples button + button { border-left: 0; border-top: 2px solid var(--ink); }
+.case-notes { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; }
+.case-notes li + li { margin-top: 0.3rem; }
+.case-options { grid-template-columns: 1fr; }
+.case-solved { border-color: var(--mint); }
+.case-options .option:disabled:not(.right) { opacity: 0.6; }

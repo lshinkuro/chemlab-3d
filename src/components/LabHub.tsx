@@ -53,6 +53,11 @@ export default function LabHub({ station, sub }: { station?: string; sub?: strin
             <p>{st.text}</p>
           </a>
         ))}
+        <a href="/detektif" className="feature tone-grape">
+          <span className="feature-icon" aria-hidden>🕵️</span>
+          <h2>{t('Detektif Kimia')}</h2>
+          <p>Pecahkan misteri: tahu berformalin, madu oplosan, ikan mati di sungai, dan emas palsu.</p>
+        </a>
         <a href="/praktikum" className="feature tone-white">
           <span className="feature-icon" aria-hidden>🥼</span>
           <h2>{t('Praktikum Terpandu')}</h2>
