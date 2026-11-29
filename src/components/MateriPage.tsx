@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { chapterNo, KULIAH, lessons } from '../data/lessons'
+import { chapterNo, COURSES, isKuliah, lessons } from '../data/lessons'
 import Mascot from './Mascot'
 import { useNames, useT } from '../lib/i18n'
 
-const LEVELS = {
+const LEVELS: Record<'sma' | 'kuliah', { label: string; groups: readonly number[] }> = {
   sma: { label: 'SMA', groups: [10, 11, 12] },
-  kuliah: { label: 'Kuliah', groups: [KULIAH] },
-} as const
+  kuliah: { label: 'Kuliah', groups: Object.keys(COURSES).map(Number) },
+}
 type Level = keyof typeof LEVELS
-const TONE: Record<number, string> = { 10: 'mint', 11: 'grape', 12: 'orange', [KULIAH]: 'sky' }
+const TONE: Record<number, string> = { 10: 'mint', 11: 'grape', 12: 'orange', 13: 'sky', 14: 'lemon' }
 
 export default function MateriPage() {
   const t = useT()
@@ -19,7 +19,7 @@ export default function MateriPage() {
     setLevel(l)
     history.replaceState(null, '', l === 'kuliah' ? '/materi?jenjang=kuliah' : '/materi')
   }
-  const count = (l: Level) => lessons.filter((x) => (LEVELS[l].groups as readonly number[]).includes(x.kelas)).length
+  const count = (l: Level) => lessons.filter((x) => LEVELS[l].groups.includes(x.kelas)).length
   return (
     <div className="page">
       <div className="page-head">
@@ -28,10 +28,10 @@ export default function MateriPage() {
           <p>
             {level === 'sma'
               ? `${count('sma')} ${t('bab dari kelas 10 sampai 12. Setiap bab berisi pembuka, konsep, contoh soal, rangkuman, glosarium, dan kuis.')}`
-              : `${count('kuliah')} ${t('bab Kimia Dasar tahun pertama kuliah, jembatan dari kimia SMA ke kimia universitas.')}`}
+              : `${count('kuliah')} ${t('bab tingkat kuliah: Kimia Dasar dan Kimia Organik.')}`}
           </p>
         </div>
-        <Mascot say={level === 'sma' ? 'Mulai dari bab 3 kalau kamu baru kenal kimia. Semua hal dibangun dari atom!' : 'Kimia Dasar memakai lebih banyak matematika. Kerjakan contoh soalnya dulu sebelum kuis!'} size={90} />
+        <Mascot say={level === 'sma' ? 'Mulai dari bab 3 kalau kamu baru kenal kimia. Semua hal dibangun dari atom!' : 'Mulai dari Kimia Dasar, lalu lanjut ke Kimia Organik. Kerjakan contoh soalnya dulu sebelum kuis!'} size={90} />
       </div>
       <div className="seg level-switch" role="group" aria-label={t('Jenjang')}>
         {(Object.keys(LEVELS) as Level[]).map((l) => (
@@ -42,7 +42,7 @@ export default function MateriPage() {
       </div>
       {LEVELS[level].groups.map((k) => (
         <section key={k} className="kelas">
-          <h2 className={`kelas-title tone-${TONE[k]}`}>{k === KULIAH ? t('Kimia Dasar') : `${t('Kelas')} ${k}`}</h2>
+          <h2 className={`kelas-title tone-${TONE[k]}`}>{isKuliah(k) ? `${COURSES[k].code} · ${t(COURSES[k].name)}` : `${t('Kelas')} ${k}`}</h2>
           <ol className="chapters">
             {lessons
               .filter((l) => l.kelas === k)
@@ -50,7 +50,7 @@ export default function MateriPage() {
                 <li key={l.slug}>
                   <a href={`/materi/${l.slug}`} className="chapter">
                     <span className="chapter-emoji" aria-hidden>{l.emoji}</span>
-                    <span className="chapter-no">{k === KULIAH ? chapterNo(l) : `${t('Bab')} ${l.no}`}</span>
+                    <span className="chapter-no">{isKuliah(k) ? chapterNo(l) : `${t('Bab')} ${l.no}`}</span>
                     <b>{names.lesson(l.slug, l.title)}</b>
                     <small>{l.sections.length} {t('subbab')} · {t('bank soal')} {l.quiz.length}</small>
                   </a>

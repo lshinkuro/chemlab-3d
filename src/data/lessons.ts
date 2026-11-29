@@ -6,7 +6,7 @@ export type Question = { q: string; options: string[]; answer: number; why: stri
 export type Lesson = {
   slug: string
   no: number
-  kelas: 10 | 11 | 12 | 13 // 13 = kuliah, Kimia Dasar (first-year university)
+  kelas: 10 | 11 | 12 | 13 | 14 // 13–14 = university courses, see COURSES
   title: string
   emoji: string
   hook: string
@@ -741,7 +741,14 @@ export const lessons: Lesson[] = [...base, ...NEW_CHAPTERS].map((l) => ({
   quiz: [...l.quiz, ...(EXTRA[l.slug]?.quiz ?? []), ...(DEPTH[l.slug]?.quiz ?? [])],
 }))
 
-export const KULIAH = 13
-const firstKuliah = Math.min(...lessons.filter((l) => l.kelas === KULIAH).map((l) => l.no))
-// University chapters are numbered KD 1, KD 2… instead of continuing the school chapter numbers.
-export const chapterNo = (l: Pick<Lesson, 'no' | 'kelas'>) => (l.kelas === KULIAH ? `KD ${l.no - firstKuliah + 1}` : String(l.no))
+// University courses, one kelas value each above the school grades 10–12.
+export const COURSES: Record<number, { code: string; name: string }> = {
+  13: { code: 'KD', name: 'Kimia Dasar' },
+  14: { code: 'KO', name: 'Kimia Organik' },
+}
+export const isKuliah = (kelas: number) => kelas in COURSES
+const firstNo = (kelas: number) => Math.min(...lessons.filter((l) => l.kelas === kelas).map((l) => l.no))
+const FIRST = Object.fromEntries(Object.keys(COURSES).map((k) => [k, firstNo(Number(k))]))
+// University chapters are numbered per course (KD 1, KO 1, …) instead of continuing the school chapter numbers.
+export const chapterNo = (l: Pick<Lesson, 'no' | 'kelas'>) =>
+  isKuliah(l.kelas) ? `${COURSES[l.kelas].code} ${l.no - FIRST[l.kelas] + 1}` : String(l.no)

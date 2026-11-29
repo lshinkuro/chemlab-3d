@@ -1,7 +1,7 @@
 import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { describe, expect, it } from 'vitest'
-import { chapterNo, KULIAH, lessons } from './lessons'
+import { chapterNo, COURSES, lessons } from './lessons'
 import reactions from './reactions.json'
 import { scientists } from './scientists'
 
@@ -29,11 +29,14 @@ describe('lesson content', () => {
     }
   })
 
-  it('numbers the university chapters KD 1, KD 2, … after the school chapters', () => {
-    const kd = lessons.filter((l) => l.kelas === KULIAH)
-    expect(kd.length).toBeGreaterThanOrEqual(12)
-    expect(kd.map(chapterNo)).toEqual(kd.map((_, i) => `KD ${i + 1}`))
-    expect(Math.min(...kd.map((l) => l.no))).toBeGreaterThan(Math.max(...lessons.filter((l) => l.kelas !== KULIAH).map((l) => l.no)))
+  it('numbers each university course from 1 (KD 1…, KO 1…) after the school chapters', () => {
+    const school = Math.max(...lessons.filter((l) => !(l.kelas in COURSES)).map((l) => l.no))
+    for (const [kelas, c] of Object.entries(COURSES)) {
+      const ch = lessons.filter((l) => l.kelas === Number(kelas))
+      expect(ch.length, c.code).toBeGreaterThanOrEqual(12)
+      expect(ch.map(chapterNo)).toEqual(ch.map((_, i) => `${c.code} ${i + 1}`))
+      expect(Math.min(...ch.map((l) => l.no))).toBeGreaterThan(school)
+    }
   })
 
   it('renders every equation with mhchem', () => {
