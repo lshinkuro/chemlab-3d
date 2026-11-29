@@ -1,120 +1,67 @@
-import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef, useState } from 'react'
-import * as THREE from 'three'
+import { useState } from 'react'
 import { useProgress } from '../../stores/progressStore'
 import { sfx, useHum } from '../../lib/sound'
+import FlameRig from '../../three/FlameRig'
 import StationCanvas from '../../three/StationCanvas'
 import Equation from '../Equation'
 import Mascot from '../Mascot'
 
 const SAMPLES = [
-  { id: 'Li', salt: 'LiCl', name: 'Litium', color: '#ff2a55', label: 'merah krimson', use: 'Kembang api merah tua' },
-  { id: 'Na', salt: 'NaCl', name: 'Natrium', color: '#ffb300', label: 'kuning terang', use: 'Lampu jalan kuning (lampu natrium)' },
-  { id: 'K', salt: 'KCl', name: 'Kalium', color: '#c77dff', label: 'ungu muda (lila)', use: 'Biasanya dilihat lewat kaca kobalt biru agar kuning Na tidak menutupinya' },
-  { id: 'Ca', salt: 'CaCl2', name: 'Kalsium', color: '#ff6a1a', label: 'jingga kemerahan (merah bata)', use: 'Kembang api jingga' },
-  { id: 'Sr', salt: 'SrCl2', name: 'Stronsium', color: '#ff1a1a', label: 'merah tua', use: 'Suar darurat merah & kembang api' },
-  { id: 'Ba', salt: 'BaCl2', name: 'Barium', color: '#9dff4a', label: 'hijau apel', use: 'Kembang api hijau' },
-  { id: 'Cu', salt: 'CuCl2', name: 'Tembaga', color: '#14e3b0', label: 'hijau kebiruan', use: 'Kembang api biru-hijau' },
-  { id: 'Mg', salt: 'pita Mg', name: 'Magnesium (dibakar)', color: '#ffffff', label: 'putih menyilaukan', use: 'Flare, kilat foto zaman dulu, kembang api putih' },
+  { id: 'Li', salt: 'LiCl', name: 'Litium', color: '#ff2a55', label: 'merah krimson', use: 'Kembang api merah tua', crystal: '#f8f9fa', lines: [610.4, 670.8] },
+  { id: 'Na', salt: 'NaCl', name: 'Natrium', color: '#ffb300', label: 'kuning terang', use: 'Lampu jalan kuning (lampu natrium)', crystal: '#ffffff', lines: [589.0, 589.6] },
+  { id: 'K', salt: 'KCl', name: 'Kalium', color: '#c77dff', label: 'ungu muda (lila)', use: 'Biasanya dilihat lewat kaca kobalt biru agar kuning Na tidak menutupinya', crystal: '#f8f9fa', lines: [404.4, 766.5, 769.9] },
+  { id: 'Ca', salt: 'CaCl2', name: 'Kalsium', color: '#ff6a1a', label: 'jingga kemerahan (merah bata)', use: 'Kembang api jingga', crystal: '#ffffff', lines: [422.7, 554, 622] },
+  { id: 'Sr', salt: 'SrCl2', name: 'Stronsium', color: '#ff1a1a', label: 'merah tua', use: 'Suar darurat merah & kembang api', crystal: '#f8f9fa', lines: [460.7, 606, 650, 662, 682] },
+  { id: 'Ba', salt: 'BaCl2', name: 'Barium', color: '#9dff4a', label: 'hijau apel', use: 'Kembang api hijau', crystal: '#ffffff', lines: [513, 524, 553.5] },
+  { id: 'Cu', salt: 'CuCl2', name: 'Tembaga', color: '#14e3b0', label: 'hijau kebiruan', use: 'Kembang api biru-hijau', crystal: '#2b8a6e', lines: [427, 436, 444, 510.5, 515.3, 521.8] },
+  { id: 'Mg', salt: 'pita Mg', name: 'Magnesium (dibakar)', color: '#ffffff', label: 'putih menyilaukan', use: 'Flare, kilat foto zaman dulu, kembang api putih', crystal: '#c9ced6', lines: [518.4], continuous: true },
 ]
-type Sample = (typeof SAMPLES)[number]
+type Sample = (typeof SAMPLES)[number] & { continuous?: boolean }
 
-function Burner({ sample, testing }: { sample: Sample | null; testing: boolean }) {
-  const outer = useRef<THREE.Mesh>(null!)
-  const inner = useRef<THREE.Mesh>(null!)
-  const light = useRef<THREE.PointLight>(null!)
-  const wire = useRef<THREE.Group>(null!)
-  const outerMat = useRef<THREE.MeshBasicMaterial>(null!)
-  const target = useMemo(() => new THREE.Color(), [])
-
-  useFrame(({ clock }, dt) => {
-    const t = clock.elapsedTime
-    const big = testing && sample ? (sample.id === 'Mg' ? 1.9 : 1.35) : 1
-    target.set(testing && sample ? sample.color : '#6fa8ff')
-    outerMat.current.color.lerp(target, Math.min(1, dt * 6))
-    light.current.color.lerp(target, Math.min(1, dt * 6))
-    light.current.intensity = (testing && sample?.id === 'Mg' ? 40 : testing ? 14 : 4) * (1 + Math.sin(t * 25) * 0.08)
-    outer.current.scale.set(big, big * (1 + Math.sin(t * 17) * 0.07), big)
-    inner.current.scale.set(1, 1 + Math.sin(t * 23) * 0.05, 1)
-    // wire loop swings into the flame while testing
-    const goal = testing ? 0 : -1.2
-    wire.current.position.x += (goal - wire.current.position.x) * Math.min(1, dt * 5)
-  })
-
-  return (
-    <group>
-      <mesh position={[0, 0.06, 0]} castShadow>
-        <cylinderGeometry args={[0.45, 0.5, 0.12, 32]} />
-        <meshStandardMaterial color="#495057" />
-      </mesh>
-      <mesh position={[0, 0.7, 0]}>
-        <cylinderGeometry args={[0.1, 0.12, 1.2, 20]} />
-        <meshStandardMaterial color="#adb5bd" metalness={0.7} roughness={0.25} />
-      </mesh>
-      <mesh position={[0.3, 0.3, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.04, 0.04, 0.5, 12]} />
-        <meshStandardMaterial color="#e03131" />
-      </mesh>
-      <mesh ref={outer} position={[0, 1.75, 0]}>
-        <coneGeometry args={[0.24, 1.0, 24, 1, true]} />
-        <meshBasicMaterial ref={outerMat} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh ref={inner} position={[0, 1.55, 0]}>
-        <coneGeometry args={[0.1, 0.45, 20, 1, true]} />
-        <meshBasicMaterial color="#3d6bff" transparent opacity={0.9} blending={THREE.AdditiveBlending} depthWrite={false} />
-      </mesh>
-      <pointLight ref={light} position={[0, 1.9, 0.3]} distance={7} />
-      {/* nichrome wire loop on a glass rod */}
-      <group ref={wire} position={[-1.2, 1.7, 0]}>
-        <mesh position={[-0.8, 0.3, 0]} rotation={[0, 0, Math.PI / 2.6]}>
-          <cylinderGeometry args={[0.035, 0.035, 1.6, 10]} />
-          <meshPhysicalMaterial transmission={0.8} roughness={0.1} />
-        </mesh>
-        <mesh>
-          <torusGeometry args={[0.08, 0.015, 8, 20]} />
-          <meshStandardMaterial color={testing ? '#ffb38a' : '#ced4da'} emissive={testing ? '#ff6b3d' : '#000'} emissiveIntensity={testing ? 1.5 : 0} />
-        </mesh>
-      </group>
-    </group>
-  )
+// Rough wavelength (nm) to RGB for drawing emission lines.
+function wavelengthColor(nm: number) {
+  const [r, g, b] =
+    nm < 440 ? [(440 - nm) / 60, 0, 1] : nm < 490 ? [0, (nm - 440) / 50, 1] : nm < 510 ? [0, 1, (510 - nm) / 20]
+      : nm < 580 ? [(nm - 510) / 70, 1, 0] : nm < 645 ? [1, (645 - nm) / 65, 0] : [1, 0, 0]
+  const fade = nm < 420 ? 0.3 + (0.7 * (nm - 380)) / 40 : nm > 700 ? 0.3 + (0.7 * (780 - nm)) / 80 : 1
+  return `rgb(${[r, g, b].map((c) => Math.round(255 * c * fade)).join(',')})`
 }
 
-function SaltDishes({ pick }: { pick: (s: Sample) => void }) {
+// The salt's emission spectrum: bright lines at the wavelengths its excited electrons give off.
+function Spectrum({ sample }: { sample: Sample }) {
+  const x = (nm: number) => ((nm - 380) / 400) * 280
   return (
-    <group position={[0, 0, 1.4]}>
-      {SAMPLES.map((s, i) => (
-        <group key={s.id} position={[-2.8 + i * 0.8, 0, 0]} onClick={(e) => (e.stopPropagation(), pick(s))}>
-          <mesh position={[0, 0.06, 0]}>
-            <cylinderGeometry args={[0.3, 0.25, 0.12, 24]} />
-            <meshStandardMaterial color="#f8f9fa" />
-          </mesh>
-          <mesh position={[0, 0.13, 0]}>
-            <sphereGeometry args={[0.18, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshStandardMaterial color={s.id === 'Cu' ? '#5fb9a5' : s.id === 'Mg' ? '#c9ced6' : '#ffffff'} roughness={1} />
-          </mesh>
-        </group>
-      ))}
-    </group>
+    <figure className="spectrum">
+      <svg viewBox="0 0 280 46" role="img" aria-label={`Spektrum emisi ${sample.name}: garis di ${sample.lines.join(', ')} nm`}>
+        <defs>
+          <linearGradient id="vis">
+            {[380, 440, 490, 510, 580, 645, 780].map((nm) => <stop key={nm} offset={(nm - 380) / 400} stopColor={wavelengthColor(nm)} />)}
+          </linearGradient>
+        </defs>
+        <rect width="280" height="34" fill="#0b0b14" />
+        <rect width="280" height="34" fill="url(#vis)" opacity={sample.continuous ? 0.85 : 0.08} />
+        {sample.lines.map((nm) => <rect key={nm} x={x(nm) - 1} width="2.5" height="34" fill={wavelengthColor(nm)} />)}
+        {[400, 500, 600, 700].map((nm) => <text key={nm} x={x(nm)} y="44" fontSize="8" textAnchor="middle" fill="currentColor">{nm}</text>)}
+      </svg>
+      <figcaption>Spektrum emisi (nm){sample.continuous ? ': MgO berpijar memberi cahaya putih kontinu.' : ': tiap unsur punya garis khas, seperti sidik jari.'}</figcaption>
+    </figure>
   )
 }
 
 export default function FlameTest() {
   const [sample, setSample] = useState<Sample | null>(null)
-  const [testing, setTesting] = useState(false)
   const addTo = useProgress((s) => s.addTo)
   const tested = useProgress((s) => s.flames)
 
-  const timer = useRef(0)
+  const [testAt, setTestAt] = useState(-1e9)
   useHum('hiss')
 
   const test = (s: Sample) => {
     setSample(s)
-    setTesting(true)
+    setTestAt(performance.now())
     sfx.whoosh()
     if (s.id === 'Mg') sfx.sizzle()
     addTo('flames', s.id, 15)
-    window.clearTimeout(timer.current) // a new test restarts the 3.5 s burn
-    timer.current = window.setTimeout(() => setTesting(false), 3500)
   }
 
   return (
@@ -134,9 +81,8 @@ export default function FlameTest() {
       </aside>
 
       <section className="scene" aria-label="Pembakar Bunsen 3D">
-        <StationCanvas camera={[0, 2.4, 5.2]} target={[0, 1.2, 0]} bg="#2b2766">
-          <Burner sample={sample} testing={testing} />
-          <SaltDishes pick={test} />
+        <StationCanvas camera={[0.3, 3.3, 7.6]} target={[0, 1.2, 0.5]} bg="#2b2766">
+          <FlameRig samples={SAMPLES} sample={sample} testAt={testAt} pick={(s) => test(s as Sample)} />
         </StationCanvas>
         <div className="toolbar">
           <span>🌈 Diuji: {tested.length}/{SAMPLES.length}</span>
@@ -154,6 +100,7 @@ export default function FlameTest() {
             <h3>{sample.name}</h3>
             <p>Warna nyala: <b>{sample.label}</b> <span className="swatch" style={{ background: sample.color }} /></p>
             <p>Dipakai untuk: {sample.use}</p>
+            <Spectrum sample={sample} />
             {sample.id === 'Mg' && <Equation ce="2Mg(s) + O2(g) -> 2MgO(s)" />}
           </div>
         )}

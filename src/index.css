@@ -524,3 +524,8 @@ dd { margin: 0; font-weight: 800; }
 .case-options { grid-template-columns: 1fr; }
 .case-solved { border-color: var(--mint); }
 .case-options .option:disabled:not(.right) { opacity: 0.6; }
+
+/* ---------- flame test spectrum ---------- */
+.spectrum { margin: 0.5rem 0 0; }
+.spectrum svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+.spectrum figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
