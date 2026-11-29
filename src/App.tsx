@@ -12,6 +12,7 @@ import { usePath } from './lib/router'
 import { sfx } from './lib/sound'
 import { levelOf, streakOf, useProgress } from './stores/progressStore'
 import { useLang, useT } from './lib/i18n'
+import { useAuth } from './lib/sync'
 
 // Each page is its own chunk so the first visit downloads only what it shows.
 const AtomBuilder = lazy(() => import('./components/AtomBuilder'))
@@ -123,6 +124,7 @@ export default function App() {
   useEffect(() => void loadContent(), [])
   const active = '/' + (page ?? '')
   const [menuOpen, setMenuOpen] = useState(false)
+  const isEditor = useAuth((s) => s.role === 'editor')
   useEffect(() => setMenuOpen(false), [page, param, sub]) // close the phone menu after navigating
   return (
     <div className="app">
@@ -140,6 +142,11 @@ export default function App() {
               <span aria-hidden>{n.icon}</span> {t(n.label)}
             </a>
           ))}
+          {isEditor && (
+            <a href="/editor" aria-current={active === '/editor' ? 'page' : undefined}>
+              <span aria-hidden>✏️</span> {t('Editor')}
+            </a>
+          )}
         </nav>
         <XpPill />
         <SettingsPanel />

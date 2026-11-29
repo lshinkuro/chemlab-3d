@@ -7,10 +7,11 @@ import { reactions, type Reaction } from '../engine/reactionEngine'
 import { loadContent } from '../lib/content'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/sync'
+import { LessonEditor, QuizEditor, TriviaEditor } from './ContentEditors'
 import Equation from './Equation'
 
 // Content team only (profiles.role = 'editor'); RLS enforces the same rule on the server.
-type Tab = 'reaksi' | 'soal' | 'review' | 'error'
+type Tab = 'materi' | 'soal' | 'serba-serbi' | 'reaksi' | 'review' | 'error'
 
 const renders = (ce: string) => !katex.renderToString(`\\ce{${ce}}`, { throwOnError: false, strict: 'ignore' }).includes('katex-error')
 
@@ -71,44 +72,6 @@ function ReactionEditor() {
   )
 }
 
-function QuestionEditor() {
-  const [slug, setSlug] = useState(lessons[0].slug)
-  const [q, setQ] = useState('')
-  const [options, setOptions] = useState(['', '', '', ''])
-  const [why, setWhy] = useState('')
-  const [msg, setMsg] = useState('')
-  const lesson = lessons.find((l) => l.slug === slug)!
-  const valid = q.trim() && options.every((o) => o.trim()) && new Set(options.map((o) => o.trim())).size === 4
-  const add = async () => {
-    const { data } = await supabase!.from('quiz_questions').select('position').eq('lesson_slug', slug).order('position', { ascending: false }).limit(1)
-    const position = ((data?.[0]?.position as number | undefined) ?? -1) + 1
-    const { error } = await supabase!.from('quiz_questions').insert({ lesson_slug: slug, position, q: q.trim(), options: options.map((o) => o.trim()), answer: 0, why: why.trim() })
-    setMsg(error ? `Gagal: ${error.message}` : 'Soal ditambahkan ✅')
-    if (!error) (setQ(''), setOptions(['', '', '', '']), setWhy(''), void loadContent())
-  }
-  return (
-    <div className="editor-grid">
-      <label className="range">
-        Bab
-        <select value={slug} onChange={(e) => setSlug(e.target.value)}>
-          {lessons.map((l) => <option key={l.slug} value={l.slug}>Bab {l.no}: {l.title} ({l.quiz.length} soal)</option>)}
-        </select>
-      </label>
-      <label className="range">Pertanyaan<textarea rows={2} value={q} onChange={(e) => setQ(e.target.value)} /></label>
-      {options.map((o, i) => (
-        <label key={i} className="range">
-          {i === 0 ? 'Jawaban BENAR (urutan diacak saat kuis)' : `Pengecoh ${i}`}
-          <input className="search" value={o} onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))} />
-        </label>
-      ))}
-      <label className="range">Penjelasan<textarea rows={2} value={why} onChange={(e) => setWhy(e.target.value)} /></label>
-      <button className="btn-orange" disabled={!valid} onClick={() => void add()}>Tambah soal ke {lesson.title}</button>
-      {!valid && <p className="hint">Isi pertanyaan dan 4 pilihan yang berbeda.</p>}
-      {msg && <p className="hint">{msg}</p>}
-    </div>
-  )
-}
-
 function ReviewEditor() {
   const [slug, setSlug] = useState(lessons[0].slug)
   const [name, setName] = useState('')
@@ -161,11 +124,8 @@ function ErrorLog() {
 
 export default function EditorPage() {
   const session = useAuth((s) => s.session)
-  const [role, setRole] = useState<string | null>(null)
-  const [tab, setTab] = useState<Tab>('reaksi')
-  useEffect(() => {
-    if (session) supabase?.from('profiles').select('role').single().then(({ data }) => setRole((data?.role as string) ?? 'student'))
-  }, [session])
+  const role = useAuth((s) => s.role)
+  const [tab, setTab] = useState<Tab>('materi')
 
   if (!session) return <div className="page"><h1>Editor Konten</h1><p>Masuk dulu lewat <a href="/profil">Profil</a>.</p></div>
   if (role === null) return <p className="page">Memeriksa akses…</p>
@@ -181,12 +141,12 @@ export default function EditorPage() {
     <div className="page">
       <h1>Editor Konten</h1>
       <div className="seg" role="tablist" aria-label="Bagian editor">
-        {([['reaksi', 'Reaksi'], ['soal', 'Soal kuis'], ['review', 'Review bab'], ['error', 'Log error']] as [Tab, string][]).map(([t, label]) => (
+        {([['materi', '📚 Materi'], ['soal', '📝 Soal kuis'], ['serba-serbi', '🤯 Serba-serbi'], ['reaksi', '🧪 Reaksi'], ['review', '✅ Review bab'], ['error', '🐞 Log error']] as [Tab, string][]).map(([t, label]) => (
           <button key={t} role="tab" aria-selected={tab === t} aria-pressed={tab === t} onClick={() => setTab(t)}>{label}</button>
         ))}
       </div>
       <section className="concept editor">
-        {tab === 'reaksi' ? <ReactionEditor /> : tab === 'soal' ? <QuestionEditor /> : tab === 'review' ? <ReviewEditor /> : <ErrorLog />}
+        {tab === 'materi' ? <LessonEditor /> : tab === 'soal' ? <QuizEditor /> : tab === 'serba-serbi' ? <TriviaEditor /> : tab === 'reaksi' ? <ReactionEditor /> : tab === 'review' ? <ReviewEditor /> : <ErrorLog />}
       </section>
     </div>
   )

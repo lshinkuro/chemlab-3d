@@ -533,3 +533,19 @@ dd { margin: 0; font-weight: 800; }
 /* ---------- materi level switch ---------- */
 .level-switch { margin-bottom: 1.4rem; }
 .level-switch button { font-size: 1rem; padding: 0.45rem 1rem; min-height: 40px; }
+
+/* ---------- content editors ---------- */
+.editor-grid { max-width: 860px; }
+.editor-grid h2 { margin: 0.8rem 0 0; }
+.editor-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end; }
+.editor-grow { flex: 1 1 240px; }
+.editor-emoji { flex: 0 0 5.5rem; }
+.editor-card { border: var(--line); border-radius: 16px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; background: var(--card); min-width: 0; }
+.editor-card legend { font-weight: 800; padding: 0 0.4rem; }
+.editor-card small { color: var(--muted); font-weight: 400; }
+.editor-option { display: flex; gap: 0.5rem; align-items: center; }
+.editor-option input[type='radio'] { width: 1.3rem; height: 1.3rem; accent-color: var(--mint); }
+.editor-option button { padding: 0.3rem 0.6rem; }
+.editor-preview { background: var(--paper); border-radius: 10px; padding: 0.4rem 0.7rem; overflow-x: auto; }
+.editor-save { position: sticky; bottom: 0; background: var(--card); border-top: var(--line); padding: 0.7rem 0; z-index: 1; }
+.editor-save ul { margin: 0 0 0.5rem; padding-left: 1.2rem; }
