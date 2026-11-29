@@ -1,7 +1,7 @@
 import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { describe, expect, it } from 'vitest'
-import { lessons } from './lessons'
+import { chapterNo, KULIAH, lessons } from './lessons'
 import reactions from './reactions.json'
 import { scientists } from './scientists'
 
@@ -27,6 +27,13 @@ describe('lesson content', () => {
       for (const s of l.sections.filter((x) => x.kind === 'glosarium')) for (const line of s.text) expect(line, l.slug).toMatch(/^[^:]+: .+/)
       for (const s of l.sections.filter((x) => x.kind === 'contoh')) expect(s.text.length, s.title).toBeGreaterThanOrEqual(2)
     }
+  })
+
+  it('numbers the university chapters KD 1, KD 2, … after the school chapters', () => {
+    const kd = lessons.filter((l) => l.kelas === KULIAH)
+    expect(kd.length).toBeGreaterThanOrEqual(12)
+    expect(kd.map(chapterNo)).toEqual(kd.map((_, i) => `KD ${i + 1}`))
+    expect(Math.min(...kd.map((l) => l.no))).toBeGreaterThan(Math.max(...lessons.filter((l) => l.kelas !== KULIAH).map((l) => l.no)))
   })
 
   it('renders every equation with mhchem', () => {

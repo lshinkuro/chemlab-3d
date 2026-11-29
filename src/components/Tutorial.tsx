@@ -8,7 +8,7 @@ const STEPS = [
     en: ['Welcome to ChemLab!', "I'm Prof. Atom. Here you can experiment with chemistry safely, with no fear of a wrong mix."] },
   { title: 'Lab 3D', text: 'Pilih percobaan di menu "Mau bikin apa?", lalu ikuti langkah yang menyala kuning. Mau bebas? Pilih Mode bebas.',
     en: ['3D Lab', 'Pick an experiment from "What shall we make today?" and follow the steps glowing yellow. Prefer freedom? Choose Free mode.'] },
-  { title: 'Materi & kuis', text: '26 bab kimia SMA. Mulai dengan pre-test singkat, baca materinya, lalu kerjakan kuis. Soalnya diacak setiap kali.',
+  { title: 'Materi & kuis', text: 'Bab kimia SMA sampai Kimia Dasar kuliah. Mulai dengan pre-test singkat, baca materinya, lalu kerjakan kuis. Soalnya diacak setiap kali.',
     en: ['Lessons & quizzes', '26 high-school chemistry chapters. Start with a quick pre-check, read, then take the quiz. Questions are shuffled every time.'] },
   { title: 'Kumpulkan XP & badge', text: 'Setiap reaksi baru, kuis, dan praktikum memberi XP. Masuk lewat Profil supaya progresmu tersimpan di semua perangkat.',
     en: ['Collect XP & badges', 'Every new reaction, quiz and practical earns XP. Sign in from Profile to keep your progress on every device.'] },

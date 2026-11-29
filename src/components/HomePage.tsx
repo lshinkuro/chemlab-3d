@@ -10,7 +10,7 @@ import { useT } from '../lib/i18n'
 
 const FEATURES = [
   { href: '/lab', icon: '🧪', title: 'Lab 3D', text: 'Sepuluh stasiun: meja campur, uji nyala, tanur baja, kilang minyak, penjernihan air, baterai buah, dan lainnya.', tone: 'mint' },
-  { href: '/materi', icon: '📚', title: `${lessons.length} bab materi`, text: 'Kimia SMA kelas 10–12, lengkap dengan kuis tiap bab.', tone: 'grape' },
+  { href: '/materi', icon: '📚', title: `${lessons.length} bab materi`, text: 'Kimia SMA kelas 10–12 sampai Kimia Dasar kuliah, lengkap dengan kuis tiap bab.', tone: 'grape' },
   { href: '/atom', icon: '⚛️', title: 'Atom Builder', text: 'Rakit atommu sendiri dari proton, neutron, dan elektron.', tone: 'bubble' },
   { href: '/setarakan', icon: '⚖️', title: 'Setarakan reaksi', text: 'Game 25 persamaan, dari pembentukan air sampai pembakaran bensin.', tone: 'orange' },
   { href: '/detektif', icon: '🕵️', title: 'Detektif Kimia', text: 'Pecahkan misteri tahu berformalin, madu oplosan, sampai emas palsu dengan uji kimia.', tone: 'grape' },
@@ -63,7 +63,7 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-copy">
           <h1>{t('Kimia SMA yang bisa kamu coba sendiri.')}</h1>
-          <p>{t('Campur bahan di lab virtual, rakit atom, jelajahi 118 unsur, dan pelajari 26 bab bareng Prof. Atom. Salah campur? Tenang, di sini tidak ada yang benar-benar meledak.')}</p>
+          <p>{t('Campur bahan di lab virtual, rakit atom, jelajahi 118 unsur, dan pelajari materi dari SMA sampai Kimia Dasar kuliah bareng Prof. Atom. Salah campur? Tenang, di sini tidak ada yang benar-benar meledak.')}</p>
           <div className="hero-actions">
             <a className="btn btn-orange" href="/lab">{t('Mulai eksperimen')}</a>
             <a className="btn" href="/materi/atom-unsur">{t('Belajar dari atom')}</a>
