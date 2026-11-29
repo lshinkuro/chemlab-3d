@@ -4,7 +4,7 @@ import { chemicals, liquidColor, pH, reactions, solids, type Reaction } from '..
 import { useProgress } from '../stores/progressStore'
 import { sfx } from '../lib/sound'
 import { speak } from '../lib/voice'
-import { useLab } from '../stores/labStore'
+import { flowAt, MAX_TILT, useLab } from '../stores/labStore'
 import Equation from './Equation'
 import Mascot from './Mascot'
 import { useNames, useT } from '../lib/i18n'
@@ -53,22 +53,31 @@ const REACTION_TYPE: Record<string, string> = { netralisasi: 'Netralisasi', peng
 
 // Reused by guided practicums: `allowed` limits the shelf, `guide` replaces the mascot panel top.
 export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; guide?: ReactNode; highlight?: string }) {
-  const { container, lastReactions, effects, effectTick, pour, heat, reset } = useLab()
+  const { container, lastReactions, effects, effectTick, pour, heat, reset, held, hold, tilt, setTilt } = useLab()
   const heardTick = useRef(effectTick) // don't replay the last sound when the bench mounts
   useEffect(() => {
     if (effectTick === heardTick.current) return
     heardTick.current = effectTick
     const has = (t: string) => effects.some((e) => e.type === t)
+    const { log, lastReactions: found } = useLab.getState()
+    const manual = log.at(-1)?.manual
+    if (manual && !effects.length) return // hand pouring plays its own sound; only reactions make noise here
     if (has('explosion')) sfx.boom()
     else if (has('foam') || has('smoke')) sfx.fizz()
     else if (has('bubbles')) sfx.bubbles()
     else sfx.pour()
-    // after the tip or guide step (child effects run first), explain what just happened
-    const { log, lastReactions: found } = useLab.getState()
-    if (log.at(-1)?.reactions.length) for (const r of found) speak(`${r.name}. ${r.explanation}`, { queue: true })
+    // after the tip or guide step (child effects run first), explain what just happened, once per reaction while pouring by hand
+    const before = new Set(manual ? log.at(-2)?.reactions : [])
+    if (log.at(-1)?.reactions.length) for (const r of found) if (!before.has(r.id)) speak(`${r.name}. ${r.explanation}`, { queue: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one sound per lab action
   }, [effectTick])
-  const [drop, setDrop] = useState(false)
+  const [mode, setMode] = useState<'10' | 'tetes' | 'tangan'>('10')
+  useEffect(() => () => useLab.getState().hold(null), []) // put the bottle down when leaving the bench
+  const choose = (m: typeof mode) => {
+    setMode(m)
+    if (m !== 'tangan') hold(null)
+  }
+  const flow = flowAt(tilt)
   const t = useT()
   const names = useNames()
   const p = pH(container)
@@ -103,8 +112,9 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
         <div className="shelf-head">
           <h2>{t('Rak bahan')}</h2>
           <div className="seg" role="group" aria-label="Takaran tuang">
-            <button aria-pressed={!drop} onClick={() => setDrop(false)}>10 mL</button>
-            <button aria-pressed={drop} onClick={() => setDrop(true)}>{t('Tetes')}</button>
+            <button aria-pressed={mode === '10'} onClick={() => choose('10')}>10 mL</button>
+            <button aria-pressed={mode === 'tetes'} onClick={() => choose('tetes')}>{t('Tetes')}</button>
+            <button aria-pressed={mode === 'tangan'} onClick={() => choose('tangan')}>✋ {t('Tangan')}</button>
           </div>
         </div>
         {sections.map((sec) => (
@@ -113,7 +123,7 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
             {shelf
               .filter((c) => c.shelf === sec)
               .map((c) => (
-                <button key={c.id} className={`reagent ${highlight === c.id ? 'glow' : ''}`} onClick={() => pour(c.id, drop ? 0.1 : 1)} disabled={full} title={names.chemical(c.id, c.name)}>
+                <button key={c.id} className={`reagent ${highlight === c.id ? 'glow' : ''}`} onClick={() => (mode === 'tangan' ? hold(held === c.id ? null : c.id) : pour(c.id, mode === 'tetes' ? 0.1 : 1))} disabled={full} aria-pressed={mode === 'tangan' ? held === c.id : undefined} title={names.chemical(c.id, c.name)}>
                   <span className="reagent-dot" style={{ background: c.color ?? '#d6ecff' }} />
                   <span>
                     <b>{names.chemical(c.id, c.name)}</b>
@@ -131,6 +141,24 @@ export function LabBench({ allowed, guide, highlight }: { allowed?: string[]; gu
         <Suspense fallback={<p className="loading">Menyiapkan lab…</p>}>
           <LabScene />
         </Suspense>
+        {mode === 'tangan' && (
+          <div className="hand-panel" aria-live="polite">
+            {held ? (
+              <>
+                <b>✋ {names.chemical(held, chemicals[held].name)}</b>
+                <small>{t('Seret botol ke atas untuk memiringkan, lepas untuk berhenti.')}</small>
+                <label>
+                  {t('Kemiringan')} {Math.round((tilt * 180) / Math.PI)}°
+                  <input type="range" min={0} max={MAX_TILT} step={0.05} value={tilt} onChange={(e) => setTilt(Number(e.target.value))} />
+                </label>
+                <small>{full ? t('Gelas penuh!') : flow === 0 ? t('Belum mengalir') : flow < 0.35 ? `💧 ${t('Menetes')}` : `🌊 ${t('Mengalir deras')}`}</small>
+                <button onClick={() => hold(null)}>{t('Taruh botol')}</button>
+              </>
+            ) : (
+              <small>{t('Pilih bahan di rak untuk mengambil botolnya.')}</small>
+            )}
+          </div>
+        )}
         <div className="toolbar">
           <button className={highlight === 'heat' ? 'glow' : ''} onClick={heat}>{t('🔥 Panaskan')}</button>
           <button className={highlight === 'reset' ? 'glow' : ''} onClick={reset}>{t('♻️ Reset')}</button>
