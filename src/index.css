@@ -503,3 +503,9 @@ dd { margin: 0; font-weight: 800; }
 .hand-panel label { display: grid; gap: 0.2rem; font-weight: 700; }
 .hand-panel input[type='range'] { width: 100%; accent-color: var(--grape); }
 .hand-panel button { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
+
+/* ---------- particle simulation ---------- */
+.sim-graph { margin: 0.8rem 0 0; background: var(--paper); border-radius: 12px; padding: 0.5rem; }
+.sim-graph svg { width: 100%; height: auto; display: block; }
+.sim-graph figcaption { font-size: 0.85rem; margin-top: 0.3rem; }
+.legend-line { display: inline-block; width: 16px; height: 4px; border-radius: 2px; vertical-align: middle; }

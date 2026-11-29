@@ -71,7 +71,7 @@ function XpPill() {
 }
 
 const STATION_TITLES: Record<string, string> = {
-  campur: 'Meja Campur', nyala: 'Uji Nyala', baja: 'Tanur Baja', koin: 'Alkimia Koin', karbon: 'Ikatan Karbon', elektrolisis: 'Elektrolisis Air', minyak: 'Kilang Minyak', air: 'Penjernihan Air', volta: 'Baterai Buah',
+  campur: 'Meja Campur', nyala: 'Uji Nyala', baja: 'Tanur Baja', koin: 'Alkimia Koin', karbon: 'Ikatan Karbon', elektrolisis: 'Elektrolisis Air', partikel: 'Simulasi Partikel', minyak: 'Kilang Minyak', air: 'Penjernihan Air', volta: 'Baterai Buah',
 }
 
 function metaFor(page: string, param?: string): [string, string] {

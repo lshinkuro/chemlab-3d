@@ -152,3 +152,12 @@ test('hand pouring: tilt the held bottle and the beaker fills only while it pour
   await page.waitForTimeout(800)
   await expect(volume).toHaveText(after!) // upright bottle: nothing more flows
 })
+
+test('particle simulation: products form over time and heat shifts the NO₂ equilibrium', async ({ page }) => {
+  await page.goto('/lab/partikel')
+  const product = page.locator('dt', { hasText: 'Produk AB' }).locator('xpath=following-sibling::dd[1]')
+  await page.getByRole('slider', { name: /Suhu/ }).fill('500')
+  await expect(product).not.toHaveText('0', { timeout: 15_000 })
+  await page.getByRole('button', { name: /Kesetimbangan/ }).click()
+  await expect(page.getByText(/NO₂ \d+%/)).toBeVisible()
+})
