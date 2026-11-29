@@ -11,9 +11,9 @@ import { useT } from '../lib/i18n'
 const FEATURES = [
   { href: '/lab', icon: '🧪', title: 'Lab 3D', text: 'Sembilan stasiun: meja campur, uji nyala, tanur baja, kilang minyak, penjernihan air, baterai buah, dan lainnya.', tone: 'mint' },
   { href: '/materi', icon: '📚', title: `${lessons.length} bab materi`, text: 'Kimia SMA kelas 10–12, lengkap dengan kuis tiap bab.', tone: 'grape' },
-  { href: '/tabel', icon: '🗂️', title: 'Tabel periodik', text: 'Semua 118 unsur, lengkap dengan konfigurasi elektron dan fakta seru.', tone: 'lemon' },
   { href: '/atom', icon: '⚛️', title: 'Atom Builder', text: 'Rakit atommu sendiri dari proton, neutron, dan elektron.', tone: 'bubble' },
   { href: '/setarakan', icon: '⚖️', title: 'Setarakan reaksi', text: 'Game 25 persamaan, dari pembentukan air sampai pembakaran bensin.', tone: 'orange' },
+  { href: '/detektif', icon: '🕵️', title: 'Detektif Kimia', text: 'Pecahkan misteri tahu berformalin, madu oplosan, sampai emas palsu dengan uji kimia.', tone: 'grape' },
   { href: '/serba-serbi', icon: '🤯', title: 'Serba-serbi', text: 'Sejarah, fakta unik, campuran seru, trik, dan ide usaha dari bahan kimia.', tone: 'sky' },
 ]
 

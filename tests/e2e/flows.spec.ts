@@ -134,3 +134,15 @@ test('fruit battery: two zinc-copper lemons are not enough for the LED, three ar
   await page.getByRole('button', { name: '3', exact: true }).click()
   await expect(page.getByText('💡 LED menyala')).toBeVisible()
 })
+
+test('detective: gather evidence, a wrong accusation costs stars, the right one closes the case', async ({ page }) => {
+  await page.goto('/detektif/tahu')
+  await page.getByRole('button', { name: /Mulai menyelidiki/ }).click()
+  await page.getByRole('group', { name: 'Sampel' }).getByRole('button', { name: 'Tahu Bu Ani' }).click()
+  await page.getByRole('button', { name: /Pereaksi Schiff/ }).click()
+  await expect(page.getByText('positif aldehid').first()).toBeVisible()
+  await expect(page.getByText('Sisa jatah uji: 5')).toBeVisible()
+  await page.locator('.case-options').getByRole('button', { name: 'Tahu Pak Joko' }).click()
+  await page.locator('.case-options').getByRole('button', { name: 'Tahu Bu Ani' }).click()
+  await expect(page.getByRole('heading', { name: /⭐☆☆ Kasus ditutup!/ })).toBeVisible()
+})
