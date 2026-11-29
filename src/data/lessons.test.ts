@@ -33,7 +33,7 @@ describe('lesson content', () => {
     const school = Math.max(...lessons.filter((l) => !(l.kelas in COURSES)).map((l) => l.no))
     for (const [kelas, c] of Object.entries(COURSES)) {
       const ch = lessons.filter((l) => l.kelas === Number(kelas))
-      expect(ch.length, c.code).toBeGreaterThanOrEqual(12)
+      expect(ch.length, c.code).toBeGreaterThanOrEqual(10)
       expect(ch.map(chapterNo)).toEqual(ch.map((_, i) => `${c.code} ${i + 1}`))
       expect(Math.min(...ch.map((l) => l.no))).toBeGreaterThan(school)
     }

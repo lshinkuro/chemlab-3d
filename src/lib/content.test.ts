@@ -3,7 +3,7 @@ import { practicums, recipes } from '../data/guides'
 import { lessons } from '../data/lessons'
 import { trivia } from '../data/trivia'
 import { chemicals, reactions } from '../engine/reactionEngine'
-import { applyRows } from './content'
+import { applyRows, fetchAll } from './content'
 import { contentRows } from './contentRows'
 
 // Functions cannot be compared, so practicums/recipes are compared by their visible text.
@@ -38,5 +38,13 @@ describe('Supabase rows that lag behind the build', () => {
     })
     expect(lessons.map((l) => l.slug)).toEqual(before.filter((s) => s !== hidden))
     applyRows(all) // restore for other tests
+  })
+})
+
+describe('fetchAll', () => {
+  it('reads past the 1000-row page limit', async () => {
+    const rows = Array.from({ length: 2345 }, (_, id) => ({ id }))
+    const db = { from: () => ({ select: () => ({ order: () => ({ range: async (a: number, b: number) => ({ data: rows.slice(a, b + 1), error: null }) }) }) }) }
+    expect((await fetchAll(db, 'quiz_questions')).length).toBe(2345)
   })
 })

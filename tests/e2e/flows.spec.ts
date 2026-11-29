@@ -115,7 +115,7 @@ test('balancing water earns XP, starts a streak and counts toward the daily chal
 test('refinery: heating separates every fraction, then cracking makes more petrol', async ({ page }) => {
   await page.goto('/lab/minyak')
   await page.getByRole('button', { name: /Panaskan minyak mentah/ }).click()
-  await expect(page.getByText('7/7 fraksi')).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByText('7/7 fraksi')).toBeVisible({ timeout: 30_000 }) // ~6 s of heating, slower when the suite renders WebGL in parallel
   await page.getByRole('button', { name: /Pecah solar jadi bensin/ }).click()
   await expect(page.getByRole('heading', { name: 'Cracking (perengkahan)' })).toBeVisible()
 })
@@ -196,4 +196,12 @@ test('university track: analytical chemistry chapters are numbered KA', async ({
   await page.getByRole('link', { name: /KA 8/ }).click()
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Spektrofotometri UV-Vis')
   await expect(page.getByText(/KA 8 · Kuliah: Kimia Analitik/)).toBeVisible()
+})
+
+test('university track: physical, inorganic and biochemistry courses are listed with their own codes', async ({ page }) => {
+  await page.goto('/materi?jenjang=kuliah')
+  for (const heading of [/KF · Kimia Fisik/, /KN · Kimia Anorganik/, /BK · Biokimia/]) await expect(page.getByRole('heading', { name: heading })).toBeVisible()
+  await page.getByRole('link', { name: /KN 7/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Teori Medan Kristal')
+  await expect(page.getByText(/KN 7 · Kuliah: Kimia Anorganik/)).toBeVisible()
 })

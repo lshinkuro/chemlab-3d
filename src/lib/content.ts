@@ -15,6 +15,9 @@ const TABLES = ['chemicals', 'reactions', 'lessons', 'lesson_sections', 'quiz_qu
 // Tables added after launch: a database that has not run their migration yet just keeps the bundled copy.
 const OPTIONAL = new Set<string>(['trivia'])
 const CACHE_KEY = 'chemlab-content'
+// Supabase returns at most 1000 rows per request, so bigger tables are read page by page, ordered by their key.
+const PAGE = 1000
+const ORDER: Record<string, string> = { lessons: 'slug', elements: 'z' } // others have an `id` column
 
 // Chapters shipped with this build: ones the database does not know yet are kept instead of vanishing.
 const BUNDLED_LESSONS = [...lessons]
@@ -78,16 +81,32 @@ export function applyRows(rows: Rows) {
   }
 }
 
+type Page = PromiseLike<{ data: Record<string, unknown>[] | null; error: unknown }>
+type Db = { from: (t: string) => { select: (c: string) => { order: (col: string) => { range: (a: number, b: number) => Page } } } }
+
+export async function fetchAll(db: Db, table: string) {
+  const all: Record<string, unknown>[] = []
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await db.from(table).select('*').order(ORDER[table] ?? 'id').range(from, from + PAGE - 1)
+    if (error) throw error
+    all.push(...(data ?? []))
+    if (!data || data.length < PAGE) return all
+  }
+}
+
 export async function loadContent() {
   const db = await supabaseReady
   if (!db) return
   try {
     const results = await Promise.all(
-      TABLES.map((t) => db.from(t).select('*').limit(5000).then(({ data, error }) => {
-        if (error && OPTIONAL.has(t)) return [t, []] as const
-        if (error) throw error
-        return [t, data] as const
-      })),
+      TABLES.map(async (t) => {
+        try {
+          return [t, await fetchAll(db, t)] as const
+        } catch (e) {
+          if (OPTIONAL.has(t)) return [t, []] as const
+          throw e
+        }
+      }),
     )
     const rows: Rows = Object.fromEntries(results)
     applyRows(rows)
