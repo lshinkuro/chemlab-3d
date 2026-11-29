@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { drawQuiz, quizSize } from '../lib/quiz'
 import { useProgress } from '../stores/progressStore'
 import { CURRICULUM, fase, IGCSE_TOPICS } from '../data/curriculum'
-import { lessons, type Question, type Section } from '../data/lessons'
+import { chapterNo, KULIAH, lessons, type Question, type Section } from '../data/lessons'
 import { scientists } from '../data/scientists'
 import Equation from './Equation'
 import Mascot from './Mascot'
@@ -311,7 +311,9 @@ export default function LessonView({ slug }: { slug: string }) {
       <header className="lesson-head">
         <span className="lesson-emoji" aria-hidden>{lesson.emoji}</span>
         <div>
-          <span className="chapter-no">{t('Bab')} {lesson.no} · {t('Kelas')} {lesson.kelas}</span>
+          <span className="chapter-no">
+            {lesson.kelas === KULIAH ? `${chapterNo(lesson)} · ${t('Kuliah: Kimia Dasar')}` : `${t('Bab')} ${lesson.no} · ${t('Kelas')} ${lesson.kelas}`}
+          </span>
           <h1>{names.lesson(slug, lesson.title)}</h1>
         </div>
       </header>
@@ -319,7 +321,11 @@ export default function LessonView({ slug }: { slug: string }) {
         <Photo photo={lessonPhoto(slug)!} alt={`${t('Gambar ilustrasi')}: ${lessonPhoto(slug)!.article}`} className="lesson-photo" />
       )}
       <ul className="curriculum" aria-label="Pemetaan kurikulum">
-        <li title="Kurikulum Merdeka">🇮🇩 Kurikulum Merdeka {fase(lesson.kelas)}</li>
+        {lesson.kelas === KULIAH ? (
+          <li title="Mata kuliah tahun pertama">🎓 {t('Kimia Dasar (tahun pertama kuliah)')}</li>
+        ) : (
+          <li title="Kurikulum Merdeka">🇮🇩 Kurikulum Merdeka {fase(lesson.kelas)}</li>
+        )}
         {CURRICULUM[slug]?.igcse.map((t) => (
           <li key={t} title="Cambridge IGCSE Chemistry 0620">{t === 'A' ? '🎓 Setara A Level' : `🇬🇧 IGCSE 0620 · ${t}. ${IGCSE_TOPICS[t]}`}</li>
         ))}

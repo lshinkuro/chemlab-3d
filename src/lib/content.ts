@@ -16,6 +16,9 @@ const TABLES = ['chemicals', 'reactions', 'lessons', 'lesson_sections', 'quiz_qu
 const OPTIONAL = new Set<string>(['trivia'])
 const CACHE_KEY = 'chemlab-content'
 
+// Chapters shipped with this build: ones the database does not know yet are kept instead of vanishing.
+const BUNDLED_LESSONS = [...lessons]
+
 export const useContent = create<{ version: number; source: 'bawaan' | 'supabase' | 'cache' }>(() => ({ version: 0, source: 'bawaan' }))
 
 const clean = <T,>(o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null)) as T
@@ -53,8 +56,9 @@ export function applyRows(rows: Rows) {
         sections: (sections[l.slug as string] ?? []).sort(pos).map((s) => ({ title: s.title as string, text: s.text as string[], ce: (s.ce as string[])?.length ? (s.ce as string[]) : undefined, kind: s.kind && s.kind !== 'konsep' ? (s.kind as SectionKind) : undefined })),
         quiz: (quiz[l.slug as string] ?? []).sort(pos).map((q) => ({ q: q.q as string, options: q.options as string[], answer: q.answer as number, why: (q.why as string) ?? '' })),
       }))
-      .sort((a, b) => a.no - b.no)
-    lessons.splice(0, lessons.length, ...next)
+    const known = new Set(rows.lessons.map((l) => l.slug as string))
+    const added = BUNDLED_LESSONS.filter((l) => !known.has(l.slug)) // new in this build, not yet seeded (an unpublished row still hides it)
+    lessons.splice(0, lessons.length, ...[...next, ...added].sort((a, b) => a.no - b.no))
   }
   for (const e of rows.elements ?? []) {
     const el = periodic[(e.z as number) - 1]

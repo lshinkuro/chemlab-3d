@@ -173,3 +173,12 @@ test('detective: gather evidence, a wrong accusation costs stars, the right one 
   await page.locator('.case-options').getByRole('button', { name: 'Tahu Bu Ani' }).click()
   await expect(page.getByRole('heading', { name: /⭐☆☆ Kasus ditutup!/ })).toBeVisible()
 })
+
+test('university track: the level switch lists Kimia Dasar chapters numbered KD', async ({ page }) => {
+  await page.goto('/materi')
+  await page.getByRole('button', { name: /Kuliah/ }).click()
+  await expect(page).toHaveURL(/jenjang=kuliah/)
+  await page.getByRole('link', { name: /KD 4/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Mekanika Kuantum')
+  await expect(page.getByText(/KD 4 · Kuliah: Kimia Dasar/)).toBeVisible()
+})

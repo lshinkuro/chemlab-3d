@@ -529,3 +529,7 @@ dd { margin: 0; font-weight: 800; }
 .spectrum { margin: 0.5rem 0 0; }
 .spectrum svg { width: 100%; height: auto; display: block; border-radius: 6px; }
 .spectrum figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+/* ---------- materi level switch ---------- */
+.level-switch { margin-bottom: 1.4rem; }
+.level-switch button { font-size: 1rem; padding: 0.45rem 1rem; min-height: 40px; }

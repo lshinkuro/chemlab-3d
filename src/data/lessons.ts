@@ -6,7 +6,7 @@ export type Question = { q: string; options: string[]; answer: number; why: stri
 export type Lesson = {
   slug: string
   no: number
-  kelas: 10 | 11 | 12
+  kelas: 10 | 11 | 12 | 13 // 13 = kuliah, Kimia Dasar (first-year university)
   title: string
   emoji: string
   hook: string
@@ -740,3 +740,8 @@ export const lessons: Lesson[] = [...base, ...NEW_CHAPTERS].map((l) => ({
   sections: [...l.sections, ...(EXTRA[l.slug]?.sections ?? []), ...(DEPTH[l.slug]?.sections ?? [])].sort(byKind),
   quiz: [...l.quiz, ...(EXTRA[l.slug]?.quiz ?? []), ...(DEPTH[l.slug]?.quiz ?? [])],
 }))
+
+export const KULIAH = 13
+const firstKuliah = Math.min(...lessons.filter((l) => l.kelas === KULIAH).map((l) => l.no))
+// University chapters are numbered KD 1, KD 2… instead of continuing the school chapter numbers.
+export const chapterNo = (l: Pick<Lesson, 'no' | 'kelas'>) => (l.kelas === KULIAH ? `KD ${l.no - firstKuliah + 1}` : String(l.no))

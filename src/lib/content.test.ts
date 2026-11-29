@@ -26,3 +26,17 @@ describe('Supabase round trip', () => {
     expect(snapshot()).toEqual(before)
   })
 })
+
+describe('Supabase rows that lag behind the build', () => {
+  it('keeps bundled chapters the database does not have yet, but hides unpublished ones', () => {
+    const all = Object.fromEntries(contentRows().map((t) => [t.table, t.rows]))
+    const before = lessons.map((l) => l.slug)
+    const [missing, hidden] = before.slice(-2)
+    applyRows({
+      ...all,
+      lessons: all.lessons.filter((l) => l.slug !== missing).map((l) => (l.slug === hidden ? { ...l, published: false } : l)),
+    })
+    expect(lessons.map((l) => l.slug)).toEqual(before.filter((s) => s !== hidden))
+    applyRows(all) // restore for other tests
+  })
+})
