@@ -6,7 +6,7 @@ export type Question = { q: string; options: string[]; answer: number; why: stri
 export type Lesson = {
   slug: string
   no: number
-  kelas: 10 | 11 | 12 | 13 | 14 // 13–14 = university courses, see COURSES
+  kelas: 10 | 11 | 12 | 13 | 14 | 15 // 13 and up = university courses, see COURSES
   title: string
   emoji: string
   hook: string
@@ -745,6 +745,7 @@ export const lessons: Lesson[] = [...base, ...NEW_CHAPTERS].map((l) => ({
 export const COURSES: Record<number, { code: string; name: string }> = {
   13: { code: 'KD', name: 'Kimia Dasar' },
   14: { code: 'KO', name: 'Kimia Organik' },
+  15: { code: 'KA', name: 'Kimia Analitik' },
 }
 export const isKuliah = (kelas: number) => kelas in COURSES
 const firstNo = (kelas: number) => Math.min(...lessons.filter((l) => l.kelas === kelas).map((l) => l.no))
