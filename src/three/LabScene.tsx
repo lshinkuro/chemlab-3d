@@ -1,9 +1,10 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
+import { sfx } from '../lib/sound'
 import * as THREE from 'three'
 import { chemicals, liquidColor, solids } from '../engine/reactionEngine'
-import { useLab } from '../stores/labStore'
+import { flowAt, MAX_TILT, useLab } from '../stores/labStore'
 import LabProps from './LabProps'
 import { GRAPHICS, useSettings } from '../stores/settingsStore'
 import { SceneButtons, SceneMover } from './SceneControls'
@@ -145,7 +146,7 @@ function PourAndExplosion() {
   useEffect(() => {
     if (!effectTick) return
     const now = performance.now()
-    if (log.at(-1)?.kind === 'pour') pourStart.current = now
+    if (log.at(-1)?.kind === 'pour' && !log.at(-1)?.manual) pourStart.current = now // hand pours already show the held bottle
     if (effects.some((e) => e.type === 'explosion')) boomUntil.current = now + 700
   }, [effectTick, effects, log])
 
@@ -208,6 +209,125 @@ function PourAndExplosion() {
         <meshStandardMaterial color={color} transparent opacity={0.8} />
       </mesh>
       <pointLight ref={flash} position={[0, BEAKER_H, 0]} color="#ffb347" intensity={0} distance={8} />
+    </>
+  )
+}
+
+// Bottle held by hand: drag it up to tilt it. Past ~75° the liquid reaches the mouth, and the flow grows with the tilt,
+// from single drops to a full stream. What flows is added to the beaker in small pours every quarter second.
+const DROPS = 8
+
+function HeldBottle() {
+  const held = useLab((s) => s.held)
+  const group = useRef<THREE.Group>(null!)
+  const stream = useRef<THREE.Mesh>(null!)
+  const drops = useRef<THREE.InstancedMesh>(null!)
+  const pending = useRef(0)
+  const lastPour = useRef(0)
+  const flowing = useRef(false)
+  const get = useThree((s) => s.get)
+  const mouth = useMemo(() => new THREE.Vector3(), [])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+
+  useEffect(() => () => void (document.body.style.cursor = ''), [])
+
+  const grab = (e: { stopPropagation: () => void; nativeEvent: PointerEvent }) => {
+    e.stopPropagation()
+    const startY = e.nativeEvent.clientY
+    const startTilt = useLab.getState().tilt
+    const controls = get().controls as unknown as { enabled: boolean } | null // stop the camera orbiting while the bottle is held
+    if (controls) controls.enabled = false
+    document.body.style.cursor = 'grabbing'
+    const move = (ev: PointerEvent) => useLab.getState().setTilt(Math.min(MAX_TILT, Math.max(0, startTilt + (startY - ev.clientY) * 0.01)))
+    const up = () => {
+      useLab.getState().setTilt(0) // letting go sets the bottle upright again
+      if (controls) controls.enabled = true
+      document.body.style.cursor = ''
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+  }
+
+  useFrame(({ clock }, dt) => {
+    const { tilt, container, pour } = useLab.getState()
+    group.current.visible = !!held
+    if (!held) return
+    const g = group.current
+    g.rotation.z += (tilt - g.rotation.z) * Math.min(1, dt * 10)
+    const full = container.volumeMl >= MAX_ML
+    const rate = full ? 0 : flowAt(g.rotation.z)
+    if (rate > 0 && !flowing.current) sfx.pour()
+    flowing.current = rate > 0
+    pending.current += rate * dt
+    // batch what flowed into one pour at most every 0.4 s, so reactions and sounds do not fire every frame
+    const now = clock.elapsedTime
+    if (pending.current > 0.005 && (now - lastPour.current > 0.4 || rate === 0)) {
+      pour(held, pending.current, true)
+      pending.current = 0
+      lastPour.current = now
+    }
+    // visuals: a stream when it flows fast, falling drops when it only trickles
+    mouth.set(0, 0.5 * BOTTLE_SCALE, 0).applyEuler(g.rotation).add(g.position)
+    const surface = 0.05 + (Math.min(container.volumeMl, MAX_ML) / MAX_ML) * (BEAKER_H - 0.1)
+    const fast = rate > 0.35
+    stream.current.visible = fast
+    if (fast) {
+      stream.current.position.set(mouth.x, (mouth.y + surface) / 2, mouth.z)
+      stream.current.scale.set(0.4 + rate * 0.5, mouth.y - surface, 0.4 + rate * 0.5)
+    }
+    drops.current.visible = rate > 0 && !fast
+    if (drops.current.visible)
+      for (let i = 0; i < DROPS; i++) {
+        const k = (clock.elapsedTime * 1.6 + i / DROPS) % 1
+        dummy.position.set(mouth.x, mouth.y - k * (mouth.y - surface), mouth.z)
+        dummy.scale.setScalar(0.045)
+        dummy.updateMatrix()
+        drops.current.setMatrixAt(i, dummy.matrix)
+      }
+    drops.current.instanceMatrix.needsUpdate = true
+  })
+
+  const chem = held ? chemicals[held] : null
+  const color = chem?.color ?? '#d6ecff'
+  return (
+    <>
+      <group ref={group} position={BOTTLE_AT} scale={BOTTLE_SCALE} visible={false}
+        onPointerDown={grab}
+        onPointerOver={() => void (document.body.style.cursor = 'grab')}
+        onPointerOut={() => void (document.body.style.cursor = '')}
+      >
+        <mesh castShadow>
+          <cylinderGeometry args={[0.22, 0.24, 0.6, 24]} />
+          <meshStandardMaterial color="#e7f5ff" roughness={0.1} transparent opacity={0.3} depthWrite={false} />
+        </mesh>
+        <mesh position={[0, -0.08, 0]}>
+          <cylinderGeometry args={[0.19, 0.21, 0.4, 24]} />
+          <meshStandardMaterial color={color} roughness={0.2} />
+        </mesh>
+        <mesh position={[0, 0.4, 0]}>
+          <cylinderGeometry args={[0.08, 0.13, 0.2, 16]} />
+          <meshStandardMaterial color="#e7f5ff" roughness={0.1} transparent opacity={0.45} />
+        </mesh>
+        <mesh position={[0, 0, 0.245]}>
+          <planeGeometry args={[0.28, 0.24]} />
+          <meshStandardMaterial color="#ffffff" />
+        </mesh>
+        {/* larger invisible handle so the bottle is easy to grab on a phone */}
+        <mesh>
+          <cylinderGeometry args={[0.5, 0.5, 1.2, 8]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      </group>
+      <mesh ref={stream} visible={false}>
+        <cylinderGeometry args={[0.035, 0.05, 1, 10]} />
+        <meshStandardMaterial color={color} transparent opacity={0.8} />
+      </mesh>
+      <instancedMesh ref={drops} args={[undefined, undefined, DROPS]} visible={false}>
+        <sphereGeometry args={[1, 8, 8]} />
+        <meshStandardMaterial color={color} transparent opacity={0.85} />
+      </instancedMesh>
     </>
   )
 }
@@ -415,6 +535,7 @@ export default function LabScene() {
       <Precipitate />
       <Bubbles />
       <PourAndExplosion />
+      <HeldBottle />
       <Sparks />
       <Steam />
       <Intro />

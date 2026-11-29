@@ -135,6 +135,33 @@ test('fruit battery: two zinc-copper lemons are not enough for the LED, three ar
   await expect(page.getByText('💡 LED menyala')).toBeVisible()
 })
 
+test('hand pouring: tilt the held bottle and the beaker fills only while it pours', async ({ page }) => {
+  await page.goto('/lab/campur/bebas')
+  await page.getByRole('button', { name: /Tangan/ }).click()
+  await page.getByRole('button', { name: /^Air/ }).first().click()
+  const tilt = page.getByRole('slider', { name: /Kemiringan/ })
+  await expect(page.getByText('Belum mengalir')).toBeVisible()
+  await tilt.fill('2.2')
+  await expect(page.getByText(/Mengalir deras/)).toBeVisible()
+  await page.waitForTimeout(1500)
+  await tilt.fill('0')
+  await page.waitForTimeout(700) // the bottle swings back upright for a moment
+  const volume = page.locator('dt', { hasText: 'Volume' }).locator('xpath=following-sibling::dd[1]')
+  await expect(volume).not.toHaveText(/^0\.0 mL/)
+  const after = await volume.textContent()
+  await page.waitForTimeout(800)
+  await expect(volume).toHaveText(after!) // upright bottle: nothing more flows
+})
+
+test('particle simulation: products form over time and heat shifts the NO₂ equilibrium', async ({ page }) => {
+  await page.goto('/lab/partikel')
+  const product = page.locator('dt', { hasText: 'Produk AB' }).locator('xpath=following-sibling::dd[1]')
+  await page.getByRole('slider', { name: /Suhu/ }).fill('500')
+  await expect(product).not.toHaveText('0', { timeout: 15_000 })
+  await page.getByRole('button', { name: /Kesetimbangan/ }).click()
+  await expect(page.getByText(/NO₂ \d+%/)).toBeVisible()
+})
+
 test('detective: gather evidence, a wrong accusation costs stars, the right one closes the case', async ({ page }) => {
   await page.goto('/detektif/tahu')
   await page.getByRole('button', { name: /Mulai menyelidiki/ }).click()

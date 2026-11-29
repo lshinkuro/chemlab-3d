@@ -8,7 +8,7 @@ import { SITE_URL } from '../src/lib/meta'
 const paths = [
   '/', '/materi', '/lab', '/praktikum', '/tabel', '/atom', '/serba-serbi', '/setarakan', '/detektif', '/tentang', '/privasi', '/syarat',
   ...lessons.map((l) => `/materi/${l.slug}`),
-  ...['campur', 'nyala', 'baja', 'koin', 'karbon', 'elektrolisis', 'minyak', 'air', 'volta'].map((s) => `/lab/${s}`),
+  ...['campur', 'nyala', 'baja', 'koin', 'karbon', 'elektrolisis', 'minyak', 'air', 'volta', 'partikel'].map((s) => `/lab/${s}`),
   ...practicums.map((p) => `/praktikum/${p.id}`),
   ...CASES.map((c) => `/detektif/${c.id}`),
 ]
