@@ -1,8 +1,7 @@
-import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import * as THREE from 'three'
+import { useEffect, useState } from 'react'
 import { useProgress } from '../../stores/progressStore'
 import { sfx, useHum } from '../../lib/sound'
+import SteelPlant from '../../three/SteelPlant'
 import StationCanvas from '../../three/StationCanvas'
 import Equation from '../Equation'
 import Mascot from '../Mascot'
@@ -31,71 +30,16 @@ function classify(carbon: number, a: Alloy) {
   return { name: 'Baja lunak (karbon rendah)', use: 'Mudah dibentuk: badan mobil, paku, jembatan, kerangka gedung', color: '#a5a9ad', metal: 0.9, rough: 0.28 }
 }
 
-function Furnace({ loaded, blastStep, product }: { loaded: string[]; blastStep: number; product: ReturnType<typeof classify> | null }) {
-  const glow = useRef<THREE.MeshStandardMaterial>(null!)
-  const flame = useRef<THREE.PointLight>(null!)
-  const shape = useMemo(
-    () => [[0.01, 0], [1.0, 0], [1.15, 0.6], [1.0, 2.4], [0.6, 3.6], [0.6, 3.9]].map(([x, y]) => new THREE.Vector2(x, y)),
-    [],
-  )
-  const hot = blastStep > 0
-  useFrame(({ clock }) => {
-    const f = hot ? 1.5 + Math.sin(clock.elapsedTime * 8) * 0.3 : 0
-    if (glow.current) glow.current.emissiveIntensity = f
-    flame.current.intensity = hot ? 12 + Math.sin(clock.elapsedTime * 10) * 3 : 0
-  })
-  const layers = CHARGE.filter((c) => loaded.includes(c.id))
-  return (
-    <group position={[-1.6, 0, 0]}>
-      <mesh castShadow>
-        <latheGeometry args={[shape, 40, 0, Math.PI * 1.5]} />
-        <meshStandardMaterial color="#b5523b" side={THREE.DoubleSide} roughness={0.9} />
-      </mesh>
-      {/* charge layers seen through the cut-away */}
-      {layers.map((c, i) => (
-        <mesh key={c.id} position={[0, 2.0 + i * 0.35, 0]}>
-          <cylinderGeometry args={[0.88 - i * 0.1, 0.95 - i * 0.1, 0.33, 32]} />
-          <meshStandardMaterial color={blastStep >= 3 && c.id === 'ore' ? '#e8590c' : c.color} roughness={1} />
-        </mesh>
-      ))}
-      {blastStep >= 3 && (
-        <>
-          <mesh position={[0, 0.25, 0]}>
-            <cylinderGeometry args={[0.98, 0.98, 0.45, 32]} />
-            <meshStandardMaterial ref={glow} color="#ff6b00" emissive="#ff4500" />
-          </mesh>
-          {blastStep >= 5 && (
-            <mesh position={[0, 0.58, 0]}>
-              <cylinderGeometry args={[1.05, 1.05, 0.2, 32]} />
-              <meshStandardMaterial color="#6c757d" roughness={1} />
-            </mesh>
-          )}
-        </>
-      )}
-      {/* hot-air pipes (tuyeres) */}
-      {[0, 1, 2].map((i) => (
-        <mesh key={i} position={[Math.cos(i * 2.1 + 0.5) * 1.25, 0.9, Math.sin(i * 2.1 + 0.5) * 1.25]} rotation={[Math.PI / 2, 0, i * 2.1]}>
-          <cylinderGeometry args={[0.09, 0.09, 0.5, 12]} />
-          <meshStandardMaterial color="#495057" metalness={0.6} />
-        </mesh>
-      ))}
-      <pointLight ref={flame} position={[0, 1.2, 0.8]} color="#ff7b22" distance={6} />
-      {product && (
-        <mesh position={[3.2, 0.25, 0.6]} castShadow>
-          <boxGeometry args={[2.2, 0.35, 0.6]} />
-          <meshStandardMaterial color={product.color} metalness={product.metal} roughness={product.rough} />
-        </mesh>
-      )}
-    </group>
-  )
-}
-
 export default function SteelStation() {
   const [loaded, setLoaded] = useState<string[]>([])
   const [blastStep, setBlastStep] = useState(0)
   const [carbon, setCarbon] = useState(4.3)
   const [alloy, setAlloy] = useState<Alloy>({ cr: false, ni: false, mn: false })
   const [product, setProduct] = useState<ReturnType<typeof classify> | null>(null)
+  // moments that start one-off animations in the 3D plant
+  const [loadAt, setLoadAt] = useState(0)
+  const [blowAt, setBlowAt] = useState(0)
+  const [castAt, setCastAt] = useState(0)
   const addTo = useProgress((s) => s.addTo)
   useHum('hiss', blastStep > 0 && !product)
 
@@ -116,6 +60,7 @@ export default function SteelStation() {
   const cast = () => {
     const p = classify(carbon, alloy)
     setProduct(p)
+    setCastAt(performance.now())
     sfx.clang()
     sfx.sizzle()
     if (!p.name.startsWith('Besi tuang')) addTo('stations', 'baja', 50)
@@ -135,7 +80,7 @@ export default function SteelStation() {
       <aside className="panel shelf">
         <h2>1. Isi tanur</h2>
         {CHARGE.map((c) => (
-          <button key={c.id} className="reagent" disabled={loaded.includes(c.id) || blastStep > 0} onClick={() => (sfx.pour(), setLoaded([...loaded, c.id]))}>
+          <button key={c.id} className="reagent" disabled={loaded.includes(c.id) || blastStep > 0} onClick={() => (sfx.pour(), setLoadAt(performance.now()), setLoaded([...loaded, c.id]))}>
             <span className="reagent-dot" style={{ background: c.color }} />
             <span><b>{c.name}</b><small><Equation ce={c.ce} /> {loaded.includes(c.id) && '✅'}</small></span>
           </button>
@@ -144,7 +89,7 @@ export default function SteelStation() {
 
         <h2>2. Konverter oksigen</h2>
         <p className="hint">Kadar karbon: <b>{carbon.toFixed(2)}%</b></p>
-        <button disabled={!molten || !!product || carbon <= 0.05} onClick={() => (sfx.whoosh(), setCarbon((c) => Math.max(0.05, +(c * 0.55).toFixed(2))))}>
+        <button disabled={!molten || !!product || carbon <= 0.05} onClick={() => (sfx.whoosh(), setBlowAt(performance.now()), setCarbon((c) => Math.max(0.05, +(c * 0.55).toFixed(2))))}>
           🫧 Tiup O₂ (bakar karbon)
         </button>
         <h3>Tambah logam paduan</h3>
@@ -158,8 +103,16 @@ export default function SteelStation() {
       </aside>
 
       <section className="scene" aria-label="Tanur tinggi 3D">
-        <StationCanvas camera={[1.5, 3.2, 8]} target={[0, 1.6, 0]} bg="#ffd8a8">
-          <Furnace loaded={loaded} blastStep={blastStep} product={product} />
+        <StationCanvas camera={[0.6, 3.8, 10.5]} target={[-0.3, 1.9, 0]} bg="#ffd8a8">
+          <SteelPlant
+            charge={CHARGE.filter((c) => loaded.includes(c.id))}
+            blastStep={blastStep}
+            molten={molten}
+            loadAt={loadAt}
+            blowAt={blowAt}
+            castAt={castAt}
+            product={product}
+          />
         </StationCanvas>
       </section>
 
