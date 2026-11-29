@@ -182,3 +182,11 @@ test('university track: the level switch lists Kimia Dasar chapters numbered KD'
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mekanika Kuantum')
   await expect(page.getByText(/KD 4 · Kuliah: Kimia Dasar/)).toBeVisible()
 })
+
+test('university track: organic chemistry chapters are numbered KO', async ({ page }) => {
+  await page.goto('/materi?jenjang=kuliah')
+  await expect(page.getByRole('heading', { name: /KO · Kimia Organik/ })).toBeVisible()
+  await page.getByRole('link', { name: /KO 4/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Stereokimia')
+  await expect(page.getByText(/KO 4 · Kuliah: Kimia Organik/)).toBeVisible()
+})

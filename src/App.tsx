@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import HomePage from './components/HomePage'
 import SettingsPanel from './components/SettingsPanel'
 import { practicums } from './data/guides'
-import { chapterNo, KULIAH, lessons } from './data/lessons'
+import { chapterNo, isKuliah, lessons } from './data/lessons'
 import { loadContent, useContent } from './lib/content'
 import { ErrorBoundary } from './lib/errors'
 import { useMeta } from './lib/meta'
@@ -78,7 +78,7 @@ const STATION_TITLES: Record<string, string> = {
 function metaFor(page: string, param?: string): [string, string] {
   const lesson = page === 'materi' && param ? lessons.find((l) => l.slug === param) : undefined
   const prac = page === 'praktikum' && param ? practicums.find((p) => p.id === param) : undefined
-  if (lesson) return [`${lesson.kelas === KULIAH ? chapterNo(lesson) : `Bab ${lesson.no}`}: ${lesson.title}`, lesson.hook]
+  if (lesson) return [`${isKuliah(lesson.kelas) ? chapterNo(lesson) : `Bab ${lesson.no}`}: ${lesson.title}`, lesson.hook]
   if (prac) return [`Praktikum ${prac.title}`, prac.tujuan]
   switch (page) {
     case 'materi': return ['Materi Kimia SMA & Kimia Dasar Kuliah', 'Bab kimia SMA kelas 10–12 (Kurikulum Merdeka) dan Kimia Dasar tahun pertama kuliah, dengan simulasi 3D, contoh soal, dan kuis acak.']
