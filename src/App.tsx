@@ -81,6 +81,7 @@ function metaFor(page: string, param?: string): [string, string] {
   const prac = page === 'praktikum' && param ? practicums.find((p) => p.id === param) : undefined
   if (lesson) return [`${isKuliah(lesson.kelas) ? chapterNo(lesson) : `Bab ${lesson.no}`}: ${lesson.title}`, lesson.hook]
   if (prac) return [`Praktikum ${prac.title}`, prac.tujuan]
+  if (page === 'praktikum' && param === 'alat') return ['Tur Alat Laboratorium', 'Kenali alat-alat laboratorium kimia lewat foto asli: gelas kimia, buret, pipet, labu ukur, pembakar Bunsen, dan lainnya.']
   switch (page) {
     case 'materi': return ['Materi Kimia SMA & Kimia Dasar Kuliah', 'Bab kimia SMA kelas 10–12 (Kurikulum Merdeka) dan Kimia Dasar tahun pertama kuliah, dengan simulasi 3D, contoh soal, dan kuis acak.']
     case 'lab': return [param ? `Lab 3D: ${STATION_TITLES[param] ?? 'Stasiun'}` : 'Lab Kimia 3D', 'Laboratorium kimia virtual 3D: campur bahan, uji nyala, tanur baja, kilang minyak, penjernihan air, baterai buah, ikatan karbon, dan elektrolisis. Aman untuk bereksperimen.']
@@ -161,7 +162,7 @@ export default function App() {
         ) : page === 'lab' ? (
           <LabHub station={param} sub={sub} />
         ) : page === 'praktikum' ? (
-          <PracticumPage key={param} id={param} />
+          <PracticumPage key={param} id={param} sub={sub} />
         ) : page === 'profil' ? (
           <ProfilePage />
         ) : page === 'tabel' ? (

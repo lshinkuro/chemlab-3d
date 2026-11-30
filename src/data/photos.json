@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-28",
+ "fetchedAt": "2026-11-30",
  "elements": {
   "1": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Hydrogen_discharge_tube.jpg/960px-Hydrogen_discharge_tube.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1039,6 +1039,298 @@
    "licenseUrl": null,
    "alt": "The Numerical Aerospace Simulation Systems Division (NAS) of the NASA Ames Research Center, Moffett Field, California is conducting research into molecular-size",
    "article": "Nanotechnology"
+  }
+ },
+ "equipment": {
+  "gelas-kimia": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Beakers.jpg/960px-Beakers.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Beakers.jpg",
+   "artist": "Unknown",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "alt": "",
+   "article": "Beaker (laboratory equipment)"
+  },
+  "erlenmeyer": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/250_mL_Erlenmeyer_flask.jpg/960px-250_mL_Erlenmeyer_flask.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:250_mL_Erlenmeyer_flask.jpg",
+   "artist": "Pilarbini",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "250 mL Erlenmeyer flask",
+   "article": "Erlenmeyer flask"
+  },
+  "gelas-ukur": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Different_types_of_graduated_cylinder-_10ml%2C_25ml%2C_50ml_and_100_ml_graduated_cylinder.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Different_types_of_graduated_cylinder-_10ml,_25ml,_50ml_and_100_ml_graduated_cylinder.jpg",
+   "artist": "Praphai Donphaimueang",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "different types of graduated cylinder: 10ml, 25ml, 50ml and 100 ml graduated cylinder",
+   "article": "Graduated cylinder"
+  },
+  "tabung-reaksi": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Two_small_test_tubes_held_in_spring_clamps.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Two_small_test_tubes_held_in_spring_clamps.jpg",
+   "artist": "Amitchell125 at English Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "alt": "Two small test tubes held in spring clamps",
+   "article": "Test tube"
+  },
+  "pipet-tetes": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Transfer_pipette.jpg/960px-Transfer_pipette.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Transfer_pipette.jpg",
+   "artist": "Pualuu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "plastic transfer pipettes 3ml",
+   "article": "Pasteur pipette"
+  },
+  "pipet": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Pipette_gallery.jpg/960px-Pipette_gallery.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pipette_gallery.jpg",
+   "artist": "User:Squidonius, myself, and User:Beliason (assumed).",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "Collage. Clockwise from top left: various sizes of micropipettes, a graduated serological pipette attached to an electronic manual pipetter, and two pasteur pip",
+   "article": "Pipette"
+  },
+  "buret": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Burette_1.jpg/960px-Burette_1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Burette_1.jpg",
+   "artist": "Stephanie cheks",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "Burette is a laboratory apparatus commonly used to dispense and measure variable amounts of liquid or sometimes gas.",
+   "article": "Burette 1.jpg"
+  },
+  "labu-ukur": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Brand_volumetric_flask_100ml.jpg/960px-Brand_volumetric_flask_100ml.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Brand_volumetric_flask_100ml.jpg",
+   "artist": "Lucasbosch",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "alt": "Brand volumetric flask, 100ml, class AS",
+   "article": "Volumetric flask"
+  },
+  "termometer": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/5/57/Mercury_Thermometer.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercury_Thermometer.jpg",
+   "artist": "Anonimski",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "alt": "Mercury-in-glass thermometer for measurement of room temperature. Celsius scale.",
+   "article": "Thermometer"
+  },
+  "kalorimeter": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/35/Ice-calorimeter.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Ice-calorimeter.jpg",
+   "artist": "Originally en:User:Sadi Carnot",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Ice-calorimeter from Antoine Lavoisier's 1789 Elements of Chemistry.",
+   "article": "Calorimeter"
+  },
+  "pembakar-bunsen": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Mechero_Bunsen.jpg/960px-Mechero_Bunsen.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mechero_Bunsen.jpg",
+   "artist": "Amfeli",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "alt": "Mechero Bunsen; la entrada de gas se produce por el cono de la derecha y el flujo se controla con el mando de cuarto de vuelta.",
+   "article": "Bunsen burner"
+  },
+  "kaki-tiga": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/12.5cm_by_12.5cm_Wire_Gauze.jpg/960px-12.5cm_by_12.5cm_Wire_Gauze.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:12.5cm_by_12.5cm_Wire_Gauze.jpg",
+   "artist": "U5780138",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "12.5cm by 12.5cm wire gauze",
+   "article": "Wire gauze"
+  },
+  "statif": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Retort_stand.jpg/960px-Retort_stand.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Retort_stand.jpg",
+   "artist": "Tsaenmai",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "Retort stand/ ring stand",
+   "article": "Retort stand"
+  },
+  "corong": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Small_glass_funnel.jpg/960px-Small_glass_funnel.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Small_glass_funnel.jpg",
+   "artist": "Lilly_M",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "alt": "Small glass funnel",
+   "article": "Small glass funnel.jpg"
+  },
+  "neraca": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Analytical_balance_mettler_ae-260.jpg/960px-Analytical_balance_mettler_ae-260.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Analytical_balance_mettler_ae-260.jpg",
+   "artist": "US DEA",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Analytical balance Mettler ae-260",
+   "article": "Analytical balance"
+  },
+  "spatula": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Spatulas-lab.jpg/960px-Spatulas-lab.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Spatulas-lab.jpg",
+   "artist": "Cjp24",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Laboratory double spatulas in stainless steel to take a solid (e.g. powder). Two flat spatulas and a spoon spatula.",
+   "article": "Spatulas-lab.jpg"
+  },
+  "pinset": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Tweezers_made_of_martensitic_stainless_steel_JIS_SUS410.jpg/960px-Tweezers_made_of_martensitic_stainless_steel_JIS_SUS410.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tweezers_made_of_martensitic_stainless_steel_JIS_SUS410.jpg",
+   "artist": "Yapparina",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "alt": "Stainless steel tweezers. The material is martensitic stainless steel JIS SUS410.",
+   "article": "Tweezers"
+  },
+  "penjepit-tabung": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Test_tube_holder.jpg/960px-Test_tube_holder.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Test_tube_holder.jpg",
+   "artist": "Srini297",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "Test tube holder",
+   "article": "Test tube holder.jpg"
+  },
+  "penangas": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Shaking_water_bath_2015.JPG/960px-Shaking_water_bath_2015.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Shaking_water_bath_2015.JPG",
+   "artist": "Athikhun.suw",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "Shaking water bath",
+   "article": "Laboratory water bath"
+  },
+  "cawan-penguap": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Abdampfschalen_verschiedene_Groessen.jpg/960px-Abdampfschalen_verschiedene_Groessen.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Abdampfschalen_verschiedene_Groessen.jpg",
+   "artist": "Simon A. Eugster",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "alt": "Evaporating dish",
+   "article": "Evaporating dish"
+  },
+  "mortar": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/White-Mortar-and-Pestle.jpg/960px-White-Mortar-and-Pestle.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:White-Mortar-and-Pestle.jpg",
+   "artist": "Evan-Amos",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A small and simple white mortar and pestle, on bamboo.",
+   "article": "Mortar and pestle"
+  },
+  "botol-semprot": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Lab_wash-bottles_water_EtOH.jpg/960px-Lab_wash-bottles_water_EtOH.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lab_wash-bottles_water_EtOH.jpg",
+   "artist": "Masur",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Laboratory wash bottles for water and ethanol",
+   "article": "Wash bottle"
+  },
+  "kacamata": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Laboratory_protection_goggles-blue.jpg/960px-Laboratory_protection_goggles-blue.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Laboratory_protection_goggles-blue.jpg",
+   "artist": "Lilly_M",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "alt": "Laboratory protection goggles",
+   "article": "Laboratory protection goggles-blue.jpg"
+  }
+ },
+ "stations": {
+  "campur": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Un_pr%C3%A9cipit%C3%A9_bleu_dans_une_solution_aqueuse_incolore.jpg/960px-Un_pr%C3%A9cipit%C3%A9_bleu_dans_une_solution_aqueuse_incolore.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_pr%C3%A9cipit%C3%A9_bleu_dans_une_solution_aqueuse_incolore.jpg",
+   "artist": "Wikisquack",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "alt": "A test tube contains a blue precipitate in a colorless aqueous solution. Picture taken on December 12th, 2023 at 8:49 AM with a Samsung Galaxy A40 smartphone in",
+   "article": "Un précipité bleu dans une solution aqueuse incolore.jpg"
+  },
+  "nyala": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Flame_test.jpg/960px-Flame_test.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Flame_test.jpg",
+   "artist": "Burn",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "alt": "This is a high school chemistry teacher demonstrating a flame test. Picture taken by student Connor Lee. From en:Image:Flame test.JPG, uploaded by en:User:WAveg",
+   "article": "Flame test"
+  },
+  "baja": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Alto_Horno%2C_Puerto_de_Sagunto%2C_Espa%C3%B1a%2C_2015-01-04%2C_DD_91.JPG/960px-Alto_Horno%2C_Puerto_de_Sagunto%2C_Espa%C3%B1a%2C_2015-01-04%2C_DD_91.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alto_Horno,_Puerto_de_Sagunto,_Espa%C3%B1a,_2015-01-04,_DD_91.JPG",
+   "artist": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "alt": "Former blast furnace #2 belonging to the now defunct company Altos Hornos del Mediterráneo S.A. (Mediterranean Blast Furnaces Ltd.), located in Port of Sagunto,",
+   "article": "Blast furnace"
+  },
+  "koin": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Planispheric_Astrolabe_MET_DP105325.jpg/960px-Planispheric_Astrolabe_MET_DP105325.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Planispheric_Astrolabe_MET_DP105325.jpg",
+   "artist": "Muhammad Zaman al-Munajjim al-Asturlabi",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "alt": "Astrolabe; Metal",
+   "article": "Brass"
+  },
+  "karbon": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Graphite-and-diamond-with-scale.jpg/960px-Graphite-and-diamond-with-scale.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Graphite-and-diamond-with-scale.jpg",
+   "artist": "Robert M. Lavinsky",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "alt": "Diamond and graphite shown side by side, for illustrating carbon. Scale is based on a rough approximation. Diamond Locality: South Africa Size: 1.31 carats: 7 x",
+   "article": "Graphite-and-diamond-with-scale.jpg"
+  },
+  "elektrolisis": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wasserzersetzer_%28Firma_LCEM%29.jpg/960px-Wasserzersetzer_%28Firma_LCEM%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Wasserzersetzer_(Firma_LCEM).jpg",
+   "artist": "Rhetos",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "alt": "Die Firma LCEM aus Mainz stellt low cost experiments (lcem) her. Hier wird Natronlauge in Wasserstoff und Sauerstoff zerlegt. In kurzer Zeit war der Zylinder vo",
+   "article": "Wasserzersetzer (Firma LCEM).jpg"
+  },
+  "minyak": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Anacortes_Refinery_31911.JPG/960px-Anacortes_Refinery_31911.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Anacortes_Refinery_31911.JPG",
+   "artist": "Walter Siegmund",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "alt": "Oil refinery#Anacortes Refinery (Tesoro Corporation), on the north end of March Point; Mount Baker (10,781 feet, 3286 meters); 2006 refinery capacity, 115,000 b",
+   "article": "Anacortes Refinery 31911.JPG"
+  },
+  "air": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Dalecarlia_Water_Treatment_Plant.jpg/960px-Dalecarlia_Water_Treatment_Plant.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dalecarlia_Water_Treatment_Plant.jpg",
+   "artist": "AgnosticPreachersKid",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "alt": "The Dalecarlia Water Treatment Plant located at 5900 MacArthur Boulevard, NW in the Palisades neighborhood of Washington, D.C. The facility is part of the Washi",
+   "article": "Water treatment"
+  },
+  "volta": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/LED_Lighting_by_Lemon_Battery.jpg/960px-LED_Lighting_by_Lemon_Battery.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:LED_Lighting_by_Lemon_Battery.jpg",
+   "artist": "Travis V from Mount Vernon",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "alt": "Lemons kept wanting to roll around. Much better after putting them in the shot glasses. Fun little project. Lemon Battery experiment from Make Electronics book",
+   "article": "LED Lighting by Lemon Battery.jpg"
   }
  }
 }
