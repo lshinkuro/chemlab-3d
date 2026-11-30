@@ -3,6 +3,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import HomePage from './components/HomePage'
 import SettingsPanel from './components/SettingsPanel'
+import FabMenu from './components/FabMenu'
 import { loadContent, useContent } from './lib/content'
 import { ErrorBoundary } from './lib/errors'
 import { metaFor, useMeta } from './lib/meta'
@@ -171,6 +172,7 @@ export default function App() {
           <a href="https://github.com/lshinkuro/chemlab-3d/issues/new" target="_blank" rel="noreferrer">{t('Laporkan kesalahan')}</a>
         </nav>
       </footer>
+      <FabMenu />
       <Analytics />
       <SpeedInsights />
     </div>
