@@ -3,6 +3,7 @@
 //   npm run photos
 import { writeFileSync } from 'node:fs'
 import { EN } from '../src/data/en'
+import { EQUIPMENT } from '../src/data/equipment'
 
 const API = 'https://en.wikipedia.org/w/api.php'
 const UA = 'ChemLab3D/1.0 (https://github.com/lshinkuro/chemlab-3d; educational project)'
@@ -43,6 +44,21 @@ const LESSON_ARTICLES: Record<string, string[]> = {
   'kimia-lingkungan': ['Greenhouse effect', 'Acid rain', 'Ozone depletion'],
   nanoteknologi: ['Nanotechnology', 'Carbon nanotube', 'Graphene'],
 }
+
+// Lab 3D station → real-world reference photo of what the station simulates.
+// "File:…" picks a Commons photo directly where the article's lead image is a diagram.
+const STATION_ARTICLES: Record<string, string[]> = {
+  campur: ['File:Un précipité bleu dans une solution aqueuse incolore.jpg', 'Precipitation (chemistry)'],
+  nyala: ['Flame test'],
+  baja: ['Blast furnace', 'Steelmaking'],
+  koin: ['Brass', 'Copper'],
+  karbon: ['File:Graphite-and-diamond-with-scale.jpg', 'Diamond'],
+  elektrolisis: ['File:Wasserzersetzer (Firma LCEM).jpg', 'Hofmann voltameter'],
+  minyak: ['File:Anacortes Refinery 31911.JPG', 'Oil refinery'],
+  air: ['Water treatment', 'Water purification'],
+  volta: ['File:LED Lighting by Lemon Battery.jpg', 'Lemon battery'],
+}
+const EQUIPMENT_ARTICLES = Object.fromEntries(EQUIPMENT.map((e) => [e.id, e.articles]))
 
 type Photo = { src: string; page: string; artist: string; license: string; licenseUrl: string | null; alt: string }
 
@@ -122,23 +138,31 @@ async function main() {
   const second = await leadImages(retry.map((n) => `${n} (element)`))
   const elementFile = names.map((n) => leads.get(n) ?? second.get(`${n} (element)`) ?? null)
 
-  const lessonTitles = [...new Set(Object.values(LESSON_ARTICLES).flat())]
-  leads = await leadImages(lessonTitles)
+  const groups = { lessons: LESSON_ARTICLES, equipment: EQUIPMENT_ARTICLES, stations: STATION_ARTICLES }
+  const lessonTitles = [...new Set(Object.values(groups).flatMap((g) => Object.values(g).flat()))]
+  leads = await leadImages(lessonTitles.filter((t) => !t.startsWith('File:')))
+  for (const t of lessonTitles) if (t.startsWith('File:')) leads.set(t, t.slice(5).replace(/ /g, '_'))
 
   const files = [...new Set([...elementFile, ...lessonTitles.map((t) => leads.get(t))].filter((f): f is string => !!f))]
   const info = await fileInfo(files)
 
   const elements: Record<number, Photo | null> = {}
   names.forEach((_, i) => (elements[i + 1] = (elementFile[i] && info.get(elementFile[i]!)) || null))
-  const lessons: Record<string, (Photo & { article: string }) | null> = {}
-  for (const [slug, titles] of Object.entries(LESSON_ARTICLES)) {
-    const hit = titles.find((t) => leads.get(t) && info.get(leads.get(t)!))
-    lessons[slug] = hit ? { ...info.get(leads.get(hit)!)!, article: hit } : null
+  // Key → first candidate article with a free lead image.
+  const pick = (articles: Record<string, string[]>) => {
+    const out: Record<string, (Photo & { article: string }) | null> = {}
+    for (const [key, titles] of Object.entries(articles)) {
+      const hit = titles.find((t) => leads.get(t) && info.get(leads.get(t)!))
+      out[key] = hit ? { ...info.get(leads.get(hit)!)!, article: hit.replace(/^File:/, '') } : null
+    }
+    return out
   }
+  const [lessons, equipment, stations] = [pick(LESSON_ARTICLES), pick(EQUIPMENT_ARTICLES), pick(STATION_ARTICLES)]
 
-  writeFileSync('src/data/photos.json', JSON.stringify({ fetchedAt: new Date().toISOString().slice(0, 10), elements, lessons }, null, 1) + '\n')
-  const count = (o: Record<string, unknown>) => Object.values(o).filter(Boolean).length
-  console.log(`unsur: ${count(elements)}/118 berfoto, bab: ${count(lessons)}/${Object.keys(lessons).length} berfoto`)
+  writeFileSync('src/data/photos.json', JSON.stringify({ fetchedAt: new Date().toISOString().slice(0, 10), elements, lessons, equipment, stations }, null, 1) + '\n')
+  const count = (o: Record<string, unknown>) => `${Object.values(o).filter(Boolean).length}/${Object.keys(o).length}`
+  console.log(`unsur: ${count(elements)}, bab: ${count(lessons)}, alat: ${count(equipment)}, stasiun: ${count(stations)} berfoto`)
+  for (const [k, v] of Object.entries({ ...equipment, ...stations })) if (!v) console.log(`  tanpa foto: ${k}`)
 }
 
 await main()

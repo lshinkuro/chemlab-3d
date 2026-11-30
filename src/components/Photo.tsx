@@ -6,6 +6,8 @@ export type PhotoData = { src: string; page: string; artist: string; license: st
 
 export const elementPhoto = (z: number) => (photos.elements as Record<string, PhotoData | null>)[z] ?? null
 export const lessonPhoto = (slug: string) => (photos.lessons as Record<string, PhotoData | null>)[slug] ?? null
+export const equipmentPhoto = (id: string) => (photos.equipment as Record<string, PhotoData | null>)[id] ?? null
+export const stationPhoto = (id: string) => (photos.stations as Record<string, PhotoData | null>)[id] ?? null
 
 // Freely licensed Wikimedia photo with the attribution its licence requires (author, licence, link).
 export default function Photo({ photo, alt, className = '' }: { photo: PhotoData; alt: string; className?: string }) {

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { practicums, type Practicum } from '../data/guides'
+import { EQUIPMENT, equipmentFor } from '../data/equipment'
+import Photo, { equipmentPhoto } from './Photo'
 import { drawQuiz } from '../lib/quiz'
 import { saveReport } from '../lib/sync'
 import { useProgress } from '../stores/progressStore'
@@ -23,6 +25,7 @@ function PracticumList() {
         </div>
         <Mascot size={90} say="Setiap praktikum yang selesai memberi 150 XP!" />
       </div>
+      <a href="/praktikum/alat" className="btn btn-orange">{t('🔍 Tur alat laboratorium')}</a>
       <ul className="chapters">
         {practicums.map((p) => (
           <li key={p.id}>
@@ -35,6 +38,38 @@ function PracticumList() {
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+// Photo tour of real lab apparatus, one tool per page: /praktikum/alat/<tool id>.
+function EquipmentTour({ tool }: { tool?: string }) {
+  const t = useT()
+  const i = Math.max(0, EQUIPMENT.findIndex((e) => e.id === tool))
+  const e = EQUIPMENT[i]
+  const photo = equipmentPhoto(e.id)
+  const prev = EQUIPMENT[i - 1]
+  const next = EQUIPMENT[i + 1]
+  return (
+    <div className="page tour">
+      <a href="/praktikum" className="back">{t('← Daftar praktikum')}</a>
+      <h1>{t('Tur Alat Laboratorium')}</h1>
+      <p>Kenali bentuk asli alat-alat lab sebelum memakainya di praktikum virtual. Alat {i + 1} dari {EQUIPMENT.length}.</p>
+      <section className="concept tour-card" aria-live="polite">
+        {photo && <Photo photo={photo} alt={`${t('Foto')} ${e.name}`} className="tour-photo" />}
+        <div>
+          <h2>{e.name} <small>({e.en})</small></h2>
+          <p>{e.use}</p>
+          <p><b>{t('⚠️ Tips aman')}:</b> {e.tip}</p>
+          <div className="report-actions">
+            {prev && <a className="btn" href={`/praktikum/alat/${prev.id}`}>← {prev.name}</a>}
+            {next ? <a className="btn btn-orange" href={`/praktikum/alat/${next.id}`}>{next.name} →</a> : <a className="btn btn-orange" href="/praktikum">{t('Selesai, pilih praktikum')}</a>}
+          </div>
+        </div>
+      </section>
+      <nav className="tour-chips" aria-label={t('Semua alat')}>
+        {EQUIPMENT.map((x) => <a key={x.id} href={`/praktikum/alat/${x.id}`} className="btn" aria-current={x.id === e.id ? 'page' : undefined}>{x.name}</a>)}
+      </nav>
     </div>
   )
 }
@@ -61,7 +96,10 @@ function Briefing({ p, start }: { p: Practicum; start: () => void }) {
         </section>
         <section className="concept">
           <h2>{t('🧰 Alat')}</h2>
-          <ul>{p.alat.map((a) => <li key={a}>{a}</li>)}</ul>
+          <ul>{p.alat.map((a) => {
+            const tool = equipmentFor(a)
+            return <li key={a}>{tool ? <a href={`/praktikum/alat/${tool.id}`} title={t('Lihat foto aslinya')}>{a} 📷</a> : a}</li>
+          })}</ul>
           <h2>{t('🧪 Bahan')}</h2>
           <ul>{p.bahan.map((a) => <li key={a}>{a}</li>)}</ul>
         </section>
@@ -173,8 +211,9 @@ function Run({ p }: { p: Practicum }) {
   )
 }
 
-export default function PracticumPage({ id }: { id?: string }) {
+export default function PracticumPage({ id, sub }: { id?: string; sub?: string }) {
   const [started, setStarted] = useState(false)
+  if (id === 'alat') return <EquipmentTour tool={sub} />
   const p = practicums.find((x) => x.id === id)
   if (!p) return <PracticumList />
   return started ? <Run p={p} /> : <Briefing p={p} start={() => setStarted(true)} />

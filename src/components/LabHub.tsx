@@ -3,6 +3,7 @@ import { reactions } from '../engine/reactionEngine'
 import { useProgress } from '../stores/progressStore'
 import MixingBench from './MixingBench'
 import Mascot from './Mascot'
+import Photo, { stationPhoto } from './Photo'
 import { useT } from '../lib/i18n'
 
 const STATIONS = {
@@ -24,6 +25,7 @@ export default function LabHub({ station, sub }: { station?: string; sub?: strin
   const s = station ? STATIONS[station as keyof typeof STATIONS] : undefined
   if (s) {
     const Page = s.page as ComponentType<{ sub?: string }> // only the mixing bench uses `sub`
+    const photo = stationPhoto(station!)
     return (
       <Suspense fallback={<p className="page">Menyiapkan stasiun…</p>}>
         {station !== 'campur' && (
@@ -33,6 +35,12 @@ export default function LabHub({ station, sub }: { station?: string; sub?: strin
           </>
         )}
         <Page sub={sub} />
+        {photo && (
+          <details className="ref-photo">
+            <summary>{t('📷 Lihat foto aslinya')}</summary>
+            <Photo photo={photo} alt={photo.alt || t(s.title)} />
+          </details>
+        )}
       </Suspense>
     )
   }
