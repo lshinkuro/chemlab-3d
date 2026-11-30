@@ -1,5 +1,6 @@
 // Database tooling. Runs locally only; the Postgres connection string never reaches the browser.
 //   npm run db:migrate   apply supabase/migrations/*.sql in order          (needs SUPABASE_DB_URL in .env)
+//   npm run db:migrate -- 0012   apply only 0012_*.sql and later files
 //   npm run db:seed      add bundled content to Supabase without touching what editors changed (needs SUPABASE_DB_URL)
 //   npm run db:seed -- --overwrite   replace database content with the bundled copy (discards web edits!)
 //   npm run db:sql       write supabase/seed.sql to paste into the Supabase SQL Editor (no secrets needed)
@@ -55,7 +56,10 @@ function toSql(t: Table): string {
 
 async function migrate(db: pg.PoolClient) {
   const dir = new URL('../supabase/migrations/', import.meta.url)
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) {
+  // Older files are not all re-runnable (0007 narrows lessons_kelas_check below rows added later), so
+  // `npm run db:migrate -- 0012` applies only that file and the ones after it.
+  const from = process.argv[3] ?? ''
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.sql') && f >= from).sort()) {
     console.log(`  ${file}`)
     await db.query(readFileSync(new URL(file, dir), 'utf8'))
   }
