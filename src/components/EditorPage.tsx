@@ -11,7 +11,7 @@ import { LessonEditor, QuizEditor, TriviaEditor } from './ContentEditors'
 import Equation from './Equation'
 
 // Content team only (profiles.role = 'editor'); RLS enforces the same rule on the server.
-type Tab = 'materi' | 'soal' | 'serba-serbi' | 'reaksi' | 'review' | 'error'
+type Tab = 'materi' | 'soal' | 'serba-serbi' | 'reaksi' | 'review' | 'saran' | 'error'
 
 const renders = (ce: string) => !katex.renderToString(`\\ce{${ce}}`, { throwOnError: false, strict: 'ignore' }).includes('katex-error')
 
@@ -103,13 +103,13 @@ function ReviewEditor() {
   )
 }
 
-function ErrorLog() {
+function ErrorLog({ table = 'client_errors', empty = 'Belum ada error tercatat 🎉' }: { table?: 'client_errors' | 'feedback'; empty?: string }) {
   const [rows, setRows] = useState<{ id: number; message: string; path: string; created_at: string; user_agent: string }[] | null>(null)
   useEffect(() => {
-    supabase?.from('client_errors').select('id, message, path, created_at, user_agent').order('created_at', { ascending: false }).limit(50).then(({ data }) => setRows(data ?? []))
-  }, [])
+    supabase?.from(table).select('id, message, path, created_at, user_agent').order('created_at', { ascending: false }).limit(50).then(({ data }) => setRows(data ?? []))
+  }, [table])
   if (!rows) return <p className="hint">Memuat…</p>
-  if (!rows.length) return <p className="observe">Belum ada error tercatat 🎉</p>
+  if (!rows.length) return <p className="observe">{empty}</p>
   return (
     <div className="table-scroll">
       <table className="obs report-table">
@@ -141,12 +141,12 @@ export default function EditorPage() {
     <div className="page">
       <h1>Editor Konten</h1>
       <div className="seg" role="tablist" aria-label="Bagian editor">
-        {([['materi', '📚 Materi'], ['soal', '📝 Soal kuis'], ['serba-serbi', '🤯 Serba-serbi'], ['reaksi', '🧪 Reaksi'], ['review', '✅ Review bab'], ['error', '🐞 Log error']] as [Tab, string][]).map(([t, label]) => (
+        {([['materi', '📚 Materi'], ['soal', '📝 Soal kuis'], ['serba-serbi', '🤯 Serba-serbi'], ['reaksi', '🧪 Reaksi'], ['review', '✅ Review bab'], ['saran', '💬 Saran'], ['error', '🐞 Log error']] as [Tab, string][]).map(([t, label]) => (
           <button key={t} role="tab" aria-selected={tab === t} aria-pressed={tab === t} onClick={() => setTab(t)}>{label}</button>
         ))}
       </div>
       <section className="concept editor">
-        {tab === 'materi' ? <LessonEditor /> : tab === 'soal' ? <QuizEditor /> : tab === 'serba-serbi' ? <TriviaEditor /> : tab === 'reaksi' ? <ReactionEditor /> : tab === 'review' ? <ReviewEditor /> : <ErrorLog />}
+        {tab === 'materi' ? <LessonEditor /> : tab === 'soal' ? <QuizEditor /> : tab === 'serba-serbi' ? <TriviaEditor /> : tab === 'reaksi' ? <ReactionEditor /> : tab === 'review' ? <ReviewEditor /> : tab === 'saran' ? <ErrorLog key="saran" table="feedback" empty="Belum ada saran masuk." /> : <ErrorLog />}
       </section>
     </div>
   )
