@@ -9,6 +9,7 @@ import StationCanvas from '../three/StationCanvas'
 import Confetti from './Confetti'
 import Equation from './Equation'
 import Mascot from './Mascot'
+import ShareButton from './ShareButton'
 
 const caseKey = (id: string) => `kasus-${id}` // solved cases are stored as stations, so they sync and earn XP like one
 
@@ -198,6 +199,7 @@ function CaseFile({ c }: { c: Case }) {
             {c.ce && <Equation ce={c.ce} />}
             <p><small>Bintang: 3 jika langsung benar dengan ≤ {c.par} uji. Kamu memakai {done.length} uji{wrong ? ` dan ${wrong}× salah tuduh` : ''}.</small></p>
             <p><a href={`/materi/${c.lesson}`}>📚 Pelajari materinya</a> · <a href="/detektif">🕵️ Kasus berikutnya</a></p>
+            <ShareButton text={`Aku memecahkan kasus "${c.title}" di Detektif Kimia ChemLab 3D ${'⭐'.repeat(starsFor(c, done.length, wrong))}. Bisa kamu pecahkan?`} path={`/detektif/${c.id}`} />
           </div>
         )}
         <Confetti fire={solved ? c.id : null} />

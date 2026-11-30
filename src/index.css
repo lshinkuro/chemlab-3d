@@ -325,6 +325,7 @@ dd { margin: 0; font-weight: 800; }
 .tour-photo img { max-height: 380px; object-fit: contain; }
 .tour-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
 .tour-chips [aria-current] { background: var(--orange); }
+.btn-share { background: #25d366; color: var(--ink); }
 .stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
 .tone-white { background: var(--card); }
 .tone-sky { background: var(--sky); }

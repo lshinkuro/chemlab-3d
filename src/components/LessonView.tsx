@@ -9,6 +9,7 @@ import Mascot from './Mascot'
 import Scientist from './Scientist'
 import { useNames, useT } from '../lib/i18n'
 import Photo, { lessonPhoto } from './Photo'
+import ShareButton from './ShareButton'
 import Confetti from './Confetti'
 import { sfx } from '../lib/sound'
 
@@ -114,6 +115,7 @@ function Quiz({ slug, bank }: { slug: string; bank: Question[] }) {
           >
             {t('🔀 Soal baru')}
           </button>
+          <ShareButton text={`Skor kuis kimia "${lessons.find((l) => l.slug === slug)?.title}" aku ${correct}/${questions.length} di ChemLab 3D. Berani coba?`} path={`/materi/${slug}`} />
         </div>
       )}
     </section>

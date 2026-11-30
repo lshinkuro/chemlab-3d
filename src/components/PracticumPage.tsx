@@ -8,6 +8,7 @@ import { useProgress } from '../stores/progressStore'
 import GuidePanel, { useGuide } from './GuidePanel'
 import { LabBench } from './LabPage'
 import Mascot from './Mascot'
+import ShareButton from './ShareButton'
 import { canSpeak, speak } from '../lib/voice'
 import { useNames, useT } from '../lib/i18n'
 
@@ -174,6 +175,7 @@ function Analysis({ p, events }: { p: Practicum; events: Parameters<Practicum['r
           <div className="report-actions">
             <button className="btn-orange" onClick={() => window.print()}>🖨️ Cetak / simpan PDF</button>
             <a className="btn" href="/praktikum">Praktikum lain</a>
+            <ShareButton text={`Aku baru menyelesaikan praktikum virtual "${p.title}" di ChemLab 3D, skor analisis ${score}/${questions.length}! Coba juga:`} path={`/praktikum/${p.id}`} />
           </div>
         </section>
       )}
